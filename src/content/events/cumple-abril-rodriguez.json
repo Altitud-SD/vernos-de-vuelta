@@ -1,0 +1,13 @@
+{
+  "template": "Template1",
+  "title": "Mis 23 - Abril Rodríguez",
+  "eventType": "birthday",
+  "date": "2026-12-26T21:00:00",
+  "location": {
+    "placeName": "Quinta Las Moras",
+    "address": "Av. Corrientes 1234, CABA",
+    "googleMapsUrl": "https://maps.google.com"
+  },
+  "rsvpWhatsapp": "5491112345678",
+  "dressCode": "Casual"
+}

@@ -1,0 +1,40 @@
+---
+interface Props {
+  data: any;
+}
+
+const { data } = Astro.props;
+---
+
+<main class="max-w-md mx-auto min-h-screen bg-neutral-50 text-neutral-800 p-6 flex flex-col justify-between">
+  <header class="text-center my-12">
+    <span class="text-xs uppercase tracking-widest text-neutral-400 font-semibold">Estás invitado</span>
+    <h1 class="text-4xl font-serif text-neutral-900 mt-2">{data.title}</h1>
+  </header>
+
+  <section class="space-y-6 text-center">
+    <div class="p-4 bg-white rounded-xl shadow-sm border border-neutral-100">
+      <p class="text-sm text-neutral-500 uppercase">Fecha y Hora</p>
+      <p class="text-lg font-medium text-neutral-800 mt-1">
+        {new Date(data.date).toLocaleString('es-AR', { dateStyle: 'full', timeStyle: 'short' })}
+      </p>
+    </div>
+
+    <div class="p-4 bg-white rounded-xl shadow-sm border border-neutral-100">
+      <p class="text-sm text-neutral-500 uppercase">Ubicación</p>
+      <p class="text-lg font-medium text-neutral-800 mt-1">{data.location.placeName}</p>
+      <p class="text-sm text-neutral-500">{data.location.address}</p>
+    </div>
+  </section>
+
+  <footer class="my-8 text-center">
+    <a
+      href={`https://wa.me/${data.rsvpWhatsapp}?text=Hola!%20Confirmo%20mi%20asistencia%20para%20${encodeURIComponent(data.title)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl transition-colors shadow-md"
+    >
+      Confirmar Asistencia por WhatsApp
+    </a>
+  </footer>
+</main>

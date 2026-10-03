@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+
+import Template1 from '../templates/Template1/index.astro';
+import Template2 from '../templates/Template2/index.astro';
+import Template3 from '../templates/Template3/index.astro';
+import '../styles/global.css';
+
+const templatesMap = {
+  Template1,
+  Template2,
+  Template3,
+} as const;
+
+type TemplateKey = keyof typeof templatesMap;
+
+export async function getStaticPaths() {
+  const allEvents = await getCollection('events');
+  
+  return allEvents.map((event: any) => ({
+    params: { slug: event.id },
+    props: { eventData: event.data },
+  }));
+}
+
+type EventData = {
+  template: TemplateKey;
+  title: string;
+  eventType: string;
+  date: string;
+  location: {
+    placeName: string;
+    address: string;
+    googleMapsUrl: string;
+  };
+  rsvpWhatsapp: string;
+  dressCode?: string;
+  [key: string]: any;
+};
+
+interface Props {
+  eventData: EventData;
+}
+
+const { eventData } = Astro.props;
+
+const templateName = eventData.template;
+const SelectedTemplate = templatesMap[templateName];
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{eventData.title}</title>
+  </head>
+  <body class="bg-slate-900 text-slate-100 antialiased">
+    {SelectedTemplate ? (
+      <SelectedTemplate data={eventData} />
+    ) : (
+      <div class="flex items-center justify-center h-screen">
+        <p>Plantilla no encontrada.</p>
+      </div>
+    )}
+  </body>
+</html>
