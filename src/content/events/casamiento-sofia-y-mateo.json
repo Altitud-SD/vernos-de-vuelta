@@ -1,0 +1,82 @@
+{
+  "template": "Template1",
+  "title": "Sofía & Mateo",
+  "theme": {
+    "primary": "#1b4332",
+    "secondary": "#e8f5e9",
+    "accent": "#2d6a4f",
+    "background": "#f8faf8",
+    "text": "#2d3748",
+    "headingFont": "Cinzel",
+    "bodyFont": "Montserrat",
+    "specialFont": "Alex Brush"
+  },
+  "eventType": "¡NOS CASAMOS!",
+  "subtitle": "Hay momentos en la vida que son inolvidables, y compartirlos con la gente que queremos los hace inolvidables.",
+  "heroImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+  "date": "2026-11-21T18:30:00",
+  "musicUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+  "opening": {
+    "type": "envelope",
+    "sealText": "S & M",
+    "envelopeColor": "#1f2937",
+    "accentColor": "#991b1b"
+  },
+  "location": {
+    "placeName": "Quinta Las Camelias",
+    "address": "Av. de los Lagos 4500, Tigre, Buenos Aires",
+    "googleMapsUrl": "https://maps.google.com"
+  },
+  "itinerary": [
+    {
+      "time": "18:30",
+      "title": "Ceremonia",
+      "description": "Intercambio de anillos en el jardín principal.",
+      "icon": "heart"
+    },
+    {
+      "time": "19:30",
+      "title": "Recepción & Cóctel",
+      "description": "Finger food, barra de tragos y música en vivo.",
+      "icon": "glass"
+    },
+    {
+      "time": "21:00",
+      "title": "Cena",
+      "description": "Plato principal y brindis de los novios.",
+      "icon": "utensils"
+    },
+    {
+      "time": "23:00",
+      "title": "Fiesta & DJ",
+      "description": "Apertura de la pista de baile.",
+      "icon": "music"
+    },
+    {
+      "time": "02:00",
+      "title": "Carioca & Fin de Fiesta",
+      "description": "Tanda de cotillón y trasnoche.",
+      "icon": "sparkles"
+    }
+  ],
+  "dressCode": {
+    "title": "Elegante",
+    "type": "elegante",
+    "notes": "Se solicita amablemente reservar el color blanco para la novia."
+  },
+  "giftRegistry": {
+    "title": "Mesa de Regalos",
+    "description": "Nuestro mejor regalo es tu presencia. Si deseas colaborar con nuestra luna de miel en Italia, te dejamos nuestros datos bancarios:",
+    "accountHolder": "Sofía Elena Gómez",
+    "bankName": "Banco Galicia",
+    "bankAlias": "SOFIA.MATEO.BODA",
+    "cbu": "0070123430000012345678"
+  },
+  "gallery": [
+    "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80"
+  ],
+  "rsvpWhatsapp": "5491112345678"
+}

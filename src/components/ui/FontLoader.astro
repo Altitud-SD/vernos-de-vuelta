@@ -1,0 +1,25 @@
+---
+export interface Props {
+  headingFont?: string;
+  bodyFont?: string;
+  specialFont?: string;
+}
+
+const {
+  headingFont = 'Playfair Display',
+  bodyFont = 'Plus Jakarta Sans',
+  specialFont = 'Great Vibes',
+} = Astro.props;
+
+const fontsToLoad = Array.from(
+  new Set([headingFont, bodyFont, specialFont])
+).map((font) => font.replace(/ /g, '+'));
+
+const googleFontsUrl = `https://fonts.googleapis.com/css2?${fontsToLoad
+  .map((font) => `family=${font}:ital,wght@0,400;0,600;0,700;1,400`)
+  .join('&')}&display=swap`;
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href={googleFontsUrl} rel="stylesheet" />
