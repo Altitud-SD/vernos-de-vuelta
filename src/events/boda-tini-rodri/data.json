@@ -32,7 +32,7 @@
   },
   "countdown": {
     "enabled": true,
-    "targetDateIso": "2026-12-19T21:00:00-03:00",
+    "targetDateIso": "2026-12-19T20:00:00-03:00",
     "title": "nos vemos en",
     "completedMessage": "¡Hoy es el gran día!",
     "labels": {
@@ -45,25 +45,32 @@
   "calendar": {
     "enabled": true,
     "eventTitle": "Boda Tini & Rodri",
-    "eventDescription": "Celebración de la boda de Tini y Rodri en El Dock Haras.",
-    "location": "El Dock Haras, General Rodríguez, Provincia de Buenos Aires, Argentina",
-    "startDateIso": "2026-12-19T21:00:00-03:00",
-    "durationHours": 9
+    "eventDescription": "Celebración de la boda de Tini y Rodri. Ceremonia en Parroquia San José y fiesta en El Dock Haras.",
+    "location": "Parroquia San José & El Dock Haras, Buenos Aires",
+    "startDateIso": "2026-12-19T20:00:00-03:00",
+    "durationHours": 10
   },
   "locations": {
     "enabled": true,
-    "title": "cuándo y dónde",
+    "title": "dónde y cuándo",
     "items": [
+      {
+        "id": "iglesia",
+        "type": "ceremonia",
+        "title": "CEREMONIA",
+        "timeText": "20:00 HS",
+        "venueName": "Parroquia San José",
+        "address": "Padre Criado Alonso 721, Torres, Buenos Aires",
+        "googleMapsUrl": "https://maps.google.com/?q=Parroquia+San+Jose+Torres+Buenos+Aires"
+      },
       {
         "id": "celebracion",
         "type": "celebracion",
-        "title": "EL DOCK HARAS",
-        "timeText": "21:00 HS",
+        "title": "CELEBRACIÓN",
+        "timeText": "21:30 HS",
         "venueName": "El Dock Haras",
         "address": "Acceso Oeste Km 56.5, General Rodríguez, Buenos Aires",
-        "googleMapsUrl": "https://maps.google.com/?q=El+Dock+Haras+General+Rodriguez",
-        "wazeUrl": "https://waze.com/ul?q=El+Dock+Haras+General+Rodriguez",
-        "note": "Ceremonia y fiesta en el mismo lugar. Les pedimos puntualidad para dar inicio a tiempo."
+        "googleMapsUrl": "https://maps.google.com/?q=El+Dock+Haras+General+Rodriguez"
       }
     ]
   },
@@ -73,17 +80,17 @@
     "subtitle": "momentos pensados para disfrutar sin prisa",
     "items": [
       {
-        "id": "ceremonia",
-        "time": "21:00 HS",
-        "title": "recepción y ceremonia",
-        "description": "Bienvenida en los jardines de El Dock Haras y votos.",
-        "icon": "church"
+        "id": "iglesia",
+        "time": "20:00 HS",
+        "title": "ceremonia",
+        "description": "Misa y bendición en la iglesia.",
+        "icon": "rings"
       },
       {
-        "id": "coctel",
-        "time": "21:45 HS",
-        "title": "cóctel de bienvenida",
-        "description": "Pequeños bocados, aperitivos y música.",
+        "id": "recepcion_coctel",
+        "time": "21:30 HS",
+        "title": "recepción y cóctel de bienvenida",
+        "description": "Bienvenida en los jardines con aperitivos y música.",
         "icon": "cocktail"
       },
       {
@@ -97,7 +104,7 @@
         "id": "fiesta",
         "time": "00:30 HS",
         "title": "baile final",
-        "description": "Pista de baile abierta hasta la madrugada.",
+        "description": "Pista de baile hasta la madrugada.",
         "icon": "party"
       }
     ]
