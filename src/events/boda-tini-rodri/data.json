@@ -45,36 +45,25 @@
   "calendar": {
     "enabled": true,
     "eventTitle": "Boda Tini & Rodri",
-    "eventDescription": "Celebración de la boda de Tini y Rodri. Ceremonia en Capilla San Ignacio y recepción en Bodega Los Enamorados, Mendoza.",
-    "location": "Capilla San Ignacio & Bodega Los Enamorados, Mendoza, Argentina",
-    "startDateIso": "2026-11-28T17:30:00-03:00",
-    "durationHours": 10
+    "eventDescription": "Celebración de la boda de Tini y Rodri en El Dock Haras.",
+    "location": "El Dock Haras, General Rodríguez, Provincia de Buenos Aires, Argentina",
+    "startDateIso": "2026-12-19T21:00:00-03:00",
+    "durationHours": 9
   },
   "locations": {
     "enabled": true,
     "title": "cuándo y dónde",
     "items": [
       {
-        "id": "ceremonia",
-        "type": "ceremonia",
-        "title": "CAPILLA SAN IGNACIO",
-        "timeText": "17:30 HS",
-        "venueName": "Capilla San Ignacio de Loyola",
-        "address": "Calle Las Palmeras 1420, Chacras de Coria, Mendoza",
-        "googleMapsUrl": "https://maps.google.com/?q=Chacras+de+Coria+Mendoza",
-        "wazeUrl": "https://waze.com/ul?q=Chacras+de+Coria+Mendoza",
-        "note": "Les pedimos ser puntuales para dar inicio a tiempo."
-      },
-      {
-        "id": "fiesta",
-        "type": "fiesta",
-        "title": "BODEGA LOS ENAMORADOS",
-        "timeText": "19:00 HS",
-        "venueName": "Salón & Jardines Los Enamorados",
-        "address": "Ruta Provincial 82 Km 22, Luján de Cuyo, Mendoza",
-        "googleMapsUrl": "https://maps.google.com/?q=Lujan+de+Cuyo+Mendoza",
-        "wazeUrl": "https://waze.com/ul?q=Lujan+de+Cuyo+Mendoza",
-        "note": "Recepción al atardecer en los viñedos y fiesta hasta la madrugada."
+        "id": "celebracion",
+        "type": "celebracion",
+        "title": "EL DOCK HARAS",
+        "timeText": "21:00 HS",
+        "venueName": "El Dock Haras",
+        "address": "Acceso Oeste Km 56.5, General Rodríguez, Buenos Aires",
+        "googleMapsUrl": "https://maps.google.com/?q=El+Dock+Haras+General+Rodriguez",
+        "wazeUrl": "https://waze.com/ul?q=El+Dock+Haras+General+Rodriguez",
+        "note": "Ceremonia y fiesta en el mismo lugar. Les pedimos puntualidad para dar inicio a tiempo."
       }
     ]
   },
@@ -85,30 +74,30 @@
     "items": [
       {
         "id": "ceremonia",
-        "time": "17:30 HS",
-        "title": "Ceremonia de votos",
-        "description": "Bajo la arboleda de la capilla San Ignacio con música de cuerdas.",
+        "time": "21:00 HS",
+        "title": "recepción y ceremonia",
+        "description": "Bienvenida en los jardines de El Dock Haras y votos.",
         "icon": "church"
       },
       {
         "id": "coctel",
-        "time": "19:00 HS",
-        "title": "Atardecer & copa de bienvenida",
-        "description": "Vinos mendocinos, pequeños bocados de estación y charla entre viñedos.",
+        "time": "21:45 HS",
+        "title": "cóctel de bienvenida",
+        "description": "Pequeños bocados, aperitivos y música.",
         "icon": "cocktail"
       },
       {
         "id": "cena",
-        "time": "21:00 HS",
-        "title": "Cena compartida & brindis",
-        "description": "Una mesa larga en la galería principal de la bodega.",
+        "time": "23:00 HS",
+        "title": "cena y brindis",
+        "description": "Compartimos la mesa principal y brindamos juntos.",
         "icon": "dinner"
       },
       {
         "id": "fiesta",
-        "time": "23:30 HS",
-        "title": "Música, baile y noche estrellada",
-        "description": "Hasta que la primera luz del domingo asome sobre los Andes.",
+        "time": "00:30 HS",
+        "title": "baile final",
+        "description": "Pista de baile abierta hasta la madrugada.",
         "icon": "party"
       }
     ]
@@ -130,7 +119,7 @@
   "gifts": {
     "enabled": true,
     "title": "un presente para nuestro viaje",
-    "message": "Nuestra mayor alegría es contar con su presencia y su abrazo en Mendoza. Si además desean hacernos un obsequio, pueden ayudarnos a construir nuestra luna de miel:",
+    "message": "Nuestra mayor alegría es contar con su presencia y su abrazo en El Dock Haras. Si además desean hacernos un obsequio, pueden ayudarnos a construir nuestra luna de miel:",
     "envelopeBoxAtVenueNotice": "También habrá un cofre de sobres para quienes deseen dejar su saludo en el salón.",
     "bankAccounts": [
       {

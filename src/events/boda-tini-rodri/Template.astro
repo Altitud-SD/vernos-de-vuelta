@@ -12,7 +12,7 @@ interface Props {
 const { data, theme: _theme } = Astro.props;
 
 // Configuración de fecha y calendario
-const targetDate = data.countdown?.targetDateIso || "2026-11-28T17:30:00-03:00";
+const targetDate = data.countdown?.targetDateIso || "2026-12-19T21:00:00-03:00";
 const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3";
 
 // Enlace de Google Calendar
@@ -104,7 +104,11 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
       </h1>
 
       <!-- Frase emotiva en cursiva debajo de los nombres -->
-    
+      {data.quote?.enabled && (
+        <p class="font-serif italic text-xs sm:text-sm text-[#88867b] mt-2 mb-1 max-w-[280px] tracking-wide select-none">
+          “{data.quote.text}”
+        </p>
+      )}
     </div>
 
     <!-- Fecha y lugar en negrita chica, en dos bloques opuestos al pie de la portada (color cremita oscuro #88867b) -->
@@ -116,7 +120,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
       <!-- Bloque Derecho: Lugar y Hora -->
       <div class="text-right">
-        <span class="block font-bold uppercase">{data.general.venueShortName || "EL DOK HARAS"}</span>
+        <span class="block font-bold uppercase">{data.general.venueShortName || "EL DOCK HARAS"}</span>
         <span class="block font-semibold uppercase">{data.general.eventTime || "21.00 HS"}</span>
       </div>
     </div>
@@ -157,6 +161,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             <!-- RELOJ 1: DÍAS -->
             <div class="flex flex-col items-center group">
               <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <!-- Marcador de reloj a las 12 -->
                 <!-- Anillo concéntrico interno finísimo -->
                 <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
                   <span id="days" class="countdown-days font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
@@ -167,10 +172,10 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
               </span>
             </div>
 
-
             <!-- RELOJ 2: HORAS -->
             <div class="flex flex-col items-center group">
               <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <!-- Marcador de reloj a las 12 -->
                 <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
                   <span id="hours" class="countdown-hours font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
                 </div>
@@ -180,11 +185,10 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
               </span>
             </div>
 
-            <!-- Separador rítmico dos puntos celestes -->
-
             <!-- RELOJ 3: MINUTOS -->
             <div class="flex flex-col items-center group">
               <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <!-- Marcador de reloj a las 12 -->
                 <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
                   <span id="minutes" class="countdown-minutes font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
                 </div>
@@ -198,6 +202,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             <!-- RELOJ 4: SEGUNDOS -->
             <div class="flex flex-col items-center group">
               <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <!-- Marcador de reloj a las 12 -->
                 <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
                   <span id="seconds" class="countdown-seconds font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
                 </div>
@@ -212,10 +217,107 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     )}
 
     <!-- =========================================================================
-         4. VIDEO O FOTO PRINCIPAL EN MARCO DE ARCO
+         3. ITINERARIO CON LÍNEA DE TIEMPO BOTÁNICA Y MEDALLONES
+         (Ubicado inmediatamente después de la cuenta regresiva)
          Fondo: Crema cálido #EFEDE0
          ========================================================================= -->
-    <section class="py-20 px-6 bg-[#EFEDE0]">
+    {data.itinerary?.enabled && (
+      <section class="py-20 px-6 bg-[#EFEDE0]">
+        <div class="max-w-[440px] mx-auto text-center space-y-2">
+          
+          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+
+          <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
+            itinerario
+          </h2>
+
+          <p class="font-sans text-xs text-[#88867b] lowercase max-w-xs mx-auto pt-0.5">
+            {data.itinerary.subtitle || "momentos pensados para disfrutar sin prisa"}
+          </p>
+
+          <!-- Lista de momentos con ícono afuera del cartel -->
+          <div class="pt-6 pb-2 text-left space-y-4">
+            {data.itinerary.items.map((item) => (
+              <div class="flex items-start gap-3 sm:gap-3.5 group">
+                
+                <!-- Ícono chico afuera del cartel (en círculo blanco minimalista) -->
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#D8D8D6] flex items-center justify-center text-[#3F6BC4] shrink-0 shadow-xs mt-1 transition-transform duration-300 group-hover:scale-105">
+                  {(item.id === 'ceremonia' || item.icon === 'church') && (
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                      <circle cx="9" cy="12" r="5"></circle>
+                      <circle cx="15" cy="12" r="5"></circle>
+                    </svg>
+                  )}
+                  {(item.id === 'coctel' || item.icon === 'cocktail') && (
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 22h8"></path>
+                      <path d="M12 11v11"></path>
+                      <path d="M19 3l-7 8-7-8z"></path>
+                    </svg>
+                  )}
+                  {(item.id === 'cena' || item.icon === 'dinner') && (
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 2v20"></path>
+                      <path d="M18 2a3 3 0 0 0-3 3v4h3"></path>
+                      <path d="M6 2v6a2 2 0 0 0 2 2v12"></path>
+                      <path d="M10 2v6a2 2 0 0 1-2 2"></path>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                    </svg>
+                  )}
+                  {(item.id === 'fiesta' || item.icon === 'party') && (
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                  )}
+                  {!['ceremonia', 'coctel', 'cena', 'fiesta'].includes(item.id) && !['church', 'cocktail', 'dinner', 'party'].includes(item.icon || '') && (
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                    </svg>
+                  )}
+                </div>
+
+                <!-- Cartel del momento -->
+                <div class="flex-1 p-4 sm:p-5 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-[0_4px_16px_rgba(63,107,196,0.04)] transition-all duration-300 group-hover:border-[#BED5F2]">
+                  
+                  <!-- Hora chiquita y delicada arriba -->
+                  <div class="flex items-center justify-between pb-1">
+                    <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-widest uppercase">
+                      {item.time}
+                    </span>
+                  </div>
+
+                  <!-- Título con exactamente la misma tipografía que los títulos de sección (Mrs Saint Delafield) -->
+                  <h3 class="font-signature text-4xl sm:text-[42px] text-[#1F3A80] leading-[1.05] tracking-normal select-none">
+                    {item.title}
+                  </h3>
+
+                  <!-- Descripción -->
+                  {item.description && (
+                    <p class="font-sans text-xs text-[#5A6578] lowercase leading-relaxed pt-1.5">
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+    )}
+
+    <!-- =========================================================================
+         4. VIDEO O FOTO PRINCIPAL EN MARCO DE ARCO
+         Fondo: Degradado suave celeste–crema
+         ========================================================================= -->
+    <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
       <div class="max-w-[380px] mx-auto text-center space-y-3">
         
         <!-- Ícono centrado -->
@@ -267,7 +369,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     {data.rsvp?.enabled && (
-      <section id="rsvp-section" class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E5EEF9] to-[#EFEDE0]">
+      <section id="rsvp-section" class="py-20 px-6 bg-[#EFEDE0]">
         <div class="max-w-[420px] mx-auto text-center space-y-3">
           
           <!-- Ícono de sobre / mensaje -->
@@ -420,10 +522,10 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
     <!-- =========================================================================
          6. UBICACIÓN CON MAPA (Y AGREGAR AL CALENDARIO)
-         Fondo: Crema cálido #EFEDE0
+         Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     {data.locations?.enabled && (
-      <section class="py-20 px-6 bg-[#EFEDE0]">
+      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
         <div class="max-w-[420px] mx-auto text-center space-y-3">
           
           <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -505,54 +607,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     )}
 
     <!-- =========================================================================
-         6. ITINERARIO CON ÍCONOS Y HORARIOS EN CALIGRAFÍA
-         Fondo: Degradado suave celeste–crema
-         ========================================================================= -->
-    {data.itinerary?.enabled && (
-      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
-        <div class="max-w-[420px] mx-auto text-center space-y-3">
-          
-          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-
-          <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
-            itinerario
-          </h2>
-
-          <div class="space-y-4 pt-3">
-            {data.itinerary.items.map((item) => (
-              <div class="p-5 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue flex items-center justify-between text-left gap-4">
-                <div class="space-y-0.5">
-                  <h4 class="font-sans font-semibold text-xs sm:text-sm text-[#1B1B1B]">
-                    {item.title}
-                  </h4>
-                  {item.description && (
-                    <p class="font-sans text-[11px] text-[#5A6578] lowercase leading-relaxed">
-                      {item.description}
-                    </p>
-                  )}
-                </div>
-
-                <!-- Horario en Caligrafía Mrs Saint Delafield -->
-                <div class="shrink-0 text-right">
-                  <span class="font-signature text-3xl sm:text-4xl text-[#3F6BC4] leading-none whitespace-nowrap">
-                    {item.time.toLowerCase()}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-    )}
-
-    <!-- =========================================================================
-         8. DRESS CODE CON PALETA DE CÍRCULOS SUPERPUESTOS
+         7. DRESS CODE CON PALETA DE CÍRCULOS SUPERPUESTOS
          Fondo: Crema cálido #EFEDE0
          ========================================================================= -->
     {data.dressCode?.enabled && (
