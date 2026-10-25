@@ -3,6 +3,7 @@ import type { InvitationData } from '../../types/invitation';
 import type { InvitationTheme } from '../../types/theme';
 import BotanicalLotus from '../../components/BotanicalLotus.astro';
 import BotanicalSeal from '../../components/BotanicalSeal.astro';
+import { getGoogleCalendarUrl, generateIcsContent } from '../../utils/calendar';
 
 interface Props {
   data: InvitationData;
@@ -11,725 +12,678 @@ interface Props {
 
 const { data, theme: _theme } = Astro.props;
 
-// Fecha objetivo y audio
+// Configuración de fecha y calendario
 const targetDate = data.countdown?.targetDateIso || "2026-11-28T17:30:00-03:00";
 const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3";
+
+// Enlace de Google Calendar
+const googleCalendarLink = data.calendar ? getGoogleCalendarUrl({
+  title: data.calendar.eventTitle,
+  description: data.calendar.eventDescription,
+  location: data.calendar.location,
+  startDateIso: data.calendar.startDateIso,
+  durationHours: data.calendar.durationHours || 10,
+}) : '';
+
+// Contenido iCal para descarga en Apple / Outlook
+const icsFileContent = data.calendar ? generateIcsContent({
+  title: data.calendar.eventTitle,
+  description: data.calendar.eventDescription,
+  location: data.calendar.location,
+  startDateIso: data.calendar.startDateIso,
+  durationHours: data.calendar.durationHours || 10,
+}) : '';
 ---
 
 <div class="relative min-h-screen text-cobalt-ink selection:bg-celeste-200 selection:text-cobalt-900 overflow-x-hidden">
 
   <!-- =========================================================================
-       MANCHAS DE ACUARELA CELESTE ORGÁNICAS (FONDO INTEGRADO Y VISIBLE)
+       CONTROL DISCRETO DE AUDIO (ARRIBA A LA DERECHA)
        ========================================================================= -->
-  <div class="fixed top-0 -left-20 w-[420px] h-[420px] rounded-full bg-gradient-to-br from-celeste-200/50 via-celeste-100/35 to-transparent blur-3xl pointer-events-none -z-10"></div>
-  <div class="fixed top-1/4 -right-28 w-[450px] h-[450px] rounded-full bg-gradient-to-bl from-celeste-300/40 via-celeste-100/30 to-transparent blur-3xl pointer-events-none -z-10"></div>
-  <div class="fixed top-2/3 -left-28 w-[480px] h-[480px] rounded-full bg-gradient-to-tr from-celeste-200/45 via-celeste-100/25 to-transparent blur-3xl pointer-events-none -z-10"></div>
-  <div class="fixed bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-gradient-to-tl from-celeste-200/40 via-celeste-50/50 to-transparent blur-3xl pointer-events-none -z-10"></div>
+  {data.music?.enabled && (
+    <div class="fixed top-5 right-5 z-40">
+      <button
+        id="music-toggle-btn"
+        type="button"
+        aria-label="Reproducir o pausar música ambiente"
+        title="Música ambiente"
+        class="w-10 h-10 rounded-full border border-[#BED3E8] bg-white/90 backdrop-blur-sm text-cobalt-700 flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-cobalt-600 hover:text-cobalt-900 shadow-[0_2px_12px_rgba(50,100,165,0.12)] group"
+      >
+        <svg id="music-icon-playing" class="w-4 h-4 hidden animate-pulse text-cobalt-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <svg id="music-icon-paused" class="w-4 h-4 text-cobalt-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+          <line x1="3" y1="3" x2="21" y2="21" stroke-width="1.5" opacity="0.8"></line>
+        </svg>
+      </button>
+
+      <audio id="invitation-audio" preload="none" loop>
+        <source src={audioUrl} type="audio/mpeg" />
+      </audio>
+    </div>
+  )}
 
   <!-- =========================================================================
-       CONTROL DISCRETO DE MÚSICA AMBIENTE (ARRIBA A LA DERECHA)
+       1. PORTADA / COVER EXACTA AL AFICHE DE REFERENCIA
        ========================================================================= -->
-  <div class="fixed top-5 right-5 z-40">
-    <button
-      id="music-toggle-btn"
-      type="button"
-      aria-label="Reproducir o pausar música ambiente"
-      title="Música ambiente"
-      class="w-10 h-10 rounded-full border border-celeste-300 bg-paper-card/90 backdrop-blur-sm text-cobalt-700 flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-cobalt-500 hover:text-cobalt-900 shadow-artisan group"
-    >
-      <svg id="music-icon-playing" class="w-4 h-4 hidden animate-pulse text-cobalt-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-      <svg id="music-icon-paused" class="w-4 h-4 text-cobalt-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-        <line x1="3" y1="3" x2="21" y2="21" stroke-width="1.4" opacity="0.7"></line>
-      </svg>
-    </button>
-  </div>
+  <section class="min-h-[100svh] flex flex-col justify-between items-center text-center px-6 pt-10 pb-8 max-w-[440px] mx-auto relative select-none">
+    
+    <!-- Frase corta arriba (susurro en minúscula celeste) -->
+    <div class="pt-2">
+      <p class="text-xs sm:text-[13px] tracking-wide text-[#3E6F9F] font-serif font-normal">
+        {data.hero.welcomePhrase || "los esperamos con mucho amor"}
+      </p>
+    </div>
 
-  <audio id="invitation-audio" preload="none" loop>
-    <source src={audioUrl} type="audio/mpeg" />
-  </audio>
-
-  <!-- CONTENEDOR PRINCIPAL EDITORIAL -->
-  <main class="max-w-[620px] mx-auto px-5 sm:px-8 py-14 sm:py-20 space-y-28 sm:space-y-36">
-
-    <!-- =========================================================================
-         1. PORTADA: AFICHE EDITORIAL DE BODA INTEGRADO EN CELESTE Y PAPEL
-         ========================================================================= -->
-    <header class="min-h-[90vh] flex flex-col justify-between items-center text-center pt-2 pb-6 relative">
+    <!-- Pieza central: Lámina enmarcada con la flor de loto sobre cielo celeste -->
+    <div class="my-auto py-2 flex flex-col items-center w-full">
       
-      <!-- Halo sutil de fondo para la portada -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-celeste-200/40 blur-3xl -z-10 pointer-events-none"></div>
+      {data.hero.mediaType === 'illustration' ? (
+        <BotanicalLotus class="mx-auto" />
+      ) : data.hero.mediaType === 'video' ? (
+        <div class="silver-art-frame rounded-sm overflow-hidden w-[260px] sm:w-[290px] aspect-[4/5] bg-slate-900 shadow-artisan">
+          <video 
+            src={data.hero.mediaUrl} 
+            poster={data.hero.posterUrl} 
+            autoplay 
+            muted 
+            loop 
+            playsinline 
+            class="w-full h-full object-cover"
+          />
+        </div>
+      ) : (
+        <div class="silver-art-frame rounded-sm overflow-hidden w-[260px] sm:w-[290px] aspect-[4/5] bg-paper-card shadow-artisan">
+          <img 
+            src={data.hero.mediaUrl} 
+            alt={data.general.hosts.shortNames} 
+            class="w-full h-full object-cover" 
+          />
+        </div>
+      )}
 
-      <!-- Frase corta arriba (susurro en minúscula con filetes celestes decorativos) -->
-      <div class="flex items-center justify-center gap-3 w-full max-w-sm mx-auto">
-        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-celeste-300 to-celeste-400"></span>
-        <p class="text-xs sm:text-[13px] tracking-wide text-cobalt-700 font-serif italic whitespace-nowrap">
-          {data.hero?.welcomePhrase || "con alegría y serena emoción los invitamos a celebrar nuestra unión"}
+      <!-- Firma Manuscrita Suelta (Alex Brush / Mrs Saint Delafield) -->
+      <h1 class="font-signature text-6xl sm:text-7xl md:text-8xl text-[#18345C] mt-4 sm:mt-5 font-normal leading-[0.9] transform -rotate-1 tracking-normal">
+        {data.general.hosts.shortNames}
+      </h1>
+
+      <!-- Frase emotiva en cursiva -->
+      {data.quote?.enabled && (
+        <p class="font-serif italic text-sm sm:text-base text-[#2E517C] mt-3 max-w-[320px]">
+          “{data.quote.text}”
         </p>
-        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-celeste-300 to-celeste-400"></span>
-      </div>
+      )}
 
-      <!-- Pieza Central: Lámina Botánica Enmarcada con Mancha Celeste -->
-      <div class="my-6 sm:my-8 w-full flex flex-col items-center relative">
-        <!-- Mancha de acuarela celeste detrás de la flor -->
-        <div class="absolute -top-4 w-72 h-72 rounded-full bg-celeste-200/60 blur-2xl -z-10"></div>
-        
-        <BotanicalLotus class="mx-auto" framed={true} />
-
-        <!-- Firma Manuscrita Suelta en Tinta de Pluma (Mrs Saint Delafield) -->
-        <h1 class="font-signature text-7xl sm:text-8xl md:text-9xl text-cobalt-800 mt-6 sm:mt-8 font-normal leading-[0.85] transform -rotate-1 select-none tracking-normal drop-shadow-sm">
-          Martina &amp; Rodrigo
-        </h1>
-      </div>
-
-      <!-- Datos clave abajo en dos columnas opuestas en sans gruesa mayúscula (estilo afiche impreso) -->
-      <div class="w-full mt-4 p-4 sm:p-5 rounded-xl border border-celeste-200/80 bg-paper-card/75 backdrop-blur-sm shadow-paperCard grid grid-cols-2 gap-4 text-left relative overflow-hidden">
-        
-        <!-- Detalle de esquina de papel celeste -->
-        <div class="absolute -top-10 -right-10 w-24 h-24 rounded-full bg-celeste-100/80 pointer-events-none"></div>
-
-        <!-- Columna Izquierda: Fecha y Hora -->
-        <div class="font-poster font-extrabold uppercase text-[12px] sm:text-[14px] leading-tight tracking-tight text-cobalt-900 border-r border-celeste-200/70 pr-3">
-          <div class="text-[10px] tracking-widest text-cobalt-500 font-semibold mb-0.5">CUÁNDO</div>
-          <div class="text-cobalt-900">SÁBADO 28</div>
-          <div class="text-cobalt-900">NOVIEMBRE 2026</div>
-          <div class="text-cobalt-600 font-bold mt-1 text-[11px] sm:text-xs">17:30 HORAS</div>
-        </div>
-
-        <!-- Columna Derecha: Lugar y Ciudad -->
-        <div class="font-poster font-extrabold uppercase text-[12px] sm:text-[14px] leading-tight tracking-tight text-right text-cobalt-900 pl-2">
-          <div class="text-[10px] tracking-widest text-cobalt-500 font-semibold mb-0.5">DÓNDE</div>
-          <div class="text-cobalt-900">CAPILLA SAN IGNACIO</div>
-          <div class="text-cobalt-900">BODEGA LOS ENAMORADOS</div>
-          <div class="text-cobalt-600 font-bold mt-1 text-[11px] sm:text-xs">MENDOZA, ARGENTINA</div>
-        </div>
-      </div>
-    </header>
-
-    <!-- =========================================================================
-         2. MENSAJE BREVE (PAPEL DE NOTA ÍNTIMA CON DETALLES CELESTES)
-         ========================================================================= -->
-    <section class="relative text-center py-8 sm:py-12 px-6 sm:px-10 rounded-2xl border border-celeste-200 bg-paper-card/85 shadow-paperCard space-y-6">
-      
-      <!-- Fondo difuminado celeste interno -->
-      <div class="absolute inset-0 bg-gradient-to-b from-celeste-50/70 via-transparent to-celeste-100/40 rounded-2xl pointer-events-none -z-10"></div>
-
-      <!-- Sello botánico superior con halo -->
-      <BotanicalSeal size="md" withHalo={true} class="mx-auto" />
-
-      <blockquote class="font-serif italic font-light text-xl sm:text-2xl leading-relaxed text-cobalt-900 max-w-lg mx-auto">
-        "{data.quote?.text || "Queremos detener el tiempo por una noche, rodearnos de las personas que hacen nuestra vida más luminosa y brindar por el camino que empezamos a caminar juntos."}"
-      </blockquote>
-
-      <div class="pt-2">
-        <p class="font-signature text-4xl sm:text-5xl text-cobalt-600 leading-none">
-          martina &amp; rodrigo
-        </p>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         3. CUENTA REGRESIVA INTEGRADA EN PLACA CELESTE
-         ========================================================================= -->
-    <section class="text-center space-y-5 p-7 sm:p-9 rounded-2xl border border-celeste-200/90 bg-gradient-to-b from-paper-card to-celeste-50/60 shadow-paperCard relative overflow-hidden">
-      
-      <!-- Mancha de acuarela lateral -->
-      <div class="absolute -top-12 -left-12 w-40 h-40 rounded-full bg-celeste-200/50 blur-xl pointer-events-none"></div>
-      <div class="absolute -bottom-12 -right-12 w-40 h-40 rounded-full bg-celeste-200/50 blur-xl pointer-events-none"></div>
-
-      <div class="flex items-center justify-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-celeste-400"></span>
-        <p class="font-poster font-bold text-xs tracking-widest uppercase text-cobalt-600">
-          {data.countdown?.title || "nos vemos en"}
-        </p>
-        <span class="w-1.5 h-1.5 rounded-full bg-celeste-400"></span>
-      </div>
-
-      <!-- Contador legible, grande y elegante -->
-      <div 
-        id="countdown-container" 
-        data-target={targetDate}
-        class="flex items-center justify-center gap-4 sm:gap-8 font-serif text-cobalt-900 select-none pt-2"
-      >
-        <div class="text-center min-w-[55px] sm:min-w-[70px]">
-          <span id="days" class="block font-light text-5xl sm:text-6xl text-cobalt-700 leading-none">--</span>
-          <span class="inline-block px-2 py-0.5 mt-2 rounded-full bg-celeste-100 text-[10px] sm:text-[11px] font-poster font-bold uppercase tracking-wider text-cobalt-600">
-            días
-          </span>
-        </div>
-
-        <span class="text-celeste-300 font-light text-3xl mb-4">:</span>
-
-        <div class="text-center min-w-[55px] sm:min-w-[70px]">
-          <span id="hours" class="block font-light text-5xl sm:text-6xl text-cobalt-700 leading-none">--</span>
-          <span class="inline-block px-2 py-0.5 mt-2 rounded-full bg-celeste-100 text-[10px] sm:text-[11px] font-poster font-bold uppercase tracking-wider text-cobalt-600">
-            horas
-          </span>
-        </div>
-
-        <span class="text-celeste-300 font-light text-3xl mb-4">:</span>
-
-        <div class="text-center min-w-[55px] sm:min-w-[70px]">
-          <span id="minutes" class="block font-light text-5xl sm:text-6xl text-cobalt-700 leading-none">--</span>
-          <span class="inline-block px-2 py-0.5 mt-2 rounded-full bg-celeste-100 text-[10px] sm:text-[11px] font-poster font-bold uppercase tracking-wider text-cobalt-600">
-            minutos
-          </span>
-        </div>
-
-        <span class="text-celeste-300 font-light text-3xl mb-4">:</span>
-
-        <div class="text-center min-w-[55px] sm:min-w-[70px]">
-          <span id="seconds" class="block font-light text-5xl sm:text-6xl text-cobalt-700 leading-none">--</span>
-          <span class="inline-block px-2 py-0.5 mt-2 rounded-full bg-celeste-100 text-[10px] sm:text-[11px] font-poster font-bold uppercase tracking-wider text-cobalt-600">
-            segundos
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         4. FECHA Y LUGARES: PLACAS EDITORIALES CON CELESTE INTEGRADO
-         ========================================================================= -->
-    <section class="space-y-8">
-      
-      <!-- Encabezado de la Fecha -->
-      <div class="text-center space-y-2">
-        <BotanicalSeal size="sm" class="mx-auto text-cobalt-600 opacity-80" />
-        <h2 class="font-serif text-4xl sm:text-5xl font-light text-cobalt-800 tracking-tight">
-          28 de Noviembre de 2026
-        </h2>
-        <p class="font-poster font-bold text-xs tracking-widest text-cobalt-600 uppercase">
-          MENDOZA, ARGENTINA
-        </p>
-      </div>
-
-      <!-- Tarjetas de Lugares (Ceremonia & Fiesta) -->
-      <div class="grid grid-cols-1 gap-6">
-        
-        <!-- Ceremonia Religiosa -->
-        <div class="p-6 sm:p-7 rounded-2xl border border-celeste-200 bg-paper-card shadow-paperCard relative overflow-hidden group">
-          <div class="flex items-center justify-between pb-3 border-b border-celeste-100">
-            <div>
-              <span class="inline-block px-3 py-1 rounded-full bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] tracking-wider uppercase mb-1">
-                CEREMONIA DE VOTOS
-              </span>
-              <h3 class="font-poster font-extrabold text-lg sm:text-xl text-cobalt-900 tracking-tight">
-                CAPILLA SAN IGNACIO
-              </h3>
-            </div>
-            <span class="font-poster font-black text-sm text-cobalt-600 bg-celeste-50 border border-celeste-200 px-3 py-1.5 rounded-lg">
-              17:30 HS
+      <!-- Cuenta regresiva integrada en el afiche principal -->
+      {data.countdown?.enabled && (
+        <div 
+          id="countdown-container" 
+          data-target={targetDate}
+          class="flex items-baseline justify-center gap-4 sm:gap-6 font-serif text-[#162D4F] pt-5 w-full"
+        >
+          <div class="text-center min-w-[48px]">
+            <span id="days" class="block font-light text-4xl sm:text-5xl leading-none text-[#1A3459]">--</span>
+            <span class="text-[9px] sm:text-[10px] font-poster font-bold tracking-widest text-[#244673] uppercase mt-1 block">
+              {data.countdown.labels?.days || 'DÍAS'}
             </span>
           </div>
 
-          <p class="font-serif text-sm text-cobalt-800/90 mt-3 leading-relaxed">
-            Calle Las Palmeras 1420, Chacras de Coria.
-          </p>
-          <p class="font-serif italic text-xs text-cobalt-600 mt-1">
-            Les agradecemos llegar unos minutos antes para comenzar en calma.
-          </p>
+          <div class="text-center min-w-[48px]">
+            <span id="hours" class="block font-light text-4xl sm:text-5xl leading-none text-[#1A3459]">--</span>
+            <span class="text-[9px] sm:text-[10px] font-poster font-bold tracking-widest text-[#244673] uppercase mt-1 block">
+              {data.countdown.labels?.hours || 'HORAS'}
+            </span>
+          </div>
 
-          <div class="mt-5">
+          <div class="text-center min-w-[48px]">
+            <span id="minutes" class="block font-light text-4xl sm:text-5xl leading-none text-[#1A3459]">--</span>
+            <span class="text-[9px] sm:text-[10px] font-poster font-bold tracking-widest text-[#244673] uppercase mt-1 block">
+              {data.countdown.labels?.minutes || 'MIN'}
+            </span>
+          </div>
+
+          <div class="text-center min-w-[48px]">
+            <span id="seconds" class="block font-light text-4xl sm:text-5xl leading-none text-[#1A3459]">--</span>
+            <span class="text-[9px] sm:text-[10px] font-poster font-bold tracking-widest text-[#244673] uppercase mt-1 block">
+              {data.countdown.labels?.seconds || 'SEG'}
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <!-- Datos clave abajo en dos columnas opuestas en sans gruesa mayúscula (estilo afiche) -->
+    <div class="w-full pt-4 grid grid-cols-2 gap-4 items-end text-left font-poster font-black uppercase text-[12px] sm:text-[13px] leading-[1.12] text-[#142A4A] tracking-tight">
+      <!-- Columna Izquierda: Fecha -->
+      <div>
+        <div>{data.general.eventDateShort || "28 DE NOVIEMBRE"}</div>
+      </div>
+
+      <!-- Columna Derecha: Lugar y Hora -->
+      <div class="text-right">
+        <div>{data.general.venueShortName || "BODEGA LOS ENAMORADOS"}</div>
+        <div class="text-[#204069] font-bold">{data.general.eventTime}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECCIONES MODULARES Y CONDICIONALES EN EL SCROLL (BODA, 15, 18, CUMPLES)
+       ========================================================================= -->
+  <main class="max-w-[560px] mx-auto px-6 sm:px-8 py-16 space-y-28">
+
+    <!-- [AGENDA EN CALENDARIO] -->
+    {data.calendar?.enabled && (
+      <section class="text-center space-y-5 p-7 rounded-2xl border border-celeste-200 bg-white/75 backdrop-blur-sm shadow-paperCard">
+        <BotanicalSeal size="sm" withHalo={true} class="mx-auto" />
+        <div class="space-y-1">
+          <span class="text-[11px] font-poster font-bold tracking-widest uppercase text-cobalt-600">
+            AGENDAR LA FECHA
+          </span>
+          <h2 class="font-serif text-2xl font-light text-cobalt-900">
+            No te pierdas de nada
+          </h2>
+          <p class="font-serif text-xs text-cobalt-700 max-w-xs mx-auto">
+            Podés guardar el evento en el calendario de tu celular con un solo toque:
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <!-- Google Calendar -->
+          {googleCalendarLink && (
             <a
-              href="https://maps.google.com/?q=Chacras+de+Coria+Mendoza"
+              href={googleCalendarLink}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-cobalt-600 text-cobalt-700 text-xs font-serif tracking-wider hover:bg-cobalt-600 hover:text-white transition duration-300 shadow-sm"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-full border border-cobalt-600 bg-cobalt-600 text-white font-serif text-xs tracking-wider hover:bg-cobalt-700 transition shadow-sm"
             >
-              <span>Ver ubicación en Google Maps</span>
-              <span>&rarr;</span>
+              Google Calendar &rarr;
             </a>
-          </div>
-        </div>
+          )}
 
-        <!-- Recepción & Fiesta -->
-        <div class="p-6 sm:p-7 rounded-2xl border border-celeste-200 bg-paper-card shadow-paperCard relative overflow-hidden group">
-          <div class="flex items-center justify-between pb-3 border-b border-celeste-100">
-            <div>
-              <span class="inline-block px-3 py-1 rounded-full bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] tracking-wider uppercase mb-1">
-                COPA, CENA &amp; FIESTA
-              </span>
-              <h3 class="font-poster font-extrabold text-lg sm:text-xl text-cobalt-900 tracking-tight">
-                BODEGA LOS ENAMORADOS
-              </h3>
-            </div>
-            <span class="font-poster font-black text-sm text-cobalt-600 bg-celeste-50 border border-celeste-200 px-3 py-1.5 rounded-lg">
-              19:00 HS
-            </span>
-          </div>
-
-          <p class="font-serif text-sm text-cobalt-800/90 mt-3 leading-relaxed">
-            Ruta Provincial 82 Km 22, Luján de Cuyo.
-          </p>
-          <p class="font-serif italic text-xs text-cobalt-600 mt-1">
-            Recepción al atardecer en los jardines y fiesta hasta la madrugada.
-          </p>
-
-          <div class="mt-5">
-            <a
-              href="https://maps.google.com/?q=Lujan+de+Cuyo+Mendoza"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-cobalt-600 text-cobalt-700 text-xs font-serif tracking-wider hover:bg-cobalt-600 hover:text-white transition duration-300 shadow-sm"
+          <!-- Apple Calendar / iCal (.ics) -->
+          {icsFileContent && (
+            <button
+              type="button"
+              id="download-ics-btn"
+              data-ics={encodeURIComponent(icsFileContent)}
+              data-filename={`${data.slug}-evento.ics`}
+              class="w-full sm:w-auto px-5 py-2.5 rounded-full border border-cobalt-600 text-cobalt-700 bg-white hover:bg-celeste-50 font-serif text-xs tracking-wider transition shadow-sm"
             >
-              <span>Ver ubicación en Google Maps</span>
-              <span>&rarr;</span>
-            </a>
-          </div>
+              Apple / Outlook (.ics)
+            </button>
+          )}
         </div>
+      </section>
+    )}
 
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         5. CRONOGRAMA: LÍNEA ILUMINADA CON NODOS BOTÁNICOS CELESTES
-         ========================================================================= -->
-    <section class="space-y-10">
-      <div class="text-center space-y-2">
-        <BotanicalSeal size="sm" withHalo={true} class="mx-auto mb-1" />
-        <h3 class="font-serif italic text-3xl font-light text-cobalt-900">
-          el transcurso de la noche
-        </h3>
-        <p class="text-xs font-serif text-cobalt-600">
-          momentos pensados para disfrutar sin prisa
-        </p>
-      </div>
-
-      <!-- Línea con nodos celestes y tarjetas integradas -->
-      <div class="relative pl-7 sm:pl-9 space-y-8 before:absolute before:left-3 before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-celeste-300 before:via-cobalt-500 before:to-celeste-300">
-        
-        <!-- 1. Ceremonia -->
-        <div class="relative group">
-          <div class="absolute -left-[27px] sm:-left-[31px] top-1 bg-paper-cream p-0.5 rounded-full">
-            <BotanicalSeal size="sm" withHalo={true} class="text-cobalt-600" />
-          </div>
-          <div class="p-4 sm:p-5 rounded-xl border border-celeste-200/90 bg-paper-card shadow-sm">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] uppercase tracking-wider mb-1">
-              17:30 HS
-            </span>
-            <h4 class="font-serif text-lg font-semibold text-cobalt-900">Ceremonia religiosa de votos</h4>
-            <p class="font-serif text-xs text-cobalt-700/80 mt-1">
-              Bajo la arboleda de la capilla San Ignacio con música de cuerdas.
-            </p>
-          </div>
-        </div>
-
-        <!-- 2. Cóctel -->
-        <div class="relative group">
-          <div class="absolute -left-[27px] sm:-left-[31px] top-1 bg-paper-cream p-0.5 rounded-full">
-            <BotanicalSeal size="sm" withHalo={true} class="text-cobalt-600" />
-          </div>
-          <div class="p-4 sm:p-5 rounded-xl border border-celeste-200/90 bg-paper-card shadow-sm">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] uppercase tracking-wider mb-1">
-              19:00 HS
-            </span>
-            <h4 class="font-serif text-lg font-semibold text-cobalt-900">Atardecer &amp; copa de bienvenida</h4>
-            <p class="font-serif text-xs text-cobalt-700/80 mt-1">
-              Vinos de la finca, aperitivos de autor y charla entre los viñedos.
-            </p>
-          </div>
-        </div>
-
-        <!-- 3. Cena -->
-        <div class="relative group">
-          <div class="absolute -left-[27px] sm:-left-[31px] top-1 bg-paper-cream p-0.5 rounded-full">
-            <BotanicalSeal size="sm" withHalo={true} class="text-cobalt-600" />
-          </div>
-          <div class="p-4 sm:p-5 rounded-xl border border-celeste-200/90 bg-paper-card shadow-sm">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] uppercase tracking-wider mb-1">
-              21:00 HS
-            </span>
-            <h4 class="font-serif text-lg font-semibold text-cobalt-900">Cena compartida &amp; brindis</h4>
-            <p class="font-serif text-xs text-cobalt-700/80 mt-1">
-              Una mesa larga en la galería principal de la bodega.
-            </p>
-          </div>
-        </div>
-
-        <!-- 4. Fiesta -->
-        <div class="relative group">
-          <div class="absolute -left-[27px] sm:-left-[31px] top-1 bg-paper-cream p-0.5 rounded-full">
-            <BotanicalSeal size="sm" withHalo={true} class="text-cobalt-600" />
-          </div>
-          <div class="p-4 sm:p-5 rounded-xl border border-celeste-200/90 bg-paper-card shadow-sm">
-            <span class="inline-block px-2.5 py-0.5 rounded-md bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] uppercase tracking-wider mb-1">
-              23:30 HS
-            </span>
-            <h4 class="font-serif text-lg font-semibold text-cobalt-900">Música, baile y noche estrellada</h4>
-            <p class="font-serif text-xs text-cobalt-700/80 mt-1">
-              Hasta que la primera luz del domingo asome sobre los Andes.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         6. GALERÍA: COMPOSICIÓN EDITORIAL CON MARCOS CELESTE Y PLATA
-         ========================================================================= -->
-    <section class="space-y-6">
-      <div class="text-center space-y-1">
-        <span class="font-poster font-bold text-[11px] tracking-widest text-cobalt-600 uppercase">
-          RECUERDOS
-        </span>
-        <h3 class="font-serif text-3xl font-light text-cobalt-900">
-          fragmentos de nuestros días
-        </h3>
-      </div>
-
-      <!-- Composición Asimétrica de Láminas -->
-      <div class="grid grid-cols-12 gap-4 items-center pt-2">
-        
-        <!-- Foto 1 (vertical izquierda) -->
-        <div class="col-span-7 relative group">
-          <div class="p-2 rounded-lg border border-silver/80 bg-paper-card shadow-artisan">
-            <div class="overflow-hidden aspect-[3/4] relative rounded-sm">
-              <img
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
-                alt="Retrato de Martina y Rodrigo"
-                class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-                loading="lazy"
-              />
-              <!-- Velo tenue de cianotipia celeste -->
-              <div class="absolute inset-0 bg-celeste-300/10 mix-blend-multiply pointer-events-none"></div>
-            </div>
-          </div>
-          <span class="block font-serif italic text-xs text-cobalt-700 mt-2 text-left pl-1">
-            el atardecer en chacras
+    <!-- [UBICACIÓN Y CÓMO LLEGAR] -->
+    {data.locations?.enabled && (
+      <section class="space-y-6">
+        <div class="text-center space-y-1">
+          <span class="text-[11px] font-poster font-bold tracking-widest uppercase text-cobalt-600">
+            UBICACIÓN
           </span>
+          <h3 class="font-serif text-3xl font-light text-cobalt-900">
+            {data.locations.title || "dónde nos encontramos"}
+          </h3>
         </div>
 
-        <!-- Foto 2 y 3 (columna derecha) -->
-        <div class="col-span-5 space-y-4">
-          <div class="relative group">
-            <div class="p-1.5 rounded-lg border border-silver/80 bg-paper-card shadow-artisan">
-              <div class="overflow-hidden aspect-square relative rounded-sm">
-                <img
-                  src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80"
-                  alt="Manos entrelazadas"
-                  class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div class="absolute inset-0 bg-celeste-300/10 mix-blend-multiply pointer-events-none"></div>
+        <div class="space-y-4">
+          {data.locations.items.map((loc) => (
+            <div class="p-6 rounded-2xl border border-celeste-200 bg-white/75 backdrop-blur-sm shadow-paperCard space-y-3">
+              <div class="flex items-center justify-between pb-2 border-b border-celeste-100">
+                <span class="font-poster font-extrabold text-sm sm:text-base text-cobalt-900 uppercase">
+                  {loc.title}
+                </span>
+                <span class="font-poster font-bold text-xs text-cobalt-600 bg-celeste-100 px-2.5 py-1 rounded-md">
+                  {loc.timeText}
+                </span>
+              </div>
+              <p class="font-serif text-xs text-cobalt-700 leading-relaxed">
+                {loc.address}
+              </p>
+              {loc.note && (
+                <p class="font-serif italic text-xs text-cobalt-500">
+                  {loc.note}
+                </p>
+              )}
+              <div class="flex items-center gap-3 pt-2">
+                {loc.googleMapsUrl && (
+                  <a
+                    href={loc.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-full border border-cobalt-600 text-cobalt-700 text-xs font-serif hover:bg-cobalt-600 hover:text-white transition"
+                  >
+                    Google Maps &rarr;
+                  </a>
+                )}
+                {loc.wazeUrl && (
+                  <a
+                    href={loc.wazeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-full border border-celeste-300 text-cobalt-600 text-xs font-serif hover:bg-celeste-100 transition"
+                  >
+                    Waze &rarr;
+                  </a>
+                )}
               </div>
             </div>
-            <span class="block font-serif italic text-[11px] text-cobalt-700 mt-1 pl-1">
-              donde dijimos que sí
-            </span>
-          </div>
+          ))}
+        </div>
+      </section>
+    )}
 
-          <div class="relative group pt-1">
-            <div class="p-1.5 rounded-lg border border-silver/80 bg-paper-card shadow-artisan">
-              <div class="overflow-hidden aspect-[4/5] relative rounded-sm">
-                <img
-                  src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
-                  alt="Paseo entre viñedos"
-                  class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div class="absolute inset-0 bg-celeste-300/10 mix-blend-multiply pointer-events-none"></div>
+    <!-- [ITINERARIO DEL EVENTO] -->
+    {data.itinerary?.enabled && (
+      <section class="space-y-8">
+        <div class="text-center space-y-1">
+          <span class="text-[11px] font-poster font-bold tracking-widest uppercase text-cobalt-600">
+            ITINERARIO
+          </span>
+          <h3 class="font-serif text-3xl font-light text-cobalt-900">
+            {data.itinerary.title || "cronograma de la celebración"}
+          </h3>
+          {data.itinerary.subtitle && (
+            <p class="font-serif italic text-xs text-cobalt-600">
+              {data.itinerary.subtitle}
+            </p>
+          )}
+        </div>
+
+        <div class="relative pl-7 sm:pl-9 space-y-6 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-celeste-300 before:via-cobalt-500 before:to-celeste-300">
+          {data.itinerary.items.map((item) => (
+            <div class="relative group">
+              <div class="absolute -left-[27px] sm:-left-[31px] top-1 bg-paper-cream p-0.5 rounded-full">
+                <BotanicalSeal size="sm" withHalo={true} class="text-cobalt-600" />
+              </div>
+              <div class="p-4 rounded-xl border border-celeste-200 bg-white/70 backdrop-blur-sm shadow-sm space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] uppercase tracking-wider">
+                  {item.time}
+                </span>
+                <h4 class="font-serif text-lg font-semibold text-cobalt-900">{item.title}</h4>
+                {item.description && (
+                  <p class="font-serif text-xs text-cobalt-700/85">{item.description}</p>
+                )}
               </div>
             </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- [DRESS CODE] -->
+    {data.dressCode?.enabled && (
+      <section class="p-6 sm:p-7 rounded-2xl border border-celeste-200 bg-white/75 backdrop-blur-sm shadow-paperCard space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] tracking-wider uppercase">
+          {data.dressCode.title || "CÓDIGO DE VESTIMENTA"}
+        </span>
+        <h4 class="font-serif text-2xl text-cobalt-900 font-light">
+          {data.dressCode.code}
+        </h4>
+        <p class="font-serif text-sm leading-relaxed text-cobalt-800">
+          {data.dressCode.description}
+        </p>
+
+        {data.dressCode.colorPaletteSuggestions && data.dressCode.colorPaletteSuggestions.length > 0 && (
+          <div class="pt-2 flex items-center gap-2">
+            <span class="text-xs font-serif text-cobalt-600 mr-1">Paleta sugerida:</span>
+            {data.dressCode.colorPaletteSuggestions.map((color) => (
+              <span class="w-5 h-5 rounded-full border border-white shadow-sm" style={`background-color: ${color};`} />
+            ))}
+          </div>
+        )}
+
+        {data.dressCode.exclusiveColorNotice && (
+          <p class="font-serif italic text-xs text-amber-800 pt-1">
+            {data.dressCode.exclusiveColorNotice}
+          </p>
+        )}
+      </section>
+    )}
+
+    <!-- [GALERÍA DE FOTOS] -->
+    {data.gallery?.enabled && data.gallery.photos.length > 0 && (
+      <section class="space-y-6">
+        <div class="text-center space-y-1">
+          <span class="text-[11px] font-poster font-bold tracking-widest uppercase text-cobalt-600">
+            FOTOS
+          </span>
+          <h3 class="font-serif text-3xl font-light text-cobalt-900">
+            {data.gallery.title || "nuestros momentos"}
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-12 gap-4 items-center">
+          <div class="col-span-7">
+            <div class="p-1.5 border border-[#BACEE2] bg-white shadow-artisan rounded-sm">
+              <div class="aspect-[3/4] overflow-hidden">
+                <img 
+                  src={data.gallery.photos[0].url} 
+                  alt={data.gallery.photos[0].alt || 'Foto galería'} 
+                  class="w-full h-full object-cover transition duration-700 hover:scale-105" 
+                  loading="lazy" 
+                />
+              </div>
+            </div>
+            {data.gallery.photos[0].caption && (
+              <p class="font-serif italic text-xs text-cobalt-700 mt-1 pl-1">{data.gallery.photos[0].caption}</p>
+            )}
+          </div>
+
+          <div class="col-span-5 space-y-4">
+            {data.gallery.photos.slice(1, 3).map((photo) => (
+              <div>
+                <div class="p-1.5 border border-[#BACEE2] bg-white shadow-artisan rounded-sm">
+                  <div class="aspect-square overflow-hidden">
+                    <img 
+                      src={photo.url} 
+                      alt={photo.alt || 'Foto galería'} 
+                      class="w-full h-full object-cover transition duration-700 hover:scale-105" 
+                      loading="lazy" 
+                    />
+                  </div>
+                </div>
+                {photo.caption && (
+                  <p class="font-serif italic text-[11px] text-cobalt-700 mt-1 pl-1">{photo.caption}</p>
+                )}
+              </div>
+            ))}
           </div>
         </div>
+      </section>
+    )}
 
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         7. INFO ÚTIL: DRESS CODE & REGALOS EN TARJETAS DE PAPEL ARTESANAL
-         ========================================================================= -->
-    <section class="space-y-8">
-      
-      <!-- Código de Vestimenta -->
-      <div class="p-6 sm:p-7 rounded-2xl border border-celeste-200 bg-paper-card shadow-paperCard space-y-3 relative overflow-hidden">
+    <!-- [REGALOS / MESA DE REGALOS / CBU / ALIAS] -->
+    {data.gifts?.enabled && (
+      <section class="p-6 sm:p-7 rounded-2xl border border-celeste-200 bg-white/75 backdrop-blur-sm shadow-paperCard space-y-4">
         <span class="inline-block px-3 py-1 rounded-full bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] tracking-wider uppercase">
-          CÓDIGO DE VESTIMENTA
+          MESA DE REGALOS
         </span>
         <h4 class="font-serif text-2xl text-cobalt-900 font-light">
-          Elegante sereno
+          {data.gifts.title}
         </h4>
         <p class="font-serif text-sm leading-relaxed text-cobalt-800">
-          {data.dressCode?.description || "Traje formal o ambo oscuro para los caballeros; vestidos largos o midi con telas fluidas para las damas. Les sugerimos calzado cómodo para caminar sobre el pasto y grava de la finca."}
+          {data.gifts.message}
         </p>
 
-        <!-- Paleta sugerida con muestras celestes y cobalto -->
-        <div class="pt-2 flex items-center gap-2">
-          <span class="text-xs font-serif text-cobalt-600 mr-1">Tonos sugeridos:</span>
-          <span class="w-5 h-5 rounded-full bg-[#1E3F73] border border-white shadow-sm" title="Azul Profundo"></span>
-          <span class="w-5 h-5 rounded-full bg-[#346DB7] border border-white shadow-sm" title="Cobalto"></span>
-          <span class="w-5 h-5 rounded-full bg-[#ADD3F2] border border-white shadow-sm" title="Celeste Suave"></span>
-          <span class="w-5 h-5 rounded-full bg-[#C5BBAE] border border-white shadow-sm" title="Arena Cálido"></span>
-          <span class="w-5 h-5 rounded-full bg-[#4A5E4E] border border-white shadow-sm" title="Oliva"></span>
-        </div>
-
-        <p class="font-serif italic text-xs text-amber-800 pt-1">
-          {data.dressCode?.exclusiveColorNotice || "por favor reservar los tonos blancos y marfil exclusivamente para la novia."}
-        </p>
-      </div>
-
-      <!-- Regalos y Datos Bancarios -->
-      <div class="p-6 sm:p-7 rounded-2xl border border-celeste-200 bg-paper-card shadow-paperCard space-y-4 relative overflow-hidden">
-        <span class="inline-block px-3 py-1 rounded-full bg-celeste-100 text-cobalt-700 font-poster font-bold text-[11px] tracking-wider uppercase">
-          MESA DE REGALOS &amp; LUNA DE MIEL
-        </span>
-        <h4 class="font-serif text-2xl text-cobalt-900 font-light">
-          Un presente para nuestro viaje
-        </h4>
-        <p class="font-serif text-sm leading-relaxed text-cobalt-800">
-          {data.gifts?.message || "Nuestra mayor alegría es contar con su presencia y su abrazo en Mendoza. Si además desean hacernos un obsequio, pueden ayudarnos a construir nuestra luna de miel:"}
-        </p>
-
-        <!-- Bloque de datos bancarios con botones para copiar -->
-        {data.gifts?.bankAccounts && data.gifts.bankAccounts.length > 0 && (
-          <div class="p-4 sm:p-5 rounded-xl border border-celeste-200/90 bg-celeste-50/50 space-y-3 mt-3">
-            <div class="text-xs font-serif text-cobalt-900 font-semibold flex items-center justify-between">
-              <span>{data.gifts.bankAccounts[0].bankName}</span>
-              <span class="text-cobalt-600 font-normal">{data.gifts.bankAccounts[0].holderName}</span>
+        {data.gifts.bankAccounts.map((account) => (
+          <div class="p-4 rounded-xl border border-celeste-200 bg-celeste-50/60 space-y-2.5">
+            <div class="text-xs font-serif text-cobalt-900 font-bold flex justify-between">
+              <span>{account.bankName}</span>
+              <span class="font-normal text-cobalt-600">{account.holderName}</span>
             </div>
 
-            <!-- Fila Alias con Botón Copiar -->
-            <div class="flex items-center justify-between text-xs pt-2 border-t border-celeste-200">
+            <!-- Copiar Alias -->
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-celeste-200">
               <div>
                 <span class="text-cobalt-600 font-serif">Alias:</span>
-                <span class="font-poster font-bold text-cobalt-900 ml-1.5 select-all">
-                  {data.gifts.bankAccounts[0].alias}
-                </span>
+                <span class="font-poster font-bold text-cobalt-900 ml-1.5 select-all">{account.alias}</span>
               </div>
               <button
                 type="button"
                 class="copy-btn px-3 py-1 rounded-full bg-white border border-celeste-300 text-[11px] font-serif text-cobalt-700 hover:bg-cobalt-600 hover:text-white transition shadow-sm"
-                data-copy={data.gifts.bankAccounts[0].alias}
+                data-copy={account.alias}
               >
                 copiar alias
               </button>
             </div>
 
-            <!-- Fila CBU con Botón Copiar -->
-            <div class="flex items-center justify-between text-xs pt-2 border-t border-celeste-200">
+            <!-- Copiar CBU -->
+            <div class="flex items-center justify-between text-xs pt-1 border-t border-celeste-200">
               <div>
                 <span class="text-cobalt-600 font-serif">CBU:</span>
-                <span class="font-poster font-bold text-cobalt-900 ml-1.5 select-all text-[11px]">
-                  {data.gifts.bankAccounts[0].cbu}
-                </span>
+                <span class="font-poster font-bold text-cobalt-900 ml-1.5 select-all text-[11px]">{account.cbu}</span>
               </div>
               <button
                 type="button"
                 class="copy-btn px-3 py-1 rounded-full bg-white border border-celeste-300 text-[11px] font-serif text-cobalt-700 hover:bg-cobalt-600 hover:text-white transition shadow-sm"
-                data-copy={data.gifts.bankAccounts[0].cbu}
+                data-copy={account.cbu}
               >
                 copiar cbu
               </button>
             </div>
           </div>
-        )}
+        ))}
 
-        {data.gifts?.envelopeBoxAtVenueNotice && (
+        {data.gifts.envelopeBoxAtVenueNotice && (
           <p class="font-serif italic text-xs text-cobalt-600 pt-1">
             {data.gifts.envelopeBoxAtVenueNotice}
           </p>
         )}
-      </div>
+      </section>
+    )}
 
-    </section>
-
-    <!-- =========================================================================
-         8. CONFIRMACIÓN DE ASISTENCIA (TARJETA RSVP ILUMINADA EN CELESTE)
-         ========================================================================= -->
-    <section id="rsvp-section" class="p-6 sm:p-9 rounded-2xl border-2 border-celeste-200 bg-paper-card shadow-paperCard space-y-6 relative overflow-hidden">
-      
-      <!-- Mancha de acuarela superior derecha -->
-      <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-celeste-200/50 blur-xl pointer-events-none"></div>
-
-      <div class="text-center space-y-2">
-        <BotanicalSeal size="md" withHalo={true} class="mx-auto mb-1" />
-        <h3 class="font-serif text-3xl sm:text-4xl font-light text-cobalt-900">
-          confirmación de asistencia
-        </h3>
-        <p class="font-serif italic text-xs sm:text-sm text-cobalt-700 max-w-sm mx-auto">
-          {data.rsvp?.subtitle || "agradecemos confirmar tu presencia antes del 10 de noviembre para poder preparar cada detalle con cariño."}
-        </p>
-      </div>
-
-      <!-- Formulario RSVP -->
-      <form 
-        id="rsvp-form"
-        data-webhook={data.rsvp?.googleSheetWebhookUrl}
-        data-phone={data.rsvp?.whatsappPhone}
-        data-slug={data.slug}
-        class="space-y-5 pt-2"
-      >
-        <!-- Nombre y Apellido -->
-        <div class="space-y-1.5 text-left">
-          <label for="rsvp-name" class="block font-poster font-bold text-xs tracking-wider uppercase text-cobalt-900">
-            Nombre y Apellido *
-          </label>
-          <input
-            id="rsvp-name"
-            name="name"
-            type="text"
-            required
-            placeholder="Escribí tu nombre completo"
-            class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 placeholder:text-cobalt-400 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 focus:border-cobalt-600 transition shadow-sm"
-          />
-        </div>
-
-        <!-- ¿Asistirás? -->
-        <div class="space-y-1.5 text-left">
-          <label class="block font-poster font-bold text-xs tracking-wider uppercase text-cobalt-900">
-            ¿Podrás acompañarnos? *
-          </label>
-          <div class="grid grid-cols-2 gap-3">
-            <label class="flex items-center gap-2.5 p-3.5 bg-white border border-celeste-300 rounded-xl cursor-pointer hover:bg-celeste-50 transition has-[:checked]:border-cobalt-600 has-[:checked]:bg-celeste-100/60 shadow-sm">
-              <input type="radio" name="attends" value="si" checked class="accent-cobalt-600 w-4 h-4" />
-              <span class="font-serif text-xs font-semibold text-cobalt-900">Sí, con mucho gusto</span>
-            </label>
-            <label class="flex items-center gap-2.5 p-3.5 bg-white border border-celeste-300 rounded-xl cursor-pointer hover:bg-celeste-50 transition has-[:checked]:border-cobalt-600 has-[:checked]:bg-celeste-100/60 shadow-sm">
-              <input type="radio" name="attends" value="no" class="accent-cobalt-600 w-4 h-4" />
-              <span class="font-serif text-xs text-cobalt-800">No podré asistir</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Acompañantes y Menú -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-          <div class="space-y-1.5">
-            <label for="rsvp-companions-count" class="block font-poster font-bold text-xs tracking-wider uppercase text-cobalt-900">
-              Acompañantes
-            </label>
-            <select
-              id="rsvp-companions-count"
-              name="companionsCount"
-              class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition shadow-sm"
-            >
-              <option value="0">Voy solo / sola</option>
-              <option value="1">1 acompañante</option>
-              <option value="2">2 acompañantes</option>
-              <option value="3">3 acompañantes</option>
-            </select>
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="rsvp-dietary" class="block font-poster font-bold text-xs tracking-wider uppercase text-cobalt-900">
-              Menú / Restricciones
-            </label>
-            <select
-              id="rsvp-dietary"
-              name="dietary"
-              class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition shadow-sm"
-            >
-              {data.rsvp?.dietaryOptions.map((opt) => (
-                <option value={opt}>{opt}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <!-- Nombres de acompañantes (dinámico) -->
-        <div id="companions-names-group" class="space-y-1.5 text-left hidden">
-          <label for="rsvp-companions-names" class="block font-poster font-bold text-xs tracking-wider uppercase text-cobalt-900">
-            Nombres de tus acompañantes
-          </label>
-          <input
-            id="rsvp-companions-names"
-            name="companionsNames"
-            type="text"
-            placeholder="Ej: Sofía y Mateo"
-            class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 placeholder:text-cobalt-400 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition shadow-sm"
-          />
-        </div>
-
-        <!-- Canción para el DJ -->
-        <div class="space-y-1.5 text-left">
-          <label for="rsvp-song" class="block font-poster font-bold text-xs tracking-wider uppercase text-cobalt-900">
-            Canción que no puede faltar en la fiesta
-          </label>
-          <input
-            id="rsvp-song"
-            name="song"
-            type="text"
-            placeholder="Tema y artista para la pista"
-            class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 placeholder:text-cobalt-400 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition shadow-sm"
-          />
-        </div>
-
-        <!-- Mensaje para los novios -->
-        <div class="space-y-1.5 text-left">
-          <label for="rsvp-message" class="block font-poster font-bold text-xs tracking-wider uppercase text-cobalt-900">
-            Mensaje para nosotros (opcional)
-          </label>
-          <textarea
-            id="rsvp-message"
-            name="message"
-            rows="2"
-            placeholder="Dejanos tu saludo..."
-            class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 placeholder:text-cobalt-400 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition shadow-sm resize-none"
-          ></textarea>
-        </div>
-
-        <!-- Botón azul cobalto con efecto celeste -->
-        <div class="pt-3">
-          <button
-            id="rsvp-submit-btn"
-            type="submit"
-            class="w-full py-3.5 px-6 rounded-full bg-cobalt-600 hover:bg-cobalt-700 active:bg-cobalt-800 text-white font-serif tracking-wider text-sm sm:text-base transition-all duration-300 shadow-md hover:shadow-lg transform active:scale-[0.99] flex items-center justify-center gap-2"
-          >
-            <span id="rsvp-btn-text">Confirmar asistencia</span>
-            <span id="rsvp-btn-spinner" class="hidden animate-spin">
-              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-              </svg>
-            </span>
-          </button>
-        </div>
-
-        <!-- Mensaje de confirmación cálido -->
-        <div id="rsvp-feedback" class="hidden p-5 rounded-xl border border-celeste-300 bg-celeste-50 text-center space-y-2">
-          <p class="font-serif italic text-base text-cobalt-900" id="rsvp-feedback-msg">
-            ¡Muchas gracias por acompañarnos! Guardamos tu confirmación con mucho cariño.
+    <!-- [CONFIRMACIÓN DE ASISTENCIA (RSVP POR WAPP Y GOOGLE SHEETS)] -->
+    {data.rsvp?.enabled && (
+      <section id="rsvp-section" class="p-6 sm:p-8 rounded-2xl border-2 border-celeste-200 bg-white/80 backdrop-blur-sm shadow-paperCard space-y-6">
+        <div class="text-center space-y-1">
+          <BotanicalSeal size="md" withHalo={true} class="mx-auto" />
+          <h3 class="font-serif text-3xl font-light text-cobalt-900">
+            {data.rsvp.title || "confirmación de asistencia"}
+          </h3>
+          <p class="font-serif italic text-xs text-cobalt-600 max-w-sm mx-auto">
+            {data.rsvp.subtitle || data.rsvp.deadlineDateText}
           </p>
-          <div id="rsvp-whatsapp-backup" class="hidden pt-2">
+        </div>
+
+        <form
+          id="rsvp-form"
+          data-webhook={data.rsvp.googleSheetWebhookUrl}
+          data-phone={data.rsvp.whatsappPhone}
+          data-slug={data.slug}
+          data-method={data.rsvp.submissionMethod}
+          class="space-y-4"
+        >
+          <!-- Nombre -->
+          <div class="space-y-1 text-left">
+            <label for="rsvp-name" class="block font-poster font-bold text-xs uppercase text-cobalt-900">
+              Nombre y Apellido *
+            </label>
+            <input
+              id="rsvp-name"
+              name="name"
+              type="text"
+              required
+              placeholder="Escribí tu nombre completo"
+              class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition"
+            />
+          </div>
+
+          <!-- ¿Asistirás? -->
+          <div class="space-y-1 text-left">
+            <label class="block font-poster font-bold text-xs uppercase text-cobalt-900">
+              ¿Podrás acompañarnos? *
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center gap-2 p-3 bg-white border border-celeste-300 rounded-xl cursor-pointer hover:bg-celeste-50 transition has-[:checked]:border-cobalt-600 has-[:checked]:bg-celeste-100/60">
+                <input type="radio" name="attends" value="si" checked class="accent-cobalt-600 w-4 h-4" />
+                <span class="font-serif text-xs font-semibold text-cobalt-900">Sí, confirmo con gusto</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 bg-white border border-celeste-300 rounded-xl cursor-pointer hover:bg-celeste-50 transition has-[:checked]:border-cobalt-600 has-[:checked]:bg-celeste-100/60">
+                <input type="radio" name="attends" value="no" class="accent-cobalt-600 w-4 h-4" />
+                <span class="font-serif text-xs text-cobalt-800">No podré asistir</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Acompañantes y Menú -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            {data.rsvp.allowCompanions && (
+              <div class="space-y-1">
+                <label for="rsvp-companions-count" class="block font-poster font-bold text-xs uppercase text-cobalt-900">
+                  Acompañantes
+                </label>
+                <select
+                  id="rsvp-companions-count"
+                  name="companionsCount"
+                  class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition"
+                >
+                  <option value="0">Voy solo / sola</option>
+                  <option value="1">1 acompañante</option>
+                  <option value="2">2 acompañantes</option>
+                  <option value="3">3 acompañantes</option>
+                </select>
+              </div>
+            )}
+
+            {data.rsvp.dietaryOptions.length > 0 && (
+              <div class="space-y-1">
+                <label for="rsvp-dietary" class="block font-poster font-bold text-xs uppercase text-cobalt-900">
+                  Restricción de menú
+                </label>
+                <select
+                  id="rsvp-dietary"
+                  name="dietary"
+                  class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition"
+                >
+                  {data.rsvp.dietaryOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+
+          <!-- Nombres de acompañantes -->
+          <div id="companions-names-group" class="space-y-1 text-left hidden">
+            <label for="rsvp-companions-names" class="block font-poster font-bold text-xs uppercase text-cobalt-900">
+              Nombres de acompañantes
+            </label>
+            <input
+              id="rsvp-companions-names"
+              name="companionsNames"
+              type="text"
+              placeholder="Ej: Sofía y Mateo"
+              class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition"
+            />
+          </div>
+
+          <!-- Sugerir canciones para la fiesta -->
+          {data.rsvp.allowSongSuggestion && (
+            <div class="space-y-1 text-left">
+              <label for="rsvp-song" class="block font-poster font-bold text-xs uppercase text-cobalt-900">
+                Sugerir una canción para la pista
+              </label>
+              <input
+                id="rsvp-song"
+                name="song"
+                type="text"
+                placeholder="Tema y artista para el DJ"
+                class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition"
+              />
+            </div>
+          )}
+
+          <!-- Mensaje -->
+          {data.rsvp.allowMessageToHosts && (
+            <div class="space-y-1 text-left">
+              <label for="rsvp-message" class="block font-poster font-bold text-xs uppercase text-cobalt-900">
+                Mensaje para los anfitriones (opcional)
+              </label>
+              <textarea
+                id="rsvp-message"
+                name="message"
+                rows="2"
+                placeholder="Dejanos tu saludo..."
+                class="w-full px-4 py-3 bg-white border border-celeste-300 rounded-xl text-cobalt-900 font-serif text-sm focus:outline-none focus:ring-2 focus:ring-celeste-300 transition resize-none"
+              ></textarea>
+            </div>
+          )}
+
+          <!-- Botón de Envío -->
+          <div class="pt-2">
+            <button
+              id="rsvp-submit-btn"
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-full bg-cobalt-600 hover:bg-cobalt-700 text-white font-serif tracking-wider text-sm transition shadow-md flex items-center justify-center gap-2"
+            >
+              <span id="rsvp-btn-text">Confirmar asistencia por WhatsApp</span>
+              <span id="rsvp-btn-spinner" class="hidden animate-spin">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Mensaje de éxito -->
+          <div id="rsvp-feedback" class="hidden p-4 rounded-xl border border-celeste-300 bg-celeste-50 text-center space-y-2">
+            <p class="font-serif italic text-sm text-cobalt-900" id="rsvp-feedback-msg">
+              {data.rsvp.successMessage || "¡Muchas gracias! Tu confirmación fue enviada con éxito."}
+            </p>
+          </div>
+        </form>
+
+        <!-- Descargar lista de invitados / Ver hoja de confirmados (para dueños de la tarjeta) -->
+        {data.rsvp.guestListAdminUrl && (
+          <div class="pt-4 border-t border-celeste-100 text-center">
             <a
-              id="rsvp-whatsapp-link"
-              href="#"
+              href={data.rsvp.guestListAdminUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-block text-xs font-serif text-cobalt-700 underline underline-offset-4 hover:text-cobalt-900 font-semibold"
+              class="inline-flex items-center gap-1.5 text-[11px] font-serif text-cobalt-600 hover:text-cobalt-900 underline underline-offset-4"
             >
-              Enviar también copia por WhatsApp a los novios &rarr;
+              <span>Acceso anfitriones: ver y descargar lista de confirmados</span>
+              <span>&rarr;</span>
             </a>
           </div>
-        </div>
-      </form>
-    </section>
+        )}
+      </section>
+    )}
 
-    <!-- =========================================================================
-         9. CIERRE: FIRMA MANUSCRITA Y FLOR COMO SELLO FINAL
-         ========================================================================= -->
-    <footer class="pt-10 pb-16 text-center space-y-6">
+    <!-- [REDES SOCIALES & HASHTAG] -->
+    {data.social?.enabled && (
+      <section class="text-center space-y-2 p-6 rounded-2xl border border-celeste-200 bg-white/70 backdrop-blur-sm">
+        <span class="text-[11px] font-poster font-bold tracking-widest uppercase text-cobalt-600">
+          COMPARTÍ TUS FOTOS
+        </span>
+        <h4 class="font-serif text-2xl font-light text-cobalt-900">
+          {data.social.hashtag}
+        </h4>
+        {data.social.instructions && (
+          <p class="font-serif italic text-xs text-cobalt-700 max-w-xs mx-auto">
+            {data.social.instructions}
+          </p>
+        )}
+        {data.social.instagramFilterUrl && (
+          <div class="pt-2">
+            <a
+              href={data.social.instagramFilterUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block px-4 py-2 rounded-full border border-cobalt-600 text-cobalt-700 text-xs font-serif hover:bg-cobalt-600 hover:text-white transition"
+            >
+              Abrir filtro de Instagram &rarr;
+            </a>
+          </div>
+        )}
+      </section>
+    )}
+
+    <!-- [CIERRE DE LA TARJETA] -->
+    <footer class="pt-8 pb-14 text-center space-y-5">
       <BotanicalSeal size="md" withHalo={true} class="mx-auto text-cobalt-700" />
-
-      <div class="space-y-2">
+      <div class="space-y-1">
         <p class="font-serif italic text-xs tracking-wide text-cobalt-600">
           los esperamos con el corazón abierto
         </p>
-        <p class="font-signature text-6xl sm:text-7xl text-cobalt-800">
-          Martina &amp; Rodrigo
+        <p class="font-signature text-6xl text-cobalt-800">
+          {data.general.hosts.shortNames}
         </p>
       </div>
-
-      <div class="pt-6 flex items-center justify-center gap-3">
+      <div class="pt-4 flex items-center justify-center gap-3">
         <span class="w-8 h-[1px] bg-celeste-300"></span>
-        <span class="text-[11px] font-poster font-bold tracking-widest text-cobalt-500 uppercase">
-          28 • 11 • 2026 • MENDOZA
+        <span class="text-[10px] font-poster font-bold tracking-widest text-cobalt-500 uppercase">
+          {data.general.eventDateShort || "28 DE NOVIEMBRE"} • {data.general.locationSummary}
         </span>
         <span class="w-8 h-[1px] bg-celeste-300"></span>
       </div>
@@ -739,10 +693,10 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
 </div>
 
 <!-- =========================================================================
-     SCRIPTS DE CLIENTE: MÚSICA, CUENTA REGRESIVA, COPIAR & RSVP
+     SCRIPTS DEL CLIENTE
      ========================================================================= -->
 <script is:inline>
-  // 1. Control de Música Ambiente
+  // 1. Audio
   const audio = document.getElementById('invitation-audio');
   const musicBtn = document.getElementById('music-toggle-btn');
   const iconPlaying = document.getElementById('music-icon-playing');
@@ -754,9 +708,7 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
         audio.play().then(() => {
           iconPlaying?.classList.remove('hidden');
           iconPaused?.classList.add('hidden');
-        }).catch(err => {
-          console.warn('Audio play error:', err);
-        });
+        }).catch(err => console.warn('Audio play error:', err));
       } else {
         audio.pause();
         iconPlaying?.classList.add('hidden');
@@ -765,7 +717,25 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
     });
   }
 
-  // 2. Cuenta Regresiva
+  // 2. Descarga de archivo .ics (Apple Calendar / Outlook)
+  const icsBtn = document.getElementById('download-ics-btn');
+  if (icsBtn) {
+    icsBtn.addEventListener('click', () => {
+      const icsData = decodeURIComponent(icsBtn.dataset.ics || '');
+      const filename = icsBtn.dataset.filename || 'evento.ics';
+      const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  // 3. Cuenta regresiva viva
   const countdownContainer = document.getElementById('countdown-container');
   if (countdownContainer) {
     const targetIso = countdownContainer.dataset.target;
@@ -803,7 +773,7 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
     setInterval(updateCountdown, 1000);
   }
 
-  // 3. Copiar CBU / Alias
+  // 4. Copiar CBU / Alias
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const textToCopy = btn.getAttribute('data-copy');
@@ -821,7 +791,7 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
     });
   });
 
-  // 4. Mostrar campo dinámico de acompañantes
+  // 5. Desplegar acompañantes
   const companionsCountSelect = document.getElementById('rsvp-companions-count');
   const companionsNamesGroup = document.getElementById('companions-names-group');
   if (companionsCountSelect && companionsNamesGroup) {
@@ -835,14 +805,12 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
     });
   }
 
-  // 5. Envío del Formulario RSVP
+  // 6. Formulario RSVP con WhatsApp y Webhook
   const rsvpForm = document.getElementById('rsvp-form');
   const submitBtn = document.getElementById('rsvp-submit-btn');
   const btnText = document.getElementById('rsvp-btn-text');
   const btnSpinner = document.getElementById('rsvp-btn-spinner');
   const feedback = document.getElementById('rsvp-feedback');
-  const whatsappBackup = document.getElementById('rsvp-whatsapp-backup');
-  const whatsappLink = document.getElementById('rsvp-whatsapp-link');
 
   if (rsvpForm) {
     rsvpForm.addEventListener('submit', async (e) => {
@@ -850,7 +818,7 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
 
       if (btnSpinner && btnText) {
         btnSpinner.classList.remove('hidden');
-        btnText.textContent = 'Guardando...';
+        btnText.textContent = 'Abriendo WhatsApp...';
       }
 
       const formData = new FormData(rsvpForm);
@@ -868,10 +836,11 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
       const webhookUrl = rsvpForm.dataset.webhook;
       const phone = rsvpForm.dataset.phone;
 
-      // Mensaje WhatsApp
-      const waMsg = `¡Hola Martina y Rodrigo! Les confirmo mi asistencia:\n\n*Nombre:* ${dataPayload.name}\n*Asistencia:* ${dataPayload.attends ? 'Sí, asistiré con gusto' : 'No podré asistir'}\n*Acompañantes:* ${dataPayload.companionsCount} (${dataPayload.companionsNames || 'N/A'})\n*Menú:* ${dataPayload.dietary}\n*Canción:* ${dataPayload.song || '-'}\n*Mensaje:* ${dataPayload.message || '-'}`;
+      // Mensaje estructurado de WhatsApp
+      const waMsg = `¡Hola! Confirmo mi asistencia:\n\n*Nombre:* ${dataPayload.name}\n*Asistencia:* ${dataPayload.attends ? 'Sí, confirmo con gusto' : 'No podré asistir'}\n*Acompañantes:* ${dataPayload.companionsCount} (${dataPayload.companionsNames || 'Ninguno'})\n*Menú:* ${dataPayload.dietary}\n*Canción:* ${dataPayload.song || '-'}\n*Mensaje:* ${dataPayload.message || '-'}`;
       const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(waMsg)}`;
 
+      // Guardar también en Google Sheets si está disponible
       if (webhookUrl && !webhookUrl.includes('EJEMPLO_WEBHOOK_URL')) {
         try {
           await fetch(webhookUrl, {
@@ -885,20 +854,18 @@ const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio
         }
       }
 
+      // Abrir WhatsApp directamente
+      window.open(waUrl, '_blank');
+
       if (btnSpinner && btnText) {
         btnSpinner.classList.add('hidden');
-        btnText.textContent = '¡Confirmación enviada!';
+        btnText.textContent = '¡Confirmado!';
       }
       submitBtn?.setAttribute('disabled', 'true');
       submitBtn?.classList.add('opacity-80', 'cursor-not-allowed');
 
       if (feedback) {
         feedback.classList.remove('hidden');
-      }
-
-      if (whatsappBackup && whatsappLink && phone) {
-        whatsappLink.href = waUrl;
-        whatsappBackup.classList.remove('hidden');
       }
     });
   }
