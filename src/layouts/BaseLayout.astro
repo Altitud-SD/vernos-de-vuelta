@@ -9,30 +9,11 @@ interface Props {
   description?: string;
 }
 
-const { data, theme, title: customTitle, description: customDescription } = Astro.props;
+const { data, theme: _theme, title: customTitle, description: customDescription } = Astro.props;
 
-const pageTitle = customTitle || data?.meta?.title || 'Martina & Rodrigo | 28 de Noviembre de 2026';
-const pageDescription = customDescription || data?.meta?.description || 'Nuestra invitación de boda en Mendoza.';
+const pageTitle = customTitle || data?.meta?.title || 'Tini & Rodri | Nuestra Boda';
+const pageDescription = customDescription || data?.meta?.description || 'Los esperamos con mucho amor.';
 const ogImage = data?.meta?.ogImage || '/og-default.jpg';
-
-// Paleta cálida artesanal: Crema papel, celeste acuarela y azul cobalto/delft
-const colors = theme?.colors || {
-  primary: '#346DB7',
-  primaryHover: '#225091',
-  secondary: '#1E3F73',
-  accent: '#9BC4EC',
-  background: '#F4F0E6',
-  surface: '#FAF8F2',
-  textMain: '#162844',
-  textMuted: '#436187',
-  border: '#BED6EE',
-};
-
-const fonts = theme?.fonts || {
-  heading: "'Cormorant Garamond', Georgia, serif",
-  body: "'Cormorant Garamond', Georgia, serif",
-  script: "'Mrs Saint Delafield', cursive",
-};
 ---
 
 <!doctype html>
@@ -52,59 +33,67 @@ const fonts = theme?.fonts || {
     <meta property="og:description" content={pageDescription} />
     {ogImage && <meta property="og:image" content={ogImage} />}
 
-    <!-- Google Fonts seleccionadas -->
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <!-- Google Fonts: Inter y Mrs Saint Delafield -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Mrs+Saint+Delafield&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mrs+Saint+Delafield&display=swap" />
 
-    <!-- Variables CSS inyectadas y textura de papel artesanal -->
-    <style is:inline set:html={`
+    <style is:inline>
       :root {
-        --color-primary: ${colors.primary};
-        --color-primary-hover: ${colors.primaryHover || colors.primary};
-        --color-secondary: ${colors.secondary};
-        --color-accent: ${colors.accent};
-        --color-background: ${colors.background};
-        --color-surface: ${colors.surface};
-        --color-text-main: ${colors.textMain};
-        --color-text-muted: ${colors.textMuted};
-        --color-border: ${colors.border};
-        --font-heading: ${fonts.heading};
-        --font-body: ${fonts.body};
-        --font-script: ${fonts.script || fonts.heading};
+        --color-cream: #EFEDE0;
+        --color-porcelain: #3F6BC4;
+        --color-navy: #1F3A80;
+        --color-celeste: #9DB8E8;
+        --color-lila: #D9C8EE;
+        --color-pink: #F0C9E4;
+        --color-pearl: #D8D8D6;
+        --color-charcoal: #1B1B1B;
       }
 
-      /* Papel de algodón cálido con leve punteado artesanal */
       body {
-        background-color: var(--color-background);
-        background-image: radial-gradient(rgba(52, 109, 183, 0.04) 1px, transparent 0);
-        background-size: 28px 28px;
-        color: var(--color-text-main);
+        background-color: #EFEDE0;
+        color: #1B1B1B;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
       }
 
-      /* Ruido microscópico de fibra de papel */
-      .paper-fiber-overlay {
+      /* Microtextura de grano orgánico sobre el papel */
+      .organic-noise {
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
       }
 
-      /* Bordes de marco plateado con leve brillo */
-      .silver-double-border {
-        border: 1px solid rgba(180, 195, 212, 0.7);
-        outline: 1px solid rgba(215, 226, 238, 0.9);
-        outline-offset: 3px;
+      /* Animación de la cinta continua (marquee) */
+      @keyframes ticker {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
       }
 
-      /* Manchas de acuarela celestes orgánicas */
-      .watercolor-splash {
-        filter: blur(28px);
-        mix-blend-mode: multiply;
-        pointer-events: none;
+      .animate-marquee {
+        display: flex;
+        width: 200%;
+        animation: ticker 25s linear infinite;
       }
-    `} />
+
+      .animate-marquee:hover {
+        animation-play-state: paused;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-marquee {
+          animation: none !important;
+          width: 100% !important;
+          justify-content: center;
+        }
+      }
+    </style>
   </head>
-  <body class="min-h-screen font-serif antialiased selection:bg-celeste-200 selection:text-cobalt-900 relative">
-    <!-- Capa de fibra táctil de papel -->
-    <div class="fixed inset-0 pointer-events-none paper-fiber-overlay z-50" aria-hidden="true"></div>
+  <body class="min-h-screen bg-[#EFEDE0] text-[#1B1B1B] font-sans antialiased selection:bg-[#9DB8E8] selection:text-[#1F3A80] relative">
+    <div class="fixed inset-0 pointer-events-none organic-noise z-50" aria-hidden="true"></div>
     <slot />
   </body>
 </html>

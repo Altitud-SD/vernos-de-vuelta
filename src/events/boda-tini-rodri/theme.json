@@ -1,25 +1,25 @@
 {
-  "name": "Cyanotype Editorial Paper & Celeste Acuarela",
+  "name": "Porcelain Blue & Botanical Toile",
   "fonts": {
-    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Mrs+Saint+Delafield&display=swap",
-    "heading": "'Cormorant Garamond', Georgia, serif",
-    "body": "'Cormorant Garamond', Georgia, serif",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mrs+Saint+Delafield&display=swap",
+    "heading": "'Mrs Saint Delafield', cursive",
+    "body": "Inter, system-ui, -apple-system, sans-serif",
     "script": "'Mrs Saint Delafield', cursive"
   },
   "colors": {
-    "primary": "#346DB7",
-    "primaryHover": "#225091",
-    "secondary": "#1E3F73",
-    "accent": "#9BC4EC",
-    "background": "#F4F0E6",
-    "surface": "#FAF8F2",
-    "textMain": "#162844",
-    "textMuted": "#436187",
-    "border": "#BED6EE"
+    "primary": "#3F6BC4",
+    "primaryHover": "#3158A6",
+    "secondary": "#1F3A80",
+    "accent": "#9DB8E8",
+    "background": "#EFEDE0",
+    "surface": "#FBF9F2",
+    "textMain": "#1B1B1B",
+    "textMuted": "#5A6578",
+    "border": "#D8D8D6"
   },
   "styling": {
-    "borderRadius": "0.375rem",
-    "stylePreset": "cyanotype-editorial",
+    "borderRadius": "9999px",
+    "stylePreset": "porcelain-botanical",
     "animations": true
   }
 }
