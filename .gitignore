@@ -1,0 +1,14 @@
+# build and dependencies
+dist/
+node_modules/
+.astro/
+
+# Environment files
+.env
+.env.production
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+

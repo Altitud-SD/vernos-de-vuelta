@@ -1,0 +1,197 @@
+{
+  "slug": "boda-tini-rodri",
+  "meta": {
+    "title": "Martina & Rodrigo | 28 de Noviembre de 2026",
+    "description": "Una celebración íntima entre viñedos y amigos. Mendoza, Argentina.",
+    "ogImage": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
+  },
+  "general": {
+    "celebrationType": "boda",
+    "hosts": {
+      "primary": "Martina",
+      "secondary": "Rodrigo",
+      "shortNames": "Martina & Rodrigo",
+      "monogram": "M & R"
+    },
+    "eventDate": "Sábado 28 de Noviembre de 2026",
+    "eventTime": "17:30 hs",
+    "locationSummary": "Mendoza, Argentina"
+  },
+  "entrance": {
+    "enabled": false,
+    "type": "wax-seal-envelope",
+    "title": "Nuestra Boda",
+    "subtitle": "Martina & Rodrigo",
+    "buttonText": "Ingresar",
+    "instructionsText": "Tocar suavemente para ingresar",
+    "audioAutoTrigger": false
+  },
+  "hero": {
+    "mediaType": "image",
+    "mediaUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=85",
+    "mobileMediaUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+    "badge": "nuestra boda",
+    "welcomePhrase": "con alegría y serena emoción los invitamos a celebrar nuestra unión"
+  },
+  "quote": {
+    "enabled": true,
+    "text": "Queremos detener el tiempo por una noche, rodearnos de las personas que hacen nuestra vida más luminosa y brindar por el camino que empezamos a caminar juntos.",
+    "author": "martina y rodrigo"
+  },
+  "countdown": {
+    "enabled": true,
+    "targetDateIso": "2026-11-28T17:30:00-03:00",
+    "title": "nos vemos en",
+    "completedMessage": "hoy celebramos juntos",
+    "labels": {
+      "days": "días",
+      "hours": "horas",
+      "minutes": "minutos",
+      "seconds": "segundos"
+    }
+  },
+  "itinerary": {
+    "enabled": true,
+    "title": "el transcurso de la tarde y la noche",
+    "items": [
+      {
+        "id": "ceremonia",
+        "time": "17:30 HS",
+        "title": "Ceremonia de votos",
+        "description": "Bajo la arboleda de la capilla, con música de cuerdas y la cordillera de fondo.",
+        "venueName": "Capilla San Ignacio",
+        "address": "Calle Las Palmeras 1420, Chacras de Coria",
+        "googleMapsUrl": "https://maps.google.com/?q=Chacras+de+Coria+Mendoza",
+        "icon": "church",
+        "note": "agradecemos llegar unos minutos antes para comenzar en calma."
+      },
+      {
+        "id": "coctel",
+        "time": "19:00 HS",
+        "title": "Atardecer & copa de bienvenida",
+        "description": "Vinos mendocinos, pequeños bocados de estación y charla entre los viñedos.",
+        "venueName": "Jardines de Bodega Los Enamorados",
+        "address": "Ruta Provincial 82 Km 22, Luján de Cuyo",
+        "googleMapsUrl": "https://maps.google.com/?q=Lujan+de+Cuyo+Mendoza",
+        "icon": "cocktail"
+      },
+      {
+        "id": "cena",
+        "time": "21:00 HS",
+        "title": "Cena compartida",
+        "description": "Una mesa larga, platos al fuego y el brindis que tanto esperamos.",
+        "venueName": "Galería Principal",
+        "address": "Bodega Los Enamorados",
+        "icon": "dinner"
+      },
+      {
+        "id": "fiesta",
+        "time": "23:30 HS",
+        "title": "Música, brindis y baile",
+        "description": "Hasta que las estrellas den paso a la primera luz del domingo.",
+        "venueName": "Pista del Patio Viejo",
+        "address": "Bodega Los Enamorados",
+        "icon": "party"
+      }
+    ]
+  },
+  "dressCode": {
+    "enabled": true,
+    "code": "ELEGANTE SERENO",
+    "title": "vestimenta sugerida",
+    "description": "Traje formal o ambo oscuro para los caballeros; vestidos largos o midi con telas fluidas para las damas. Les sugerimos calzado cómodo para caminar sobre el pasto y grava de la finca.",
+    "colorPaletteSuggestions": [
+      "#2A3A55",
+      "#3F78C4",
+      "#8CA8BA",
+      "#D2CBC0",
+      "#485547"
+    ],
+    "exclusiveColorNotice": "por favor reservar los tonos blancos y marfil exclusivamente para la novia."
+  },
+  "gifts": {
+    "enabled": true,
+    "title": "un presente para nuestro viaje",
+    "message": "Nuestra mayor alegría es contar con su presencia y su abrazo en Mendoza. Si además desean hacernos un obsequio, pueden ayudarnos a construir nuestra luna de miel:",
+    "envelopeBoxAtVenueNotice": "También dispondremos de un pequeño cofre para mensajes y sobres en la entrada de la bodega.",
+    "bankAccounts": [
+      {
+        "bankName": "Banco Galicia",
+        "accountType": "Caja de Ahorro en Pesos",
+        "accountNumber": "4019284-5 182-1",
+        "cbu": "0070182830004019284512",
+        "alias": "MARTINA.RODRIGO.BODA",
+        "holderName": "Martina Stoessel y Rodrigo De Paul",
+        "taxId": "27-39182736-4"
+      }
+    ],
+    "registries": []
+  },
+  "gallery": {
+    "enabled": true,
+    "title": "fragmentos de nuestros días",
+    "subtitle": "pequeños instantes capturados en el camino hacia aquí",
+    "photos": [
+      {
+        "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+        "alt": "Retrato de Martina y Rodrigo entre luces tenues",
+        "caption": "el atardecer en chacras",
+        "aspectRatio": "portrait"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85",
+        "alt": "Manos entrelazadas en la costa",
+        "caption": "donde dijimos que sí",
+        "aspectRatio": "landscape"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85",
+        "alt": "Caminando entre viñas al caer el sol",
+        "caption": "las primeras viñas",
+        "aspectRatio": "portrait"
+      }
+    ]
+  },
+  "rsvp": {
+    "enabled": true,
+    "title": "confirmación de asistencia",
+    "subtitle": "agradecemos confirmar tu presencia antes del 10 de noviembre para poder preparar cada detalle con cariño.",
+    "deadlineDateText": "confirmar antes del 10 de noviembre de 2026",
+    "deadlineDateIso": "2026-11-10T23:59:59-03:00",
+    "submissionMethod": "hybrid",
+    "googleSheetWebhookUrl": "https://script.google.com/macros/s/AKfycbz_EJEMPLO_WEBHOOK_URL/exec",
+    "whatsappPhone": "5491155551234",
+    "whatsappCustomMessageTemplate": "Hola Martina y Rodrigo! Les confirmo mi asistencia a su boda.\n\nNombre: {nombre}\nAsistencia: {asistencia}\nAcompañantes: {acompanantes}\nMenú especial: {restricciones}\nCanción sugerida: {cancion}\nMensaje: {mensaje}",
+    "allowCompanions": true,
+    "maxCompanions": 3,
+    "dietaryOptions": [
+      "Sin restricciones",
+      "Celíaco / Sin TACC",
+      "Vegetariano",
+      "Vegano",
+      "Intolerante a la lactosa"
+    ],
+    "allowSongSuggestion": true,
+    "allowMessageToHosts": true,
+    "successMessage": "Muchas gracias por acompañarnos. Guardamos tu confirmación con mucho cariño."
+  },
+  "music": {
+    "enabled": true,
+    "audioUrl": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-wedding-114251.mp3",
+    "songTitle": "Clair de Lune (Acoustic Strings)",
+    "artistName": "Claude Debussy",
+    "autoplayOnEntrance": false
+  },
+  "social": {
+    "hashtag": "#martinayrodrigo",
+    "instructions": "si tomas fotos durante la noche, nos encantaría que uses la etiqueta para revivir cada momento."
+  },
+  "calendar": {
+    "enabled": true,
+    "eventTitle": "Boda Martina & Rodrigo",
+    "eventDescription": "Ceremonia en Capilla San Ignacio y celebración en Bodega Los Enamorados, Mendoza.",
+    "location": "Capilla San Ignacio, Chacras de Coria, Mendoza, Argentina",
+    "startDateIso": "20261128T203000Z",
+    "endDateIso": "20261129T080000Z"
+  }
+}

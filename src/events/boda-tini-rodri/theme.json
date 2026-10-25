@@ -1,0 +1,25 @@
+{
+  "name": "Cyanotype Editorial Paper & Celeste Acuarela",
+  "fonts": {
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Mrs+Saint+Delafield&display=swap",
+    "heading": "'Cormorant Garamond', Georgia, serif",
+    "body": "'Cormorant Garamond', Georgia, serif",
+    "script": "'Mrs Saint Delafield', cursive"
+  },
+  "colors": {
+    "primary": "#346DB7",
+    "primaryHover": "#225091",
+    "secondary": "#1E3F73",
+    "accent": "#9BC4EC",
+    "background": "#F4F0E6",
+    "surface": "#FAF8F2",
+    "textMain": "#162844",
+    "textMuted": "#436187",
+    "border": "#BED6EE"
+  },
+  "styling": {
+    "borderRadius": "0.375rem",
+    "stylePreset": "cyanotype-editorial",
+    "animations": true
+  }
+}

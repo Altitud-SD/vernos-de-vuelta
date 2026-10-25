@@ -1,0 +1,122 @@
+---
+interface Props {
+  class?: string;
+  framed?: boolean;
+}
+
+const { class: className = '', framed = true } = Astro.props;
+---
+
+<div class={`botanical-art-wrapper relative inline-block ${className}`}>
+  <!-- Marco doble plateado fino / Passepartout artesanal -->
+  <div class={framed ? "p-3 sm:p-4 relative bg-[#FAF7F0] border border-silver-dark/60 shadow-artisan" : ""}>
+    {framed && (
+      <div class="absolute inset-1.5 sm:inset-2 border border-silver/80 pointer-events-none" />
+    )}
+
+    <!-- Lámina de arte impresa sobre papel crema con nubes de acuarela celeste -->
+    <div class="relative overflow-hidden bg-[#FAF6EE] w-full max-w-[300px] sm:max-w-[360px] aspect-[4/5] mx-auto flex items-center justify-center p-4">
+      
+      <!-- Fondo de Acuarela Celeste & Cobalto Difuminada (muy visible y con textura) -->
+      <div class="absolute inset-0 pointer-events-none">
+        <!-- Mancha celeste vibrante superior izquierda -->
+        <div class="absolute -top-6 -left-8 w-56 h-56 rounded-full bg-celeste-200/70 blur-2xl transform rotate-12"></div>
+        <!-- Mancha celeste suave central -->
+        <div class="absolute top-1/4 -right-6 w-52 h-52 rounded-full bg-celeste-300/50 blur-xl"></div>
+        <!-- Mancha cobalto profunda inferior -->
+        <div class="absolute -bottom-10 left-1/4 w-60 h-60 rounded-full bg-celeste-100/90 blur-2xl"></div>
+        <!-- Veladura de acuarela cielo con degradé -->
+        <div class="absolute inset-0 bg-gradient-to-b from-celeste-100/30 via-transparent to-celeste-200/25"></div>
+      </div>
+
+      <!-- Ilustración Botánica: Flor de Loto en Cianotipia Azul / Grabado en Tinta -->
+      <svg
+        viewBox="0 0 320 380"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-full h-full relative z-10 text-cobalt-600 transform transition-transform duration-700 hover:scale-[1.02]"
+        aria-label="Ilustración botánica de flor de loto en cianotipia celeste y azul"
+      >
+        <defs>
+          <!-- Filtro de textura de tinta y papel -->
+          <filter id="inkTexture" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+
+          <!-- Gradiente de acuarela de pétalos celestes y cobalto -->
+          <linearGradient id="lotusCyanWash" x1="160" y1="40" x2="160" y2="330" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9BC4EC" stop-opacity="0.8" />
+            <stop offset="45%" stop-color="#346DB7" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#1E3F73" stop-opacity="0.85" />
+          </linearGradient>
+
+          <linearGradient id="softPetalFill" x1="160" y1="60" x2="160" y2="260" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#CBE2F7" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#8AC1ED" stop-opacity="0.3" />
+          </linearGradient>
+        </defs>
+
+        <g filter="url(#inkTexture)">
+          <!-- Lavado de acuarela celeste sobre los pétalos de fondo -->
+          <path d="M160 65 C125 110 110 175 125 240 C142 258 178 258 195 240 C210 175 195 110 160 65 Z" fill="url(#softPetalFill)" />
+          <path d="M160 88 C105 125 85 185 105 245 C132 262 188 262 215 245 C235 185 215 125 160 88 Z" fill="url(#softPetalFill)" opacity="0.8" />
+
+          <!-- Tallo central de la flor con nervadura fina -->
+          <path d="M160 252 Q158 305 161 350" stroke="#1E3F73" stroke-width="1.8" stroke-linecap="round" />
+          <!-- Pequeñas hojas acuáticas inferiores -->
+          <path d="M161 285 Q135 302 110 296 Q132 312 160 302" fill="#ADD3F2" fill-opacity="0.4" stroke="#1E3F73" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M160 295 Q188 312 212 305 Q188 322 161 314" fill="#ADD3F2" fill-opacity="0.4" stroke="#1E3F73" stroke-width="1.2" stroke-linecap="round" />
+
+          <!-- Pétalo central en tinta azul cobalto -->
+          <path d="M160 55 C140 100 132 165 144 246 C154 250 166 250 176 246 C188 165 180 100 160 55 Z" 
+                fill="url(#lotusCyanWash)" stroke="#162C50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Nervaduras del pétalo central -->
+          <path d="M160 68 V246" stroke="#162C50" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.75" />
+          <path d="M160 120 Q148 150 146 185" stroke="#162C50" stroke-width="0.7" opacity="0.6" />
+          <path d="M160 120 Q172 150 174 185" stroke="#162C50" stroke-width="0.7" opacity="0.6" />
+          <path d="M160 160 Q148 190 147 218" stroke="#162C50" stroke-width="0.7" opacity="0.6" />
+          <path d="M160 160 Q172 190 173 218" stroke="#162C50" stroke-width="0.7" opacity="0.6" />
+
+          <!-- Pétalo izquierdo interior -->
+          <path d="M160 78 C132 105 116 158 130 234 C138 240 148 242 154 240 C146 180 150 125 160 78 Z"
+                fill="#CBE2F7" fill-opacity="0.45" stroke="#1E3F73" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M150 105 Q132 145 132 196" stroke="#1E3F73" stroke-width="0.65" opacity="0.6" />
+
+          <!-- Pétalo derecho interior -->
+          <path d="M160 78 C188 105 204 158 190 234 C182 240 172 242 166 240 C174 180 170 125 160 78 Z"
+                fill="#CBE2F7" fill-opacity="0.45" stroke="#1E3F73" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M170 105 Q188 145 188 196" stroke="#1E3F73" stroke-width="0.65" opacity="0.6" />
+
+          <!-- Pétalo lateral izquierdo extendido -->
+          <path d="M148 112 C98 135 76 180 96 238 C114 248 130 242 136 230 C114 185 126 146 148 112 Z"
+                fill="#ADD3F2" fill-opacity="0.3" stroke="#28559A" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M132 135 Q100 175 104 224" stroke="#28559A" stroke-width="0.6" opacity="0.5" />
+
+          <!-- Pétalo lateral derecho extendido -->
+          <path d="M172 112 C222 135 244 180 224 238 C206 248 190 242 184 230 C206 185 194 146 172 112 Z"
+                fill="#ADD3F2" fill-opacity="0.3" stroke="#28559A" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M188 135 Q220 175 216 224" stroke="#28559A" stroke-width="0.6" opacity="0.5" />
+
+          <!-- Pétalos bajos abiertos / cáliz -->
+          <path d="M125 212 C76 214 48 240 70 264 C98 270 126 255 138 244 C104 245 94 228 125 212 Z"
+                fill="#CBE2F7" fill-opacity="0.5" stroke="#1E3F73" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M195 212 C244 214 272 240 250 264 C222 270 194 255 182 244 C216 245 226 228 195 212 Z"
+                fill="#CBE2F7" fill-opacity="0.5" stroke="#1E3F73" stroke-width="1.2" stroke-linecap="round" />
+
+          <!-- Puntos microscópicos de tinta botánica y polen -->
+          <circle cx="160" cy="45" r="1.6" fill="#162C50" opacity="0.7" />
+          <circle cx="154" cy="38" r="0.9" fill="#346DB7" opacity="0.6" />
+          <circle cx="166" cy="35" r="1.2" fill="#346DB7" opacity="0.6" />
+          <circle cx="146" cy="52" r="0.8" fill="#1E3F73" opacity="0.4" />
+          <circle cx="174" cy="50" r="0.8" fill="#1E3F73" opacity="0.4" />
+        </g>
+      </svg>
+
+      <!-- Pequeño sello tipográfico de afiche botánico impreso -->
+      <div class="absolute bottom-2.5 right-3 text-[9px] font-poster tracking-widest text-cobalt-700/80 uppercase font-bold">
+        LÁMINA I • M&R
+      </div>
+    </div>
+  </div>
+</div>

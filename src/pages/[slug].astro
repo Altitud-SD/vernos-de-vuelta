@@ -1,0 +1,65 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { InvitationData } from '../types/invitation';
+import type { InvitationTheme } from '../types/theme';
+
+export const getStaticPaths = (async () => {
+  // Escaneo automático de todas las carpetas dentro de /src/events/
+  const dataFiles = import.meta.glob<Record<string, any>>('/src/events/*/data.json', { eager: true });
+  const themeFiles = import.meta.glob<Record<string, any>>('/src/events/*/theme.json', { eager: true });
+  const templateFiles = import.meta.glob<any>('/src/events/*/Template.astro', { eager: true });
+
+  return Object.keys(dataFiles).map((dataPath) => {
+    // Extrae el slug de la ruta del archivo (ej: '/src/events/boda-tini-rodri/data.json' -> 'boda-tini-rodri')
+    const match = dataPath.match(/\/src\/events\/([^/]+)\/data\.json/);
+    const slug = match ? match[1] : '';
+
+    const dataModule = dataFiles[dataPath];
+    const data: InvitationData = (dataModule as any).default || dataModule;
+
+    const themePath = `/src/events/${slug}/theme.json`;
+    const themeModule = themeFiles[themePath];
+    const theme: InvitationTheme = (themeModule as any)?.default || themeModule;
+
+    const templatePath = `/src/events/${slug}/Template.astro`;
+    const Template = templateFiles[templatePath]?.default;
+
+    return {
+      params: { slug },
+      props: {
+        slug,
+        data,
+        theme,
+        Template,
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  slug: string;
+  data: InvitationData;
+  theme: InvitationTheme;
+  Template: any;
+}
+
+const { slug, data, theme, Template } = Astro.props;
+---
+
+<BaseLayout data={data} theme={theme}>
+  {Template ? (
+    <Template data={data} theme={theme} />
+  ) : (
+    <main class="min-h-screen flex items-center justify-center p-6 text-center">
+      <div class="max-w-md p-8 bg-theme-surface rounded-theme border border-theme-border shadow-sm">
+        <h1 class="font-heading text-2xl font-bold text-theme-primary mb-2">Plantilla en construcción</h1>
+        <p class="text-sm text-theme-text-muted mb-4">
+          No se encontró el componente <code>Template.astro</code> para la tarjeta <strong>{slug}</strong>.
+        </p>
+        <a href="/" class="text-xs text-theme-primary underline">Volver al inicio</a>
+      </div>
+    </main>
+  )}
+</BaseLayout>
+
