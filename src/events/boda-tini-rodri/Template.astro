@@ -102,19 +102,22 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
       >
         {data.general.hosts.shortNames}
       </h1>
+
+      <!-- Frase emotiva en cursiva debajo de los nombres -->
+    
     </div>
 
     <!-- Fecha y lugar en negrita chica, en dos bloques opuestos al pie de la portada (color cremita oscuro #88867b) -->
     <div class="w-full pt-4 grid grid-cols-2 gap-4 items-end text-left font-sans text-[11px] sm:text-xs leading-tight tracking-tight text-[#88867b]">
       <!-- Bloque Izquierdo: Fecha -->
       <div>
-        <span class="block font-bold uppercase">{data.general.eventDateShort || "28 DE NOVIEMBRE 2026"}</span>
+        <span class="block font-bold uppercase">{data.general.eventDateShort || "19 DE DICIEMBRE"}</span>
       </div>
 
       <!-- Bloque Derecho: Lugar y Hora -->
       <div class="text-right">
-        <span class="block font-bold uppercase">{data.general.venueShortName || "BODEGA LOS ENAMORADOS"}</span>
-        <span class="block font-semibold uppercase">{data.general.eventTime || "17.30 HS"}</span>
+        <span class="block font-bold uppercase">{data.general.venueShortName || "EL DOK HARAS"}</span>
+        <span class="block font-semibold uppercase">{data.general.eventTime || "21.00 HS"}</span>
       </div>
     </div>
   </header>
@@ -123,12 +126,12 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
   <div class="space-y-0">
 
     <!-- =========================================================================
-         2. CUENTA REGRESIVA (TARJETAS BLANCAS TRANSLÚCIDAS, NÚMEROS LIVIANOS EN AZUL)
+         2. CUENTA REGRESIVA (RELOJES DE PORCELANA ARTESANALES)
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     {data.countdown?.enabled && (
       <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
-        <div class="max-w-[420px] mx-auto text-center space-y-3">
+        <div class="max-w-[420px] mx-auto text-center space-y-2">
           
           <!-- Ícono de línea fina stroke 1.2 -->
           <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -141,37 +144,67 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             cuenta regresiva
           </h2>
 
-          <!-- Estrellita ✦ separadora -->
-          <div class="text-[#3F6BC4] text-xs">✦</div>
-
-          <p class="font-sans text-xs text-[#88867b] lowercase max-w-xs mx-auto pt-1">
+          <p class="font-sans text-xs text-[#88867b] lowercase max-w-xs mx-auto pt-0.5">
             {data.countdown.title || "cada segundo nos acerca a este día inolvidable"}
           </p>
 
-          <!-- Tarjetas blancas translúcidas con números livianos en azul -->
+          <!-- Relojes de Porcelana Fina (4 Esferas Circulares con Doble Anillo y Marcador de Reloj) -->
           <div 
             id="countdown-container" 
             data-target={targetDate}
-            class="grid grid-cols-4 gap-2.5 pt-6 select-none"
+            class="flex items-center justify-center gap-2 sm:gap-3.5 pt-6 select-none"
           >
-            <div class="p-3 sm:p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-[#D8D8D6] shadow-[0_4px_20px_rgba(63,107,196,0.06)] text-center">
-              <span id="days" class="block font-sans font-light text-3xl sm:text-4xl text-[#3F6BC4] leading-none">--</span>
-              <span class="text-[10px] font-sans font-medium text-[#88867b] lowercase mt-1.5 block">días</span>
+            <!-- RELOJ 1: DÍAS -->
+            <div class="flex flex-col items-center group">
+              <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <!-- Anillo concéntrico interno finísimo -->
+                <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
+                  <span id="days" class="countdown-days font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
+                </div>
+              </div>
+              <span class="text-[9px] sm:text-[10px] font-sans font-medium tracking-[0.22em] text-[#88867b] uppercase mt-2 select-none">
+                {data.countdown.labels?.days || "días"}
+              </span>
             </div>
 
-            <div class="p-3 sm:p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-[#D8D8D6] shadow-[0_4px_20px_rgba(63,107,196,0.06)] text-center">
-              <span id="hours" class="block font-sans font-light text-3xl sm:text-4xl text-[#3F6BC4] leading-none">--</span>
-              <span class="text-[10px] font-sans font-medium text-[#88867b] lowercase mt-1.5 block">horas</span>
+
+            <!-- RELOJ 2: HORAS -->
+            <div class="flex flex-col items-center group">
+              <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
+                  <span id="hours" class="countdown-hours font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
+                </div>
+              </div>
+              <span class="text-[9px] sm:text-[10px] font-sans font-medium tracking-[0.22em] text-[#88867b] uppercase mt-2 select-none">
+                {data.countdown.labels?.hours || "horas"}
+              </span>
             </div>
 
-            <div class="p-3 sm:p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-[#D8D8D6] shadow-[0_4px_20px_rgba(63,107,196,0.06)] text-center">
-              <span id="minutes" class="block font-sans font-light text-3xl sm:text-4xl text-[#3F6BC4] leading-none">--</span>
-              <span class="text-[10px] font-sans font-medium text-[#88867b] lowercase mt-1.5 block">min</span>
+            <!-- Separador rítmico dos puntos celestes -->
+
+            <!-- RELOJ 3: MINUTOS -->
+            <div class="flex flex-col items-center group">
+              <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
+                  <span id="minutes" class="countdown-minutes font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
+                </div>
+              </div>
+              <span class="text-[9px] sm:text-[10px] font-sans font-medium tracking-[0.22em] text-[#88867b] uppercase mt-2 select-none">
+                {data.countdown.labels?.minutes || "min"}
+              </span>
             </div>
 
-            <div class="p-3 sm:p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-[#D8D8D6] shadow-[0_4px_20px_rgba(63,107,196,0.06)] text-center">
-              <span id="seconds" class="block font-sans font-light text-3xl sm:text-4xl text-[#3F6BC4] leading-none">--</span>
-              <span class="text-[10px] font-sans font-medium text-[#88867b] lowercase mt-1.5 block">seg</span>
+
+            <!-- RELOJ 4: SEGUNDOS -->
+            <div class="flex flex-col items-center group">
+              <div class="relative w-[68px] h-[68px] sm:w-[78px] sm:h-[78px] rounded-full p-[3px] bg-gradient-to-b from-white via-[#FAFBFD] to-[#EFF5FC] border border-[#D8D8D6] shadow-[0_4px_18px_rgba(63,107,196,0.07)] transition-all duration-300 group-hover:scale-105 group-hover:border-[#9DB8E8]">
+                <div class="w-full h-full rounded-full border border-[#C5D8F0]/70 flex items-center justify-center bg-white/80">
+                  <span id="seconds" class="countdown-seconds font-serif font-light text-2xl sm:text-3xl text-[#245094] leading-none tracking-tight">--</span>
+                </div>
+              </div>
+              <span class="text-[9px] sm:text-[10px] font-sans font-medium tracking-[0.22em] text-[#88867b] uppercase mt-2 select-none">
+                {data.countdown.labels?.seconds || "seg"}
+              </span>
             </div>
           </div>
         </div>
@@ -194,8 +227,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
         <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
           nuestra historia
         </h2>
-
-        <div class="text-[#3F6BC4] text-xs">✦</div>
 
         <!-- Marco en Arco (Arch frame) -->
         <div class="pt-4 flex justify-center">
@@ -248,8 +279,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
             confirmar asistencia
           </h2>
-
-          <div class="text-[#3F6BC4] text-xs">✦</div>
 
           <p class="font-sans text-xs text-[#88867b] lowercase max-w-xs mx-auto">
             {data.rsvp.subtitle || data.rsvp.deadlineDateText}
@@ -406,8 +435,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             ubicación
           </h2>
 
-          <div class="text-[#3F6BC4] text-xs">✦</div>
-
           <div class="space-y-4 pt-2">
             {data.locations.items.map((loc) => (
               <div class="p-6 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue text-center space-y-2">
@@ -496,8 +523,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             itinerario
           </h2>
 
-          <div class="text-[#3F6BC4] text-xs">✦</div>
-
           <div class="space-y-4 pt-3">
             {data.itinerary.items.map((item) => (
               <div class="p-5 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue flex items-center justify-between text-left gap-4">
@@ -541,8 +566,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
             código de vestimenta
           </h2>
-
-          <div class="text-[#3F6BC4] text-xs">✦</div>
 
           <div class="p-6 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue space-y-3">
             <span class="inline-block px-3 py-0.5 rounded-full bg-[#E8EDF8] text-[#1F3A80] font-sans font-semibold text-[10px] uppercase tracking-wider">
@@ -593,8 +616,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           sugerí una canción
         </h2>
 
-        <div class="text-[#3F6BC4] text-xs">✦</div>
-
         <p class="font-sans text-xs text-[#5A6578] lowercase">
           ¿qué tema no puede faltar en la pista de baile?
         </p>
@@ -640,8 +661,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
             regalos
           </h2>
-
-          <div class="text-[#3F6BC4] text-xs">✦</div>
 
           <p class="font-sans text-xs text-[#5A6578] lowercase leading-relaxed max-w-xs mx-auto">
             {data.gifts.message || "nuestro mejor regalo es tu compañía. si querés hacernos un presente, podés hacerlo a través de:"}
@@ -715,8 +734,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
             recuerdos
           </h2>
-
-          <div class="text-[#3F6BC4] text-xs">✦</div>
 
           <!-- Polaroids Rotadas con Corazoncito ♡ en azul porcelana -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
@@ -797,8 +814,6 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             redes sociales
           </h2>
 
-          <div class="text-[#3F6BC4] text-xs">✦</div>
-
           <div class="p-6 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue space-y-3">
             <span class="font-sans font-bold text-sm text-[#1F3A80] block">
               {data.social.hashtag}
@@ -874,9 +889,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
       </div>
 
       <div class="pt-4 flex items-center justify-center gap-3 text-[11px] font-sans font-medium text-[#88867b] uppercase tracking-widest">
-        <span>✦</span>
-        <span>{data.general.eventDateShort || "28 DE NOVIEMBRE"} • {data.general.locationSummary}</span>
-        <span>✦</span>
+        <span>{data.general.eventDateShort || "19 DE DICIEMBRE"} • {data.general.locationSummary}</span>
       </div>
     </footer>
 
@@ -932,20 +945,20 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     const targetIso = countdownContainer.dataset.target;
     const targetTime = new Date(targetIso).getTime();
 
-    const daysEl = document.getElementById('days');
-    const hoursEl = document.getElementById('hours');
-    const minutesEl = document.getElementById('minutes');
-    const secondsEl = document.getElementById('seconds');
+    const daysEls = document.querySelectorAll('.countdown-days, #days');
+    const hoursEls = document.querySelectorAll('.countdown-hours, #hours');
+    const minutesEls = document.querySelectorAll('.countdown-minutes, #minutes');
+    const secondsEls = document.querySelectorAll('.countdown-seconds, #seconds');
 
     function updateCountdown() {
       const now = Date.now();
       const diff = targetTime - now;
 
       if (diff <= 0) {
-        if (daysEl) daysEl.textContent = '00';
-        if (hoursEl) hoursEl.textContent = '00';
-        if (minutesEl) minutesEl.textContent = '00';
-        if (secondsEl) secondsEl.textContent = '00';
+        daysEls.forEach(el => el.textContent = '00');
+        hoursEls.forEach(el => el.textContent = '00');
+        minutesEls.forEach(el => el.textContent = '00');
+        secondsEls.forEach(el => el.textContent = '00');
         return;
       }
 
@@ -954,10 +967,15 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
       const m = Math.floor((diff / (1000 * 60)) % 60);
       const s = Math.floor((diff / 1000) % 60);
 
-      if (daysEl) daysEl.textContent = String(d).padStart(2, '0');
-      if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
-      if (minutesEl) minutesEl.textContent = String(m).padStart(2, '0');
-      if (secondsEl) secondsEl.textContent = String(s).padStart(2, '0');
+      const dStr = String(d).padStart(2, '0');
+      const hStr = String(h).padStart(2, '0');
+      const mStr = String(m).padStart(2, '0');
+      const sStr = String(s).padStart(2, '0');
+
+      daysEls.forEach(el => el.textContent = dStr);
+      hoursEls.forEach(el => el.textContent = hStr);
+      minutesEls.forEach(el => el.textContent = mStr);
+      secondsEls.forEach(el => el.textContent = sStr);
     }
 
     updateCountdown();

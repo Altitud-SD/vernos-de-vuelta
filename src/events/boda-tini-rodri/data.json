@@ -32,7 +32,7 @@
   },
   "countdown": {
     "enabled": true,
-    "targetDateIso": "2026-11-28T17:30:00-03:00",
+    "targetDateIso": "2026-12-19T21:00:00-03:00",
     "title": "nos vemos en",
     "completedMessage": "¡Hoy es el gran día!",
     "labels": {
