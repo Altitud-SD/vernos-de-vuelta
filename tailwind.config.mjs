@@ -12,12 +12,11 @@ export default {
         },
         mist: {
           celeste: '#9DB8E8',
-          lila: '#D9C8EE',
-          pink: '#F0C9E4',
           pearl: '#D8D8D6',
         },
         cream: {
           bg: '#EFEDE0',
+          dark: '#88867b',
           card: '#FBF9F2',
           surface: '#FAF8F0',
         },

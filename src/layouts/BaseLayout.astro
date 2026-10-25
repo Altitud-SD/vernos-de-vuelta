@@ -47,11 +47,10 @@ const ogImage = data?.meta?.ogImage || '/og-default.jpg';
     <style is:inline>
       :root {
         --color-cream: #EFEDE0;
+        --color-cream-dark: #88867b;
         --color-porcelain: #3F6BC4;
         --color-navy: #1F3A80;
         --color-celeste: #9DB8E8;
-        --color-lila: #D9C8EE;
-        --color-pink: #F0C9E4;
         --color-pearl: #D8D8D6;
         --color-charcoal: #1B1B1B;
       }
@@ -65,30 +64,6 @@ const ogImage = data?.meta?.ogImage || '/og-default.jpg';
       /* Microtextura de grano orgánico sobre el papel */
       .organic-noise {
         background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
-      }
-
-      /* Animación de la cinta continua (marquee) */
-      @keyframes ticker {
-        0% { transform: translate3d(0, 0, 0); }
-        100% { transform: translate3d(-50%, 0, 0); }
-      }
-
-      .animate-marquee {
-        display: flex;
-        width: 200%;
-        animation: ticker 25s linear infinite;
-      }
-
-      .animate-marquee:hover {
-        animation-play-state: paused;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .animate-marquee {
-          animation: none !important;
-          width: 100% !important;
-          justify-content: center;
-        }
       }
     </style>
   </head>
