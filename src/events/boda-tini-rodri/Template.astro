@@ -333,30 +333,56 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
           <div class="space-y-4 pt-2">
             {data.locations.items.map((loc) => (
-              <div class="p-5 sm:p-6 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue text-center space-y-2">
-                <!-- Título y hora con el mismo estilo tipográfico delicado de la hora (sin cartel rígido) -->
-                <div class="flex items-center justify-center gap-2">
-                  <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-widest uppercase">
-                    {loc.title}
-                  </span>
-                  {loc.timeText && (
-                    <span class="text-[10px] sm:text-[11px] font-sans font-normal text-[#9D9B8F] tracking-widest uppercase">
-                      · {loc.timeText}
-                    </span>
+              <div class="p-5 sm:p-6 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] text-center space-y-2 transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_6px_24px_rgba(63,107,196,0.07)]">
+                
+                <!-- Ícono delicado en micro-círculo porcelana -->
+                <div class="w-8 h-8 mx-auto rounded-full bg-[#F4F8FD] border border-[#E0ECF8] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
+                  {loc.id === 'iglesia' ? (
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95">
+                      <circle cx="9" cy="12" r="5"></circle>
+                      <circle cx="15" cy="12" r="5"></circle>
+                    </svg>
+                  ) : (
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 22h8"></path>
+                      <path d="M12 11v11"></path>
+                      <path d="M17 3l-5 8-5-8h10z"></path>
+                    </svg>
                   )}
                 </div>
-                <h4 class="font-sans font-bold text-sm sm:text-base text-[#1B1B1B] pt-0.5">{loc.venueName}</h4>
-                <p class="font-sans text-xs text-[#3F6BC4] lowercase leading-relaxed max-w-xs mx-auto">{loc.address}</p>
 
+                <!-- Tipo y hora: delicado en cremita oscuro (#88867b), sin bold, espaciado editorial -->
+                <div class="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-widest uppercase pt-0.5">
+                  <span>{loc.title}</span>
+                  {loc.timeText && (
+                    <span class="text-[#A5A397] font-normal">· {loc.timeText}</span>
+                  )}
+                </div>
+
+                <!-- Nombre del lugar en tipografía serif clásica de boda, editorial y noble -->
+                <h4 class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal leading-snug">
+                  {loc.venueName}
+                </h4>
+
+                <!-- Dirección en tono suave azul-grisáceo sutil, con mayúsculas cuidadas -->
+                <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] leading-relaxed max-w-[280px] mx-auto">
+                  {loc.address}
+                </p>
+
+                <!-- Botón ver mapa: delicado, fondo blanco porcelana y borde suave celeste -->
                 {loc.googleMapsUrl && (
-                  <div class="pt-1.5">
+                  <div class="pt-2">
                     <a
                       href={loc.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-block px-4 py-1.5 rounded-full border border-[#3F6BC4] text-[#3F6BC4] font-sans text-xs hover:bg-[#3F6BC4] hover:text-white transition shadow-2xs"
+                      class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer"
                     >
-                      ver mapa &rarr;
+                      <span>ver mapa</span>
+                      <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5l7 7-7 7"></path>
+                      </svg>
                     </a>
                   </div>
                 )}
