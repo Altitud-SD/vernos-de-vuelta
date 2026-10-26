@@ -147,21 +147,21 @@
     "subtitle": "pequeños instantes capturados en el camino hacia aquí",
     "photos": [
       {
-        "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
-        "alt": "Retrato de Tini y Rodri al atardecer",
-        "caption": "el atardecer en chacras",
+        "url": "/images/historia/historia-tini.jpg",
+        "alt": "Tini Stoessel",
+        "caption": "nuestra cena inolvidable",
         "aspectRatio": "portrait"
       },
       {
-        "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
-        "alt": "Manos entrelazadas",
-        "caption": "donde dijimos que sí",
-        "aspectRatio": "square"
+        "url": "/images/historia/historia-rodri.jpg",
+        "alt": "Rodrigo De Paul",
+        "caption": "donde supimos que era para siempre",
+        "aspectRatio": "portrait"
       },
       {
-        "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
-        "alt": "Caminando entre viñedos",
-        "caption": "las primeras viñas",
+        "url": "/images/historia/historia-anillo.jpg",
+        "alt": "Compromiso y anillos",
+        "caption": "el sí más importante de nuestras vidas",
         "aspectRatio": "portrait"
       }
     ]
