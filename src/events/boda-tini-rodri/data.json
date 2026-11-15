@@ -67,7 +67,7 @@
         "id": "celebracion",
         "type": "celebracion",
         "title": "CELEBRACIÓN",
-        "timeText": "21:30 HS",
+        "timeText": "21:00 HS",
         "venueName": "El Dock Haras",
         "address": "Acceso Oeste Km 56.5, General Rodríguez, Buenos Aires",
         "googleMapsUrl": "https://maps.google.com/?q=El+Dock+Haras+General+Rodriguez"
@@ -88,7 +88,7 @@
       },
       {
         "id": "recepcion_coctel",
-        "time": "21:30 HS",
+        "time": "21:00 HS",
         "title": "recepción y cóctel de bienvenida",
         "description": "Bienvenida en los jardines con aperitivos y música.",
         "icon": "cocktail"
@@ -126,8 +126,8 @@
   "gifts": {
     "enabled": true,
     "title": "un presente para nuestro viaje",
-    "message": "Nuestra mayor alegría es contar con su presencia y su abrazo en El Dock Haras. Si además desean hacernos un obsequio, pueden ayudarnos a construir nuestra luna de miel:",
-    "envelopeBoxAtVenueNotice": "También habrá un cofre de sobres para quienes deseen dejar su saludo en el salón.",
+    "message": "Nuestra mayor alegría es contar con su presencia. Si además desean hacernos un presente, pueden ayudarnos a construir nuestra luna de miel:",
+    "inPersonNotice": "También habrá un lugar especial en la fiesta para quienes deseen acercar sus regalos o palabras de cariño.",
     "bankAccounts": [
       {
         "bankName": "Banco Galicia",
@@ -169,7 +169,7 @@
   "rsvp": {
     "enabled": true,
     "title": "confirmación de asistencia",
-    "subtitle": "agradecemos confirmar tu presencia antes del 10 de noviembre para poder preparar cada detalle con cariño.",
+    "subtitle": "agradecemos confirmar tu presencia antes del 10 de noviembre para poder preparar cada detalle con amor.",
     "deadlineDateText": "confirmar antes del 10 de noviembre de 2026",
     "deadlineDateIso": "2026-11-10T23:59:59-03:00",
     "submissionMethod": "hybrid",

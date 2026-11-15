@@ -135,6 +135,7 @@ export interface GiftsConfig {
   title: string;
   message: string;
   envelopeBoxAtVenueNotice?: string;
+  inPersonNotice?: string;
   bankAccounts: BankAccount[];
   registries?: GiftRegistryLink[];
 }

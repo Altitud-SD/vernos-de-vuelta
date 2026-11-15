@@ -431,98 +431,107 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     )}
 
     <!-- =========================================================================
-         5. VIDEO O FOTO PRINCIPAL EN MARCO DE ARCO
-         Fondo: Crema cálido #EFEDE0
+         5. NUESTRA HISTORIA (MARCO DE ARCO EDITORIAL CON PASE AUTOMÁTICO Y EPÍGRAFE)
+         Fondo: Degradado suave celeste–crema con blur azulito
          ========================================================================= -->
-    <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
-      <!-- Blur difuso color azulito de fondo -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
-      <div class="max-w-[380px] mx-auto text-center space-y-3">
-        
-        <!-- Ícono centrado -->
-        <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-          <circle cx="12" cy="13" r="4"></circle>
-        </svg>
+    {data.gallery?.enabled && (
+      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+        <!-- Blur difuso color azulito de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
+        <div class="max-w-[380px] mx-auto text-center space-y-3">
+          
+          <!-- Ícono centrado -->
+          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
 
-        <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
-          nuestra historia
-        </h2>
+          <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
+            nuestra historia
+          </h2>
 
-        <!-- Marco en Arco con Carrusel de Fotos -->
-        <div class="pt-4 flex flex-col items-center">
-          <div class="p-2.5 bg-white/80 backdrop-blur-md rounded-t-full rounded-b-2xl border border-[#DCE7F5] shadow-[0_8px_32px_rgba(63,107,196,0.06)] max-w-[280px] sm:max-w-[310px] w-full relative group">
-            
-            <!-- Contenedor con forma de Arco -->
-            <div id="story-slider-container" class="rounded-t-full rounded-b-lg overflow-hidden aspect-[3/4] relative bg-[#FAF7F0] select-none touch-pan-y">
-              {storyPhotos.map((photo, index) => (
-                <div 
-                  class={`story-slide absolute inset-0 transition-opacity duration-700 ease-in-out ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}`}
-                  data-caption={photo.caption || ''}
-                >
-                  <img 
-                    src={photo.url} 
-                    alt={photo.alt || `Nuestra historia foto ${index + 1}`} 
-                    class="w-full h-full object-cover" 
-                    loading={index === 0 ? "eager" : "lazy"} 
-                  />
-                </div>
-              ))}
+          {data.gallery?.subtitle && (
+            <p class="font-sans text-xs text-[#5A6578] lowercase leading-relaxed max-w-xs mx-auto">
+              {data.gallery.subtitle}
+            </p>
+          )}
 
-              <!-- Botones de flecha minimalistas sobre la foto -->
+          <!-- Marco en Arco con Carrusel de Fotos -->
+          <div class="pt-4 flex flex-col items-center">
+            <div class="p-2.5 bg-white/80 backdrop-blur-md rounded-t-full rounded-b-2xl border border-[#DCE7F5] shadow-[0_8px_32px_rgba(63,107,196,0.06)] max-w-[280px] sm:max-w-[310px] w-full relative group">
+              
+              <!-- Contenedor con forma de Arco -->
+              <div id="story-slider-container" class="rounded-t-full rounded-b-lg overflow-hidden aspect-[3/4] relative bg-[#FAF7F0] select-none touch-pan-y shadow-inner">
+                {storyPhotos.map((photo, index) => (
+                  <div 
+                    class={`story-slide absolute inset-0 transition-opacity duration-700 ease-in-out ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0'}`}
+                    data-caption={photo.caption || ''}
+                  >
+                    <img 
+                      src={photo.url} 
+                      alt={photo.alt || `Nuestra historia foto ${index + 1}`} 
+                      class="w-full h-full object-cover" 
+                      loading={index === 0 ? "eager" : "lazy"} 
+                    />
+                  </div>
+                ))}
+
+                <!-- Botones de flecha minimalistas sobre la foto -->
+                {storyPhotos.length > 1 && (
+                  <>
+                    <button 
+                      type="button" 
+                      id="story-prev-btn" 
+                      aria-label="Foto anterior" 
+                      class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#1F3A80] border border-[#D8D8D6]/80 flex items-center justify-center transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5 text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                    </button>
+                    <button 
+                      type="button" 
+                      id="story-next-btn" 
+                      aria-label="Foto siguiente" 
+                      class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#1F3A80] border border-[#D8D8D6]/80 flex items-center justify-center transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
+                    >
+                      <svg class="w-3.5 h-3.5 text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <!-- Indicadores de puntos celestes debajo del marco -->
               {storyPhotos.length > 1 && (
-                <>
-                  <button 
-                    type="button" 
-                    id="story-prev-btn" 
-                    aria-label="Foto anterior" 
-                    class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#1F3A80] border border-[#D8D8D6]/80 flex items-center justify-center transition-all shadow-xs hover:scale-105 active:scale-95"
-                  >
-                    <svg class="w-3.5 h-3.5 text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                  </button>
-                  <button 
-                    type="button" 
-                    id="story-next-btn" 
-                    aria-label="Foto siguiente" 
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#1F3A80] border border-[#D8D8D6]/80 flex items-center justify-center transition-all shadow-xs hover:scale-105 active:scale-95"
-                  >
-                    <svg class="w-3.5 h-3.5 text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </button>
-                </>
+                <div class="flex items-center justify-center gap-1.5 pt-3 pb-1">
+                  {storyPhotos.map((_, index) => (
+                    <button
+                      type="button"
+                      class="story-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+                      class:list={[index === 0 ? "w-5 bg-[#3F6BC4]" : "w-1.5 bg-[#BED5F2] hover:bg-[#9DB8E8]"]}
+                      data-index={index}
+                      aria-label={`Ir a foto ${index + 1}`}
+                    />
+                  ))}
+                </div>
               )}
             </div>
-
-            <!-- Indicadores de puntos celestes debajo del marco -->
-            {storyPhotos.length > 1 && (
-              <div class="flex items-center justify-center gap-1.5 pt-3 pb-1">
-                {storyPhotos.map((_, index) => (
-                  <button
-                    type="button"
-                    class="story-dot h-1.5 rounded-full transition-all duration-300"
-                    class:list={[index === 0 ? "w-5 bg-[#3F6BC4]" : "w-1.5 bg-[#BED5F2] hover:bg-[#9DB8E8]"]}
-                    data-index={index}
-                    aria-label={`Ir a foto ${index + 1}`}
-                  />
-                ))}
-              </div>
-            )}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
 
     <!-- =========================================================================
-         6. FIESTA (PESTAÑAS: VESTIMENTA | CANCIÓN)
-         Fondo: Degradado suave celeste–crema
+         6. DETALLES Y FIESTA (4 FICHAS COMPACTAS: REGALO, REDES, VESTIMENTA, MÚSICA)
+         Fondo: Degradado suave celeste–crema con blur azulito
          ========================================================================= -->
     <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
       <!-- Blur difuso color azulito de fondo -->
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
-      <div class="max-w-[420px] mx-auto text-center space-y-4">
+      
+      <div class="max-w-[420px] mx-auto text-center space-y-3">
         
         <!-- Ícono festivo y delicado (destello de celebración) -->
         <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
@@ -533,114 +542,107 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           fiesta
         </h2>
 
-        <!-- Selector de pestañas con Redes Sociales como primer punto -->
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-1 pb-1">
-          <button
-            type="button"
-            class="tab-btn active px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-[#1F3A80] text-white shadow-xs font-medium cursor-pointer"
-            data-tab-target="tab-redes"
-          >
-            redes
-          </button>
-          <button
-            type="button"
-            class="tab-btn px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-white/90 text-[#5A6578] hover:text-[#1F3A80] hover:bg-white border border-[#DCE4F0] cursor-pointer"
-            data-tab-target="tab-vestimenta"
-          >
-            código de vestimenta
-          </button>
-          <button
-            type="button"
-            class="tab-btn px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-white/90 text-[#5A6578] hover:text-[#1F3A80] hover:bg-white border border-[#DCE4F0] cursor-pointer"
-            data-tab-target="tab-cancion"
-          >
-            sugerir canción
-          </button>
-        </div>
-
-        <!-- Contenedor de contenido en tarjeta frosted glass con blur delicado -->
-        <div class="p-7 sm:p-9 rounded-[28px] sm:rounded-[36px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_8px_32px_rgba(63,107,196,0.05)] text-center min-h-[300px] flex flex-col justify-center transition-all duration-300">
+        <!-- Las 3 fichas compactas de fiesta -->
+        <div class="space-y-3.5 pt-3">
           
-          <!-- Panel 1: Redes Sociales (PRIMER PUNTO) -->
-          <div id="tab-redes" class="tab-panel flex flex-col justify-center items-center space-y-3 flex-1 py-1">
-            <div class="w-10 h-10 mx-auto rounded-full bg-gradient-to-b from-[#FAFBFD] to-[#EAF2FB] border border-[#D2E2F5] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </div>
-
-            <span class="font-serif text-xl sm:text-2xl text-[#1F3A80] tracking-wide font-normal block">
-              {data.social?.hashtag || "#BodaTiniYRodri"}
-            </span>
-
-            <p class="font-sans text-xs text-[#5A6578] leading-relaxed max-w-[300px] mx-auto">
-              {data.social?.instructions || "etiquetanos en tus fotos y videos para revivir cada momento juntos."}
-            </p>
-          </div>
-
-          <!-- Panel 2: Código de vestimenta -->
-          <div id="tab-vestimenta" class="tab-panel hidden flex-col justify-center items-center space-y-3 flex-1 py-1">
-            {data.dressCode?.code && (
-              <span class="inline-block px-4 py-1.5 rounded-full bg-[#F4F8FD] border border-[#E0ECF8] text-[#1F3A80] font-sans font-medium text-[11px] uppercase tracking-widest">
-                {data.dressCode.code}
-              </span>
-            )}
-            <p class="font-sans text-xs text-[#5A6578] leading-relaxed max-w-[320px] mx-auto pt-0.5">
-              {data.dressCode?.description || "Traje formal o vestidos largos. Les sugerimos calzado cómodo para caminar sobre el pasto y grava de la finca."}
-            </p>
-
-            <!-- Paleta de círculos sugerida -->
-            <div class="pt-2">
-              <span class="block font-sans text-[11px] text-[#88867b] lowercase mb-2.5">paleta sugerida:</span>
-              <div class="flex items-center justify-center -space-x-2">
-                <span class="w-7 h-7 rounded-full bg-[#1F3A80] border-2 border-white shadow-2xs" title="Azul Marino"></span>
-                <span class="w-7 h-7 rounded-full bg-[#3F6BC4] border-2 border-white shadow-2xs" title="Azul Porcelana"></span>
-                <span class="w-7 h-7 rounded-full bg-[#9DB8E8] border-2 border-white shadow-2xs" title="Celeste Cielo"></span>
-                <span class="w-7 h-7 rounded-full bg-[#C8DCF5] border-2 border-white shadow-2xs" title="Celeste Lavado"></span>
-                <span class="w-7 h-7 rounded-full bg-[#88867b] border-2 border-white shadow-2xs" title="Cremita Oscuro"></span>
+          <!-- 1. REDES SOCIALES -->
+          <div class="p-4 sm:p-5 rounded-[22px] sm:rounded-[26px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_6px_24px_rgba(63,107,196,0.05)] transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_8px_30px_rgba(63,107,196,0.08)]">
+            <div class="flex items-center justify-between gap-3 text-left">
+              <div class="space-y-1 flex-1 min-w-0 pr-1">
+                <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-[0.2em] uppercase block">
+                  redes
+                </span>
+                <h3 class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal leading-snug">
+                  {data.social?.hashtag || "#BodaTiniYRodri"}
+                </h3>
+                <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] leading-tight">
+                  etiquetanos en tus fotos y videos
+                </p>
+              </div>
+              <div class="shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-b from-[#FAFBFD] to-[#EAF2FB] border border-[#D2E2F5] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
               </div>
             </div>
+          </div>
 
+          <!-- 2. CÓDIGO DE VESTIMENTA -->
+          <div class="p-4 sm:p-5 rounded-[22px] sm:rounded-[26px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_6px_24px_rgba(63,107,196,0.05)] transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_8px_30px_rgba(63,107,196,0.08)]">
+            <div class="flex items-center justify-between gap-3 text-left">
+              <div class="space-y-1 flex-1 min-w-0 pr-1">
+                <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-[0.2em] uppercase block">
+                  código de vestimenta
+                </span>
+                <h3 class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal leading-snug">
+                  {data.dressCode?.code || "elegante sereno"}
+                </h3>
+                <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] leading-tight">
+                  traje formal o vestidos largos
+                </p>
+              </div>
+              <div class="shrink-0 flex items-center -space-x-1.5">
+                <span class="w-6 h-6 rounded-full bg-[#1F3A80] border-2 border-white shadow-2xs" title="Azul Marino"></span>
+                <span class="w-6 h-6 rounded-full bg-[#3F6BC4] border-2 border-white shadow-2xs" title="Azul Porcelana"></span>
+                <span class="w-6 h-6 rounded-full bg-[#9DB8E8] border-2 border-white shadow-2xs" title="Celeste Cielo"></span>
+                <span class="w-6 h-6 rounded-full bg-[#C8DCF5] border-2 border-white shadow-2xs" title="Celeste Lavado"></span>
+                <span class="w-6 h-6 rounded-full bg-[#88867b] border-2 border-white shadow-2xs" title="Cremita Oscuro"></span>
+              </div>
+            </div>
             {data.dressCode?.exclusiveColorNotice && (
-              <p class="font-sans italic text-[11px] text-[#88867b] pt-1 max-w-[300px] mx-auto">
+              <p class="font-sans italic text-[11px] text-[#88867b] pt-2 text-left border-t border-[#DCE7F5]/50 mt-2.5">
                 {data.dressCode.exclusiveColorNotice}
               </p>
             )}
           </div>
 
-          <!-- Panel 3: Sugerir canción -->
-          <div id="tab-cancion" class="tab-panel hidden flex-col justify-center items-center space-y-3 flex-1 py-1">
-            <div class="w-10 h-10 mx-auto rounded-full bg-gradient-to-b from-[#FAFBFD] to-[#EAF2FB] border border-[#D2E2F5] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18V5l12-2v13"></path>
-                <circle cx="6" cy="18" r="3"></circle>
-                <circle cx="18" cy="16" r="3"></circle>
-              </svg>
+          <!-- 3. MÚSICA / SUGERIR CANCIÓN -->
+          <div class="p-4 sm:p-5 rounded-[22px] sm:rounded-[26px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_6px_24px_rgba(63,107,196,0.05)] transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_12px_36px_rgba(63,107,196,0.08)] space-y-2.5 text-left">
+            <div class="flex items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-[0.2em] uppercase block">
+                  música
+                </span>
+                <h3 class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal leading-snug">
+                  sugerí tu tema favorito
+                </h3>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-gradient-to-b from-[#FAFBFD] to-[#EAF2FB] border border-[#D2E2F5] flex items-center justify-center text-[#3F6BC4] shadow-2xs shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
             </div>
 
-            <p class="font-sans text-xs text-[#5A6578] lowercase">
-              ¿qué tema no puede faltar en la pista de baile?
-            </p>
-            <div class="space-y-3 pt-2 max-w-[320px] w-full mx-auto">
+            <!-- Cápsula integrada para sugerir tema -->
+            <div class="relative flex items-center p-1 rounded-full bg-[#FAFBFD] border border-[#BED5F2] shadow-2xs transition-all focus-within:border-[#3F6BC4] focus-within:bg-white">
               <input
                 id="standalone-song-input"
                 type="text"
-                placeholder="tema y artista..."
-                class="w-full px-4 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
+                placeholder="escribí tema y artista..."
+                class="w-full pl-3.5 pr-2 py-1.5 bg-transparent text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none"
               />
               <button
                 id="standalone-song-btn"
                 type="button"
-                class="w-full py-2.5 px-5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#1F3A80] hover:bg-[#3F6BC4] hover:text-white font-sans text-xs font-medium tracking-wide transition-all shadow-2xs cursor-pointer hover:scale-[1.01]"
+                class="shrink-0 inline-flex items-center justify-center gap-1 px-3.5 py-1.5 rounded-full bg-[#1F3A80] hover:bg-[#3F6BC4] text-white font-sans text-[11px] font-medium tracking-wide transition-all shadow-2xs cursor-pointer hover:scale-[1.02] whitespace-nowrap"
               >
-                sugerir canción
+                <span>sugerir</span>
+                <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
               </button>
-              <p id="standalone-song-msg" class="hidden text-[11px] font-sans text-[#3F6BC4] italic pt-1">
-                ¡agregada a la lista para el dj!
-              </p>
             </div>
+            <p id="standalone-song-msg" class="hidden text-[11px] font-sans text-[#3F6BC4] italic pt-0.5">
+              ¡agregada a la lista para el dj!
+            </p>
           </div>
 
         </div>
@@ -649,17 +651,17 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     </section>
 
     <!-- =========================================================================
-         7. REGALOS (ALIAS DIRECTO)
-         Fondo: Crema cálido #EFEDE0
+         7. REGALOS (ESPACIO DEDICADO, CÁLIDO Y DELICADO)
+         Fondo: Degradado suave celeste–crema con blur azulito
          ========================================================================= -->
     {data.gifts?.enabled && (
       <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
         <!-- Blur difuso color azulito de fondo -->
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
 
-        <div class="max-w-[400px] mx-auto text-center space-y-3">
+        <div class="max-w-[420px] mx-auto text-center space-y-3">
           
-          <!-- Ícono de regalo delicado con trazo ultra fino -->
+          <!-- Ícono de regalo delicado con trazo fino -->
           <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 12 20 22 4 22 4 12"></polyline>
             <rect x="2" y="7" width="20" height="5"></rect>
@@ -672,57 +674,50 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             regalos
           </h2>
 
-          <p class="font-sans text-xs text-[#5A6578] lowercase leading-relaxed max-w-xs mx-auto">
-            {data.gifts.message || "nuestro mejor regalo es tu compañía. si querés hacernos un presente, podés ayudarnos con nuestra luna de miel:"}
+          <p class="font-sans text-xs text-[#5A6578] leading-relaxed max-w-sm mx-auto">
+            {data.gifts.message || "Nuestra mayor alegría es contar con su presencia. Si además desean hacernos un presente, pueden ayudarnos a construir nuestra luna de miel:"}
           </p>
 
           <div class="pt-2">
             {data.gifts.bankAccounts.map((account) => (
-              <div class="p-6 sm:p-7 rounded-[26px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_8px_30px_rgba(63,107,196,0.05)] text-center space-y-2 max-w-[320px] sm:max-w-[340px] mx-auto transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_12px_36px_rgba(63,107,196,0.08)]">
-                
-                <!-- Etiqueta cremita sutil -->
-                <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-widest uppercase block">
-                  alias
-                </span>
-
-                <!-- Alias destacado en tipografía noble de boda -->
-                <div class="py-0.5">
-                  <span class="font-serif text-lg sm:text-xl text-[#1F3A80] tracking-wider select-all font-normal block">
-                    {account.alias}
-                  </span>
+              <div class="p-4 sm:p-5 rounded-[22px] sm:rounded-[26px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_6px_24px_rgba(63,107,196,0.05)] transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_8px_30px_rgba(63,107,196,0.08)]">
+                <div class="flex items-center justify-between gap-3 text-left">
+                  <div class="space-y-0.5 flex-1 min-w-0 pr-1">
+                    <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-[0.2em] uppercase block">
+                      alias
+                    </span>
+                    <h3 class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal leading-snug select-all">
+                      {account.alias}
+                    </h3>
+                  </div>
+                  <div class="shrink-0">
+                    <button
+                      type="button"
+                      class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#1F3A80] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] sm:text-xs font-medium tracking-wide transition shadow-2xs cursor-pointer hover:scale-[1.02] whitespace-nowrap"
+                      data-copy={account.alias}
+                    >
+                      <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </svg>
+                      <span class="copy-text">copiar</span>
+                    </button>
+                  </div>
                 </div>
-
-                <!-- Botón de copiado delicado en píldora porcelana blanca -->
-                <div class="pt-1.5">
-                  <button
-                    type="button"
-                    class="copy-btn inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer hover:scale-[1.02]"
-                    data-copy={account.alias}
-                  >
-                    <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span class="copy-text">copiar</span>
-                  </button>
-                </div>
-
               </div>
             ))}
           </div>
 
-          {data.gifts.envelopeBoxAtVenueNotice && (
-            <p class="font-sans italic text-[11px] text-[#5A6578] lowercase pt-1">
-              {data.gifts.envelopeBoxAtVenueNotice}
-            </p>
-          )}
+          <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] leading-relaxed pt-2 max-w-xs mx-auto">
+            {data.gifts.inPersonNotice || "También habrá un rincón especial en la fiesta para quienes deseen acercar su sobre o palabras de cariño."}
+          </p>
 
         </div>
       </section>
     )}
 
     <!-- =========================================================================
-         8. CONFIRMACIÓN POR WHATSAPP CON RESTRICCIONES DE MENÚ
+         7. CONFIRMACIÓN POR WHATSAPP CON RESTRICCIONES DE MENÚ
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     {data.rsvp?.enabled && (
@@ -758,14 +753,14 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             <!-- Nombre y Apellido -->
             <div class="space-y-1">
               <label for="rsvp-name" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
-                tu nombre y apellido *
+                nombre y apellido *
               </label>
               <input
                 id="rsvp-name"
                 name="name"
                 type="text"
                 required
-                placeholder="escribí tu nombre"
+                placeholder="ej: Martina Stoessel o Familia Gómez"
                 class="w-full px-4 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
               />
             </div>
@@ -778,63 +773,55 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
               <div class="grid grid-cols-2 gap-2.5">
                 <label class="flex items-center gap-2 p-3 bg-white/90 border border-[#DCE4F0] rounded-2xl cursor-pointer hover:bg-[#F4F8FD] transition has-[:checked]:border-[#3F6BC4] has-[:checked]:bg-[#EFF5FC] has-[:checked]:text-[#1F3A80] shadow-2xs">
                   <input type="radio" name="attends" value="si" checked class="accent-[#3F6BC4] w-3.5 h-3.5" />
-                  <span class="font-sans text-xs">sí, voy con gusto</span>
+                  <span class="font-sans text-xs">sí, voy</span>
                 </label>
                 <label class="flex items-center gap-2 p-3 bg-white/90 border border-[#DCE4F0] rounded-2xl cursor-pointer hover:bg-[#F4F8FD] transition has-[:checked]:border-[#3F6BC4] has-[:checked]:bg-[#EFF5FC] has-[:checked]:text-[#1F3A80] shadow-2xs">
                   <input type="radio" name="attends" value="no" class="accent-[#3F6BC4] w-3.5 h-3.5" />
-                  <span class="font-sans text-xs text-[#5A6578]">no podré ir</span>
+                  <span class="font-sans text-xs text-[#5A6578]">no, no podré ir</span>
                 </label>
               </div>
             </div>
 
-            <!-- Acompañantes y Restricción de Menú -->
+            <!-- Acompañante (+1) y Restricción de Menú -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {data.rsvp.allowCompanions && (
-                <div class="space-y-1">
-                  <label for="rsvp-companions-count" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
-                    acompañantes
-                  </label>
-                  <select
-                    id="rsvp-companions-count"
-                    name="companionsCount"
-                    class="w-full px-3 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
-                  >
-                    <option value="0">voy solo/a</option>
-                    <option value="1">1 acompañante</option>
-                    <option value="2">2 acompañantes</option>
-                    <option value="3">3 acompañantes</option>
-                  </select>
-                </div>
-              )}
+              <div class="space-y-1">
+                <label for="rsvp-companions-count" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
+                  acompañante
+                </label>
+                <select
+                  id="rsvp-companions-count"
+                  name="companionsCount"
+                  class="w-full px-3 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
+                >
+                  <option value="0">voy solo/a</option>
+                  <option value="1">+1</option>
+                </select>
+              </div>
 
-              {data.rsvp.dietaryOptions.length > 0 && (
-                <div class="space-y-1">
-                  <label for="rsvp-dietary" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
-                    restricción de menú
-                  </label>
-                  <select
-                    id="rsvp-dietary"
-                    name="dietary"
-                    class="w-full px-3 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
-                  >
-                    {data.rsvp.dietaryOptions.map((opt) => (
-                      <option value={opt}>{opt.toLowerCase()}</option>
-                    ))}
-                  </select>
-                </div>
-              )}
+              <div class="space-y-1">
+                <label for="rsvp-dietary" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
+                  restricción de menú (opcional)
+                </label>
+                <input
+                  id="rsvp-dietary"
+                  name="dietary"
+                  type="text"
+                  placeholder="ej: celíaco, vegetariano..."
+                  class="w-full px-4 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
+                />
+              </div>
             </div>
 
-            <!-- Nombres de acompañantes (dinámico) -->
+            <!-- Nombre de tu +1 (dinámico) -->
             <div id="companions-names-group" class="space-y-1 hidden">
               <label for="rsvp-companions-names" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
-                nombres de acompañantes
+                nombre de tu +1
               </label>
               <input
                 id="rsvp-companions-names"
                 name="companionsNames"
                 type="text"
-                placeholder="ej: sofía y mateo"
+                placeholder="escribí el nombre de tu acompañante"
                 class="w-full px-4 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
               />
             </div>
@@ -842,7 +829,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             <!-- Mensaje -->
             <div class="space-y-1">
               <label for="rsvp-message" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
-                un mensajito para nosotros (opcional)
+                un mensaje para nosotros (opcional)
               </label>
               <textarea
                 id="rsvp-message"
@@ -1030,16 +1017,17 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     });
   }
 
-  // 2. Carrusel en Marco de Arco de "Nuestra Historia"
+  // 2. Carrusel en Marco de Arco de "Nuestra Historia" (con pase automático suave y táctil)
   const slides = document.querySelectorAll('.story-slide');
   const dots = document.querySelectorAll('.story-dot');
   const prevBtn = document.getElementById('story-prev-btn');
   const nextBtn = document.getElementById('story-next-btn');
-  const captionEl = document.getElementById('story-caption');
   const sliderContainer = document.getElementById('story-slider-container');
 
   if (slides.length > 1) {
     let currentStoryIndex = 0;
+    let autoplayTimer = null;
+    const AUTOPLAY_INTERVAL = 4500;
 
     function showStorySlide(index) {
       if (index < 0) index = slides.length - 1;
@@ -1065,30 +1053,57 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           dot.classList.add('w-1.5', 'bg-[#BED5F2]');
         }
       });
+    }
 
-      if (captionEl) {
-        const caption = slides[currentStoryIndex]?.getAttribute('data-caption');
-        captionEl.style.opacity = '0';
-        setTimeout(() => {
-          captionEl.textContent = caption ? `“${caption}”` : '';
-          captionEl.style.opacity = '1';
-        }, 150);
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(() => {
+        showStorySlide(currentStoryIndex + 1);
+      }, AUTOPLAY_INTERVAL);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
       }
     }
 
-    if (prevBtn) prevBtn.addEventListener('click', () => showStorySlide(currentStoryIndex - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => showStorySlide(currentStoryIndex + 1));
+    function resetAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        showStorySlide(currentStoryIndex - 1);
+        resetAutoplay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        showStorySlide(currentStoryIndex + 1);
+        resetAutoplay();
+      });
+    }
 
     dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => showStorySlide(i));
+      dot.addEventListener('click', () => {
+        showStorySlide(i);
+        resetAutoplay();
+      });
     });
 
     if (sliderContainer) {
       let touchStartX = 0;
       let touchEndX = 0;
+
       sliderContainer.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
+        stopAutoplay();
       }, { passive: true });
+
       sliderContainer.addEventListener('touchend', (e) => {
         touchEndX = e.changedTouches[0].screenX;
         if (touchStartX - touchEndX > 40) {
@@ -1096,7 +1111,24 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
         } else if (touchEndX - touchStartX > 40) {
           showStorySlide(currentStoryIndex - 1);
         }
+        resetAutoplay();
       }, { passive: true });
+
+      // Inicia el autoplay solo cuando la sección entra en pantalla para optimizar recursos
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              startAutoplay();
+            } else {
+              stopAutoplay();
+            }
+          });
+        }, { threshold: 0.35 });
+        observer.observe(sliderContainer);
+      } else {
+        startAutoplay();
+      }
     }
   }
 
@@ -1203,7 +1235,14 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
       const phone = rsvpForm.dataset.phone;
 
       // Mensaje de WhatsApp en español rioplatense
-      const waMsg = `¡Hola! Confirmo mi asistencia a su boda:\n\n*Nombre:* ${dataPayload.name}\n*Asistencia:* ${dataPayload.attends ? 'Sí, confirmo con gusto' : 'Lamentablemente no podré ir'}\n*Acompañantes:* ${dataPayload.companionsCount} (${dataPayload.companionsNames || 'Ninguno'})\n*Restricción de menú:* ${dataPayload.dietary}\n*Mensaje:* ${dataPayload.message || '-'}`;
+      const attendsText = dataPayload.attends ? 'Sí, voy' : 'No, no podré ir';
+      const companionsText = dataPayload.companionsCount === '1'
+        ? `+1 ${dataPayload.companionsNames ? `(${dataPayload.companionsNames})` : ''}`.trim()
+        : 'Voy solo/a';
+      const dietaryText = dataPayload.dietary ? dataPayload.dietary : 'Ninguna';
+      const messageText = dataPayload.message ? dataPayload.message : '-';
+
+      const waMsg = `¡Hola! Confirmo mi asistencia a su boda:\n\n*Nombre:* ${dataPayload.name}\n*Asistencia:* ${attendsText}\n*Acompañante:* ${companionsText}\n*Restricción de menú:* ${dietaryText}\n*Mensaje:* ${messageText}`;
       const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(waMsg)}`;
 
       // Webhook secundario opcional si existe
