@@ -1,0 +1,682 @@
+---
+import type { InvitationData } from '../../types/invitation';
+import type { InvitationTheme } from '../../types/theme';
+
+interface Props {
+  data: InvitationData;
+  theme: InvitationTheme;
+}
+
+const { data, theme: _theme } = Astro.props;
+
+// Generar enlace dinámico para Google Calendar
+const calendarEventTitle = encodeURIComponent(data.calendar?.eventTitle || `Casamiento de ${data.general.hosts.shortNames}`);
+const calendarDescription = encodeURIComponent(data.calendar?.eventDescription || 'Casamiento de jardín en Casona Santa Rosa. ¡Los esperamos!');
+const calendarLocation = encodeURIComponent(data.calendar?.location || data.general.locationSummary);
+
+const startIso = data.calendar?.startDateIso ? new Date(data.calendar.startDateIso) : new Date("2027-03-20T17:00:00-03:00");
+const endIso = data.calendar?.endDateIso 
+  ? new Date(data.calendar.endDateIso) 
+  : new Date(startIso.getTime() + (data.calendar?.durationHours || 9) * 60 * 60 * 1000);
+
+const formatGCalDate = (date: Date) => {
+  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+};
+const googleCalendarLink = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calendarEventTitle}&dates=${formatGCalDate(startIso)}/${formatGCalDate(endIso)}&details=${calendarDescription}&location=${calendarLocation}`;
+---
+
+<!-- Carga explícita de Google Fonts para garantizar Cormorant Garamond y Jost -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap');
+
+  .font-cormorant {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-jost {
+    font-family: 'Jost', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Textura de papel artesanal */
+  .paper-warm-texture {
+    background-color: #F3EBDC;
+    background-image: radial-gradient(#E8DFC9 1px, transparent 1px), radial-gradient(#DFD4BC 0.8px, #F3EBDC 0.8px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+  }
+</style>
+
+<div class="relative min-h-screen bg-[#F3EBDC] text-[#3B3A2C] font-jost selection:bg-[#D9A3B0]/40 selection:text-[#3B3A2C] overflow-x-hidden">
+  
+  <!-- Ilustraciones botánicas de hiedra, delphinium y peonía en las esquinas superiores -->
+  <div class="pointer-events-none absolute top-0 left-0 w-44 sm:w-64 h-44 sm:h-64 opacity-40 z-0">
+    <svg viewBox="0 0 200 200" fill="none" class="w-full h-full text-[#3F5A2E]" xmlns="http://www.w3.org/2000/svg">
+      <!-- Rama de Hiedra sutil -->
+      <path d="M-20,0 C30,40 60,110 90,160" stroke="#3F5A2E" stroke-width="1.2" stroke-linecap="round" fill="none"></path>
+      <!-- Hojas de Hiedra -->
+      <path d="M25,35 C28,25 38,20 45,28 C52,36 48,46 38,48 C30,50 22,45 25,35 Z" fill="#4F6B3A" fill-opacity="0.3" stroke="#3F5A2E" stroke-width="0.8"></path>
+      <path d="M50,75 C60,65 72,70 75,82 C78,94 65,102 55,98 C45,94 42,85 50,75 Z" fill="#3F5A2E" fill-opacity="0.25" stroke="#3F5A2E" stroke-width="0.8"></path>
+      <path d="M78,130 C88,120 100,125 102,138 C104,150 92,158 82,154 C72,150 70,140 78,130 Z" fill="#4F6B3A" fill-opacity="0.3" stroke="#3F5A2E" stroke-width="0.8"></path>
+      <!-- Pétalos de Rosa Viejo / Peonía -->
+      <circle cx="65" cy="50" r="10" fill="#D9A3B0" fill-opacity="0.35"></circle>
+      <circle cx="70" cy="55" r="7" fill="#B98A8F" fill-opacity="0.4"></circle>
+      <!-- Acento Azul Delphinium -->
+      <circle cx="85" cy="105" r="5" fill="#7C9BE0" fill-opacity="0.45"></circle>
+      <circle cx="92" cy="112" r="4" fill="#7C9BE0" fill-opacity="0.5"></circle>
+    </svg>
+  </div>
+
+  <div class="pointer-events-none absolute top-0 right-0 w-44 sm:w-64 h-44 sm:h-64 opacity-40 z-0 scale-x-[-1]">
+    <svg viewBox="0 0 200 200" fill="none" class="w-full h-full text-[#3F5A2E]" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-20,0 C30,40 60,110 90,160" stroke="#3F5A2E" stroke-width="1.2" stroke-linecap="round" fill="none"></path>
+      <path d="M25,35 C28,25 38,20 45,28 C52,36 48,46 38,48 C30,50 22,45 25,35 Z" fill="#4F6B3A" fill-opacity="0.3" stroke="#3F5A2E" stroke-width="0.8"></path>
+      <path d="M50,75 C60,65 72,70 75,82 C78,94 65,102 55,98 C45,94 42,85 50,75 Z" fill="#3F5A2E" fill-opacity="0.25" stroke="#3F5A2E" stroke-width="0.8"></path>
+      <circle cx="65" cy="50" r="10" fill="#D9A3B0" fill-opacity="0.35"></circle>
+      <circle cx="85" cy="105" r="5" fill="#7C9BE0" fill-opacity="0.45"></circle>
+    </svg>
+  </div>
+
+  <!-- Contenedor central simétrico y refinado para celular y desktop (1080x1920 mobile viewport) -->
+  <main class="relative z-10 max-w-[480px] mx-auto px-6 py-12 sm:py-16 flex flex-col items-center text-center">
+
+    <!-- =========================================================================
+         1. CABECERA: "NOS CASAMOS" + NOMBRES DE LOS NOVIOS
+         ========================================================================= -->
+    <header class="w-full space-y-3 pt-4 pb-2">
+      <p class="font-jost text-xs sm:text-[13px] font-light text-[#3B3A2C]/80 tracking-[0.35em] uppercase">
+        {data.hero.badge || "NOS CASAMOS"}
+      </p>
+
+      <h1 class="font-cormorant text-5xl sm:text-6xl text-[#3B3A2C] font-normal tracking-wide leading-none select-none">
+        {data.general.hosts.primary} 
+        <span class="italic text-[#D9A3B0] font-light px-1 select-none">&amp;</span> 
+        {data.general.hosts.secondary}
+      </h1>
+      
+      <p class="font-jost text-[11px] sm:text-xs text-[#6E6857] tracking-wider uppercase font-light">
+        nuestra boda de jardín
+      </p>
+    </header>
+
+    <!-- =========================================================================
+         2. VENTANA EN ARCO CON LA FOTO DE LOS NOVIOS
+         Rodeada por un filete fino ocre #B8923F
+         ========================================================================= -->
+    <section class="py-6 sm:py-8 w-full flex justify-center">
+      <div class="relative w-[260px] sm:w-[290px] aspect-[3/4.2] p-2 rounded-t-[140px] rounded-b-2xl border-[1.5px] border-[#B8923F] bg-[#FAF6EE] shadow-[0_16px_40px_rgba(63,90,46,0.08)] transition-transform duration-500 hover:scale-[1.01]">
+        
+        <!-- Filete interior sutil ocre -->
+        <div class="w-full h-full rounded-t-[130px] rounded-b-xl overflow-hidden border border-[#B8923F]/35 relative bg-[#EFE8D6]">
+          <img 
+            src={data.hero.mediaUrl || "/images/boda-lali-pedro/hero-novios.jpg"} 
+            alt="Lali y Pedro en el jardín de la casona" 
+            class="w-full h-full object-cover object-center"
+            loading="eager"
+          />
+          <!-- Sombra suave cálida de atardecer -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#3B3A2C]/20 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+
+        <!-- Pequeño adorno ocre en la cúspide del arco -->
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-[#FAF6EE] border border-[#B8923F] flex items-center justify-center text-[#B8923F] shadow-2xs">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. FECHA Y LUGAR EN SERIF GRANDE
+         ========================================================================= -->
+    <section class="w-full space-y-1.5 pt-2 pb-4">
+      <h2 class="font-cormorant text-3xl sm:text-4xl text-[#3B3A2C] font-normal tracking-wide">
+        {data.general.eventDate}
+      </h2>
+      <p class="font-jost text-xs sm:text-[13px] text-[#6E6857] tracking-[0.2em] uppercase font-light">
+        {data.general.locationSummary}
+      </p>
+
+      <!-- Filete ocre fino con rombo central -->
+      <div class="flex items-center justify-center gap-3 py-4">
+        <span class="w-14 h-px bg-[#B8923F]/50"></span>
+        <span class="w-1.5 h-1.5 rotate-45 border border-[#B8923F] bg-[#FAF6EE]"></span>
+        <span class="w-14 h-px bg-[#B8923F]/50"></span>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. LOS TRES BLOQUES CENTRADOS CON TÍTULO EN MAYÚSCULAS OCRE
+         ========================================================================= -->
+    <section class="w-full space-y-6 pt-2 pb-6">
+      
+      <!-- Bloque 1: CEREMONIA AL AIRE LIBRE -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF6EE]/80 border border-[#D8CCA8] shadow-[0_4px_20px_rgba(63,90,46,0.03)] space-y-2">
+        <h3 class="font-jost text-xs sm:text-[13px] font-semibold text-[#B8923F] tracking-[0.25em] uppercase">
+          Ceremonia al aire libre
+        </h3>
+        <p class="font-cormorant text-xl text-[#3B3A2C] font-normal leading-tight">
+          17:00 hs
+        </p>
+        <p class="font-jost text-xs text-[#6E6857] leading-relaxed max-w-[320px] mx-auto font-light">
+          Entre bancos de madera oscura sobre el césped y una carpa de telas livianas para recibir el atardecer dorado.
+        </p>
+      </div>
+
+      <!-- Bloque 2: CELEBRACIÓN CON MESA LARGA BAJO LUCES CÁLIDAS -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF6EE]/80 border border-[#D8CCA8] shadow-[0_4px_20px_rgba(63,90,46,0.03)] space-y-2">
+        <h3 class="font-jost text-xs sm:text-[13px] font-semibold text-[#B8923F] tracking-[0.25em] uppercase">
+          Celebración con mesa larga
+        </h3>
+        <p class="font-cormorant text-xl text-[#3B3A2C] font-normal leading-tight">
+          Bajo luces cálidas
+        </p>
+        <p class="font-jost text-xs text-[#6E6857] leading-relaxed max-w-[320px] mx-auto font-light">
+          En la galería con columnas ocre cubiertas de hiedra y bajo la arboleda con flores en tonos suaves.
+        </p>
+      </div>
+
+      <!-- Bloque 3: DRESS CODE ELEGANTE CAMPESTRE CON TONOS TIERRA -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF6EE]/80 border border-[#D8CCA8] shadow-[0_4px_20px_rgba(63,90,46,0.03)] space-y-3">
+        <h3 class="font-jost text-xs sm:text-[13px] font-semibold text-[#B8923F] tracking-[0.25em] uppercase">
+          Dress code elegante campestre
+        </h3>
+        <p class="font-jost text-xs text-[#6E6857] leading-relaxed max-w-[320px] mx-auto font-light">
+          {data.dressCode?.description || "Trajes o tonos lino para caballeros, vestidos fluidos en tonos tierra o florales para damas. Les sugerimos calzado cómodo para caminar sobre el césped."}
+        </p>
+
+        <!-- Cuatro puntos de color de la paleta oficial -->
+        <div class="pt-1">
+          <span class="block font-jost text-[10px] text-[#6E6857] uppercase tracking-widest mb-2 font-medium">
+            tonos sugeridos
+          </span>
+          <div class="flex items-center justify-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-[#3F5A2E] border-2 border-[#FAF6EE] shadow-2xs" title="Verde Hiedra"></span>
+            <span class="w-6 h-6 rounded-full bg-[#B8923F] border-2 border-[#FAF6EE] shadow-2xs" title="Ocre y Mostaza"></span>
+            <span class="w-6 h-6 rounded-full bg-[#7C9BE0] border-2 border-[#FAF6EE] shadow-2xs" title="Azul Delphinium"></span>
+            <span class="w-6 h-6 rounded-full bg-[#D9A3B0] border-2 border-[#FAF6EE] shadow-2xs" title="Rosa Viejo"></span>
+          </div>
+        </div>
+
+        {data.dressCode?.exclusiveColorNotice && (
+          <p class="font-jost italic text-[11px] text-[#B98A8F] pt-1">
+            {data.dressCode.exclusiveColorNotice}
+          </p>
+        )}
+      </div>
+
+    </section>
+
+    <!-- =========================================================================
+         5. BOTÓN PRINCIPAL "CONFIRMAR ASISTENCIA"
+         Verde hiedra #3F5A2E con texto crema #F3EBDC
+         ========================================================================= -->
+    <div class="w-full pt-2 pb-8">
+      <a
+        href="#rsvp-section"
+        class="inline-flex items-center justify-center gap-2 w-full max-w-[340px] py-4 px-8 rounded-full bg-[#3F5A2E] hover:bg-[#4F6B3A] text-[#F3EBDC] font-jost text-xs sm:text-[13px] uppercase font-medium tracking-[0.25em] transition-all shadow-[0_6px_20px_rgba(63,90,46,0.2)] hover:shadow-[0_8px_25px_rgba(63,90,46,0.3)] cursor-pointer"
+      >
+        <span>Confirmar asistencia</span>
+        <svg class="w-3.5 h-3.5 text-[#F3EBDC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+      </a>
+    </div>
+
+    <!-- =========================================================================
+         6. CUENTA REGRESIVA ORGÁNICA
+         ========================================================================= -->
+    {data.countdown?.enabled && (
+      <section class="w-full py-8 border-t border-[#D8CCA8]/60 space-y-4">
+        <h3 class="font-jost text-xs text-[#B8923F] uppercase tracking-[0.25em] font-semibold">
+          cuenta regresiva
+        </h3>
+        
+        <div 
+          id="countdown-container" 
+          class="flex items-center justify-center gap-3 sm:gap-4 select-none"
+          data-target={data.countdown.targetDateIso}
+        >
+          <div class="flex flex-col items-center justify-center w-16 sm:w-18 h-18 sm:h-20 rounded-2xl bg-[#FAF6EE] border border-[#D8CCA8] shadow-2xs">
+            <span id="countdown-days" class="font-cormorant text-2xl sm:text-3xl text-[#3F5A2E] font-medium leading-none">00</span>
+            <span class="font-jost text-[10px] text-[#6E6857] uppercase tracking-wider pt-1 font-light">días</span>
+          </div>
+          <span class="text-[#B8923F] font-serif text-xl -mt-4">:</span>
+          <div class="flex flex-col items-center justify-center w-16 sm:w-18 h-18 sm:h-20 rounded-2xl bg-[#FAF6EE] border border-[#D8CCA8] shadow-2xs">
+            <span id="countdown-hours" class="font-cormorant text-2xl sm:text-3xl text-[#3F5A2E] font-medium leading-none">00</span>
+            <span class="font-jost text-[10px] text-[#6E6857] uppercase tracking-wider pt-1 font-light">hs</span>
+          </div>
+          <span class="text-[#B8923F] font-serif text-xl -mt-4">:</span>
+          <div class="flex flex-col items-center justify-center w-16 sm:w-18 h-18 sm:h-20 rounded-2xl bg-[#FAF6EE] border border-[#D8CCA8] shadow-2xs">
+            <span id="countdown-minutes" class="font-cormorant text-2xl sm:text-3xl text-[#3F5A2E] font-medium leading-none">00</span>
+            <span class="font-jost text-[10px] text-[#6E6857] uppercase tracking-wider pt-1 font-light">min</span>
+          </div>
+          <span class="text-[#B8923F] font-serif text-xl -mt-4">:</span>
+          <div class="flex flex-col items-center justify-center w-16 sm:w-18 h-18 sm:h-20 rounded-2xl bg-[#FAF6EE] border border-[#D8CCA8] shadow-2xs">
+            <span id="countdown-seconds" class="font-cormorant text-2xl sm:text-3xl text-[#3F5A2E] font-medium leading-none">00</span>
+            <span class="font-jost text-[10px] text-[#6E6857] uppercase tracking-wider pt-1 font-light">seg</span>
+          </div>
+        </div>
+
+        <!-- Botón Píldora: Agregar a Google Calendar -->
+        {data.calendar?.enabled && (
+          <div class="pt-3">
+            <a
+              href={googleCalendarLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#B8923F]/60 bg-white/70 hover:bg-white text-[#3B3A2C] hover:text-[#3F5A2E] font-jost text-xs tracking-wider uppercase transition shadow-2xs"
+            >
+              <svg class="w-3.5 h-3.5 text-[#B8923F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>agregar a google calendar</span>
+            </a>
+          </div>
+        )}
+      </section>
+    )}
+
+    <!-- =========================================================================
+         7. UBICACIÓN & CÓMO LLEGAR
+         ========================================================================= -->
+    {data.locations?.enabled && (
+      <section class="w-full py-8 border-t border-[#D8CCA8]/60 space-y-4">
+        <h3 class="font-jost text-xs text-[#B8923F] uppercase tracking-[0.25em] font-semibold">
+          ubicación & mapa
+        </h3>
+
+        {data.locations.items.map((loc) => (
+          <div class="p-6 rounded-2xl bg-[#FAF6EE]/80 border border-[#D8CCA8] shadow-[0_4px_20px_rgba(63,90,46,0.03)] space-y-2.5">
+            <span class="text-[10px] font-jost font-medium text-[#B8923F] tracking-widest uppercase block">
+              {loc.title} · {loc.timeText}
+            </span>
+            <h4 class="font-cormorant text-2xl text-[#3B3A2C] font-normal">
+              {loc.venueName}
+            </h4>
+            <p class="font-jost text-xs text-[#6E6857] max-w-[280px] mx-auto leading-relaxed font-light">
+              {loc.address}
+            </p>
+            {loc.note && (
+              <p class="font-jost italic text-[11px] text-[#6E6857]">
+                {loc.note}
+              </p>
+            )}
+
+            {loc.googleMapsUrl && (
+              <div class="pt-2">
+                <a
+                  href={loc.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-[#B8923F] bg-white text-[#3B3A2C] hover:bg-[#3F5A2E] hover:text-[#F3EBDC] hover:border-[#3F5A2E] font-jost text-[11px] uppercase tracking-wider font-medium transition shadow-2xs"
+                >
+                  <span>ver mapa en google maps</span>
+                  <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+    )}
+
+    <!-- =========================================================================
+         8. REGALOS: FRANJA ONDULADA CON EL ALIAS
+         ========================================================================= -->
+    {data.gifts?.enabled && (
+      <section class="w-full py-8 border-t border-[#D8CCA8]/60 space-y-4">
+        <h3 class="font-jost text-xs text-[#B8923F] uppercase tracking-[0.25em] font-semibold">
+          regalos
+        </h3>
+
+        <p class="font-jost text-xs text-[#6E6857] leading-relaxed max-w-xs mx-auto font-light">
+          {data.gifts.message}
+        </p>
+
+        <!-- Franja ondulada de punta a punta para el Alias -->
+        <div class="w-full pt-2 pb-2">
+          {data.gifts.bankAccounts.map((account) => (
+            <div class="w-full relative">
+              <!-- Onda superior delicada -->
+              <div class="w-full overflow-hidden leading-none -mb-px">
+                <svg class="w-full h-4 sm:h-5 text-[#FAF6EE] fill-current block" viewBox="0 0 1200 30" preserveAspectRatio="none">
+                  <path d="M0,15 C200,28 400,2 600,15 C800,28 1000,2 1200,15 L1200,30 L0,30 Z"></path>
+                  <path d="M0,15 C200,28 400,2 600,15 C800,28 1000,2 1200,15" fill="none" stroke="#D8CCA8" stroke-width="0.9"></path>
+                </svg>
+              </div>
+
+              <!-- Contenido central de la franja -->
+              <div class="bg-[#FAF6EE] py-4 px-6 text-center border-x border-[#D8CCA8]/40 shadow-xs">
+                <div class="max-w-[340px] mx-auto flex flex-col items-center justify-center space-y-1.5">
+                  <span class="text-[10px] font-jost font-medium text-[#B8923F] tracking-widest uppercase">
+                    alias
+                  </span>
+                  <span class="font-cormorant text-2xl text-[#3B3A2C] tracking-wider select-all font-normal">
+                    {account.alias}
+                  </span>
+                  <div class="pt-1">
+                    <button
+                      type="button"
+                      class="copy-btn inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-[#D8CCA8] bg-white text-[#3B3A2C] hover:bg-[#3F5A2E] hover:text-[#F3EBDC] hover:border-[#3F5A2E] font-jost text-[11px] uppercase tracking-wider font-medium transition shadow-2xs cursor-pointer"
+                      data-copy={account.alias}
+                    >
+                      <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </svg>
+                      <span class="copy-text">copiar</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Onda inferior delicada -->
+              <div class="w-full overflow-hidden leading-none -mt-px">
+                <svg class="w-full h-4 sm:h-5 text-[#FAF6EE] fill-current block" viewBox="0 0 1200 30" preserveAspectRatio="none">
+                  <path d="M0,0 L1200,0 L1200,15 C1000,2 800,28 600,15 C400,2 200,28 0,15 Z"></path>
+                  <path d="M0,15 C200,28 400,2 600,15 C800,28 1000,2 1200,15" fill="none" stroke="#D8CCA8" stroke-width="0.9"></path>
+                </svg>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {data.gifts.envelopeBoxAtVenueNotice && (
+          <p class="font-jost italic text-[11px] text-[#6E6857] pt-1">
+            {data.gifts.envelopeBoxAtVenueNotice}
+          </p>
+        )}
+      </section>
+    )}
+
+    <!-- =========================================================================
+         9. CONFIRMAR ASISTENCIA (FORMULARIO WHATSAPP)
+         ========================================================================= -->
+    {data.rsvp?.enabled && (
+      <section id="rsvp-section" class="w-full py-10 border-t border-[#D8CCA8]/60 space-y-4 scroll-mt-6">
+        <h3 class="font-jost text-xs text-[#B8923F] uppercase tracking-[0.25em] font-semibold">
+          confirmar asistencia
+        </h3>
+
+        <p class="font-jost text-xs text-[#6E6857] max-w-xs mx-auto font-light">
+          {data.rsvp.subtitle || data.rsvp.deadlineDateText}
+        </p>
+
+        <form
+          id="rsvp-form"
+          data-phone={data.rsvp.whatsappPhone}
+          class="p-6 sm:p-7 rounded-2xl bg-[#FAF6EE] border border-[#D8CCA8] shadow-[0_6px_25px_rgba(63,90,46,0.04)] text-left space-y-4"
+        >
+          <!-- Nombre y Apellido -->
+          <div class="space-y-1">
+            <label for="rsvp-name" class="block font-jost text-xs text-[#3B3A2C] uppercase tracking-wider font-medium">
+              tu nombre y apellido *
+            </label>
+            <input
+              id="rsvp-name"
+              name="name"
+              type="text"
+              required
+              placeholder="escribí tu nombre"
+              class="w-full px-4 py-2.5 bg-white border border-[#D8CCA8] rounded-xl text-xs font-jost text-[#3B3A2C] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F5A2E] transition shadow-2xs"
+            />
+          </div>
+
+          <!-- ¿Asistís? -->
+          <div class="space-y-1">
+            <label class="block font-jost text-xs text-[#3B3A2C] uppercase tracking-wider font-medium">
+              ¿nos acompañás? *
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2 p-3 bg-white border border-[#D8CCA8] rounded-xl cursor-pointer hover:bg-[#FAF6EE] transition has-[:checked]:border-[#3F5A2E] has-[:checked]:bg-[#FAF6EE]">
+                <input type="radio" name="attends" value="si" checked class="accent-[#3F5A2E] w-3.5 h-3.5" />
+                <span class="font-jost text-xs text-[#3B3A2C]">sí, voy con gusto</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 bg-white border border-[#D8CCA8] rounded-xl cursor-pointer hover:bg-[#FAF6EE] transition has-[:checked]:border-[#3F5A2E] has-[:checked]:bg-[#FAF6EE]">
+                <input type="radio" name="attends" value="no" class="accent-[#3F5A2E] w-3.5 h-3.5" />
+                <span class="font-jost text-xs text-[#6E6857]">no podré ir</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Acompañantes y Menú -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {data.rsvp.allowCompanions && (
+              <div class="space-y-1">
+                <label for="rsvp-companions-count" class="block font-jost text-xs text-[#3B3A2C] uppercase tracking-wider font-medium">
+                  acompañantes
+                </label>
+                <select
+                  id="rsvp-companions-count"
+                  name="companionsCount"
+                  class="w-full px-3 py-2.5 bg-white border border-[#D8CCA8] rounded-xl text-xs font-jost text-[#3B3A2C] focus:outline-none focus:border-[#3F5A2E] transition shadow-2xs"
+                >
+                  <option value="0">voy solo/a</option>
+                  <option value="1">1 acompañante</option>
+                  <option value="2">2 acompañantes</option>
+                </select>
+              </div>
+            )}
+
+            {data.rsvp.dietaryOptions.length > 0 && (
+              <div class="space-y-1">
+                <label for="rsvp-dietary" class="block font-jost text-xs text-[#3B3A2C] uppercase tracking-wider font-medium">
+                  restricción de menú
+                </label>
+                <select
+                  id="rsvp-dietary"
+                  name="dietary"
+                  class="w-full px-3 py-2.5 bg-white border border-[#D8CCA8] rounded-xl text-xs font-jost text-[#3B3A2C] focus:outline-none focus:border-[#3F5A2E] transition shadow-2xs"
+                >
+                  {data.rsvp.dietaryOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+
+          <!-- Nombres de acompañantes (dinámico) -->
+          <div id="companions-names-group" class="space-y-1 hidden">
+            <label for="rsvp-companions-names" class="block font-jost text-xs text-[#3B3A2C] uppercase tracking-wider font-medium">
+              nombres de acompañantes
+            </label>
+            <input
+              id="rsvp-companions-names"
+              name="companionsNames"
+              type="text"
+              placeholder="ej: Sofía y Mateo"
+              class="w-full px-4 py-2.5 bg-white border border-[#D8CCA8] rounded-xl text-xs font-jost text-[#3B3A2C] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F5A2E] transition shadow-2xs"
+            />
+          </div>
+
+          <!-- Mensaje a los novios -->
+          <div class="space-y-1">
+            <label for="rsvp-message" class="block font-jost text-xs text-[#3B3A2C] uppercase tracking-wider font-medium">
+              un mensaje para nosotros (opcional)
+            </label>
+            <textarea
+              id="rsvp-message"
+              name="message"
+              rows="2"
+              placeholder="dejanos unas palabras con amor..."
+              class="w-full px-4 py-2 bg-white border border-[#D8CCA8] rounded-xl text-xs font-jost text-[#3B3A2C] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F5A2E] transition resize-none shadow-2xs"
+            ></textarea>
+          </div>
+
+          <!-- Botón de Envío Verde Hiedra -->
+          <div class="pt-2">
+            <button
+              id="rsvp-submit-btn"
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-full bg-[#3F5A2E] hover:bg-[#4F6B3A] text-[#F3EBDC] font-jost text-xs uppercase font-medium tracking-[0.2em] transition shadow-[0_4px_16px_rgba(63,90,46,0.25)] flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Confirmar por WhatsApp</span>
+              <svg class="w-3.5 h-3.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+    )}
+
+    <!-- =========================================================================
+         10. REDES SOCIALES
+         ========================================================================= -->
+    {data.social?.enabled && (
+      <section class="w-full py-8 border-t border-[#D8CCA8]/60 space-y-3">
+        <h3 class="font-jost text-xs text-[#B8923F] uppercase tracking-[0.25em] font-semibold">
+          redes sociales
+        </h3>
+
+        <div class="p-6 rounded-2xl bg-[#FAF6EE]/80 border border-[#D8CCA8] shadow-2xs space-y-2">
+          <div class="w-8 h-8 mx-auto rounded-full bg-white border border-[#D8CCA8] flex items-center justify-center text-[#3F5A2E] shadow-2xs">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+
+          <span class="font-cormorant text-2xl text-[#3B3A2C] tracking-wide font-normal block pt-0.5">
+            {data.social.hashtag}
+          </span>
+
+          <p class="font-jost text-xs text-[#6E6857] max-w-[280px] mx-auto leading-relaxed font-light">
+            {data.social.instructions || "Compartí tus fotos y recuerdos del casamiento con nuestro hashtag oficial."}
+          </p>
+        </div>
+      </section>
+    )}
+
+    <!-- =========================================================================
+         11. CIERRE & FIRMA
+         ========================================================================= -->
+    <footer class="w-full pt-8 pb-12 border-t border-[#D8CCA8]/60 space-y-2">
+      <p class="font-cormorant text-3xl sm:text-4xl text-[#3B3A2C] font-normal italic">
+        {data.general.hosts.primary} &amp; {data.general.hosts.secondary}
+      </p>
+      <p class="font-jost text-[11px] text-[#6E6857] uppercase tracking-[0.25em] font-light">
+        {data.general.eventDateShort || "20 DE MARZO DE 2027"}
+      </p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- =========================================================================
+     SCRIPTS INTERACTIVOS (CUENTA REGRESIVA, COPIAR ALIAS, RSVP WHATSAPP)
+     ========================================================================= -->
+<script is:inline>
+  // 1. Cuenta Regresiva
+  const cdContainer = document.getElementById('countdown-container');
+  if (cdContainer) {
+    const targetIso = cdContainer.getAttribute('data-target');
+    const targetDate = new Date(targetIso).getTime();
+
+    const daysEl = document.getElementById('countdown-days');
+    const hoursEl = document.getElementById('countdown-hours');
+    const minutesEl = document.getElementById('countdown-minutes');
+    const secondsEl = document.getElementById('countdown-seconds');
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        if (daysEl) daysEl.textContent = '00';
+        if (hoursEl) hoursEl.textContent = '00';
+        if (minutesEl) minutesEl.textContent = '00';
+        if (secondsEl) secondsEl.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+
+  // 2. Copiado del Alias
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const textToCopy = btn.getAttribute('data-copy');
+      const textSpan = btn.querySelector('.copy-text') || btn;
+      if (textToCopy) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          const originalText = textSpan.textContent;
+          textSpan.textContent = '¡copiado!';
+          btn.classList.add('bg-[#3F5A2E]', 'text-[#F3EBDC]', 'border-[#3F5A2E]');
+          setTimeout(() => {
+            textSpan.textContent = originalText;
+            btn.classList.remove('bg-[#3F5A2E]', 'text-[#F3EBDC]', 'border-[#3F5A2E]');
+          }, 2000);
+        });
+      }
+    });
+  });
+
+  // 3. Manejo dinámico de acompañantes en RSVP
+  const companionsSelect = document.getElementById('rsvp-companions-count');
+  const companionsGroup = document.getElementById('companions-names-group');
+  if (companionsSelect && companionsGroup) {
+    companionsSelect.addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (val > 0) {
+        companionsGroup.classList.remove('hidden');
+      } else {
+        companionsGroup.classList.add('hidden');
+      }
+    });
+  }
+
+  // 4. Envío de Confirmación a WhatsApp
+  const rsvpForm = document.getElementById('rsvp-form');
+  if (rsvpForm) {
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = rsvpForm.getAttribute('data-phone') || '5491123456789';
+      const formData = new FormData(rsvpForm);
+      const name = formData.get('name') || '';
+      const attends = formData.get('attends') === 'si' ? '¡Sí, voy con gusto!' : 'No podré ir';
+      const companions = formData.get('companionsCount') || '0';
+      const companionsNames = formData.get('companionsNames') || '';
+      const dietary = formData.get('dietary') || 'Ninguna';
+      const message = formData.get('message') || '';
+
+      let text = `*Confirmación de Asistencia - Boda Lali & Pedro*\n\n`;
+      text += `*Nombre:* ${name}\n`;
+      text += `*Asiste:* ${attends}\n`;
+      if (formData.get('attends') === 'si') {
+        if (parseInt(companions, 10) > 0) {
+          text += `*Acompañantes:* ${companions} (${companionsNames})\n`;
+        }
+        text += `*Menú:* ${dietary}\n`;
+      }
+      if (message) {
+        text += `*Mensaje:* "${message}"\n`;
+      }
+
+      const encodedText = encodeURIComponent(text);
+      const waUrl = `https://wa.me/${phone}?text=${encodedText}`;
+      window.open(waUrl, '_blank');
+    });
+  }
+</script>

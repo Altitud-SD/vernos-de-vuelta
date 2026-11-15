@@ -498,25 +498,23 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     </section>
 
     <!-- =========================================================================
-         6. DETALLES DEL EVENTO (PESTAÑAS: VESTIMENTA | CANCIÓN | REDES)
+         6. FIESTA (PESTAÑAS: VESTIMENTA | CANCIÓN)
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
       <div class="max-w-[420px] mx-auto text-center space-y-4">
         
-        <!-- Ícono minimalista de detalles -->
-        <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"></circle>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        <!-- Ícono festivo y delicado (destello de celebración) -->
+        <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
         </svg>
 
         <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
-          detalles
+          fiesta
         </h2>
 
         <!-- Selector de pestañas -->
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-1 pb-1">
+        <div class="flex items-center justify-center gap-2 pt-1 pb-1">
           <button
             type="button"
             class="tab-btn active px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-[#1F3A80] text-white shadow-xs font-medium cursor-pointer"
@@ -526,70 +524,62 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           </button>
           <button
             type="button"
-            class="tab-btn px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-white/90 text-[#5A6578] hover:text-[#1F3A80] hover:bg-white border border-[#D8D8D6] cursor-pointer"
+            class="tab-btn px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-white/90 text-[#5A6578] hover:text-[#1F3A80] hover:bg-white border border-[#DCE4F0] cursor-pointer"
             data-tab-target="tab-cancion"
           >
             sugerir canción
           </button>
-          <button
-            type="button"
-            class="tab-btn px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-white/90 text-[#5A6578] hover:text-[#1F3A80] hover:bg-white border border-[#D8D8D6] cursor-pointer"
-            data-tab-target="tab-redes"
-          >
-            redes sociales
-          </button>
         </div>
 
-        <!-- Contenedor de contenido de la pestaña seleccionada -->
-        <div class="p-6 sm:p-7 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue text-center transition-all duration-300">
+        <!-- Contenedor de contenido en tarjeta de porcelana suave con altura uniforme -->
+        <div class="p-6 sm:p-7 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] text-center min-h-[300px] flex flex-col justify-center transition-all duration-300">
           
           <!-- Panel 1: Código de vestimenta -->
-          <div id="tab-vestimenta" class="tab-panel space-y-3">
+          <div id="tab-vestimenta" class="tab-panel flex flex-col justify-center items-center space-y-3 flex-1 py-1">
             {data.dressCode?.code && (
-              <span class="inline-block px-3.5 py-1 rounded-full bg-[#E8EDF8] text-[#1F3A80] font-sans font-semibold text-[10px] sm:text-[11px] uppercase tracking-wider">
+              <span class="inline-block px-4 py-1 rounded-full bg-[#F4F8FD] border border-[#E0ECF8] text-[#1F3A80] font-sans font-medium text-[11px] uppercase tracking-widest">
                 {data.dressCode.code}
               </span>
             )}
-            <p class="font-sans text-xs text-[#5A6578] lowercase leading-relaxed">
-              {data.dressCode?.description || "elegante"}
+            <p class="font-sans text-xs text-[#5A6578] leading-relaxed max-w-[320px] mx-auto pt-0.5">
+              {data.dressCode?.description || "Traje formal o vestidos largos. Les sugerimos calzado cómodo para caminar sobre el pasto y grava de la finca."}
             </p>
 
-            <!-- Paleta de círculos superpuestos -->
+            <!-- Paleta de círculos sugerida -->
             <div class="pt-2">
-              <span class="block font-sans text-[11px] text-[#88867b] lowercase mb-2">paleta sugerida:</span>
+              <span class="block font-sans text-[11px] text-[#88867b] lowercase mb-2.5">paleta sugerida:</span>
               <div class="flex items-center justify-center -space-x-2">
-                <span class="w-7 h-7 rounded-full bg-[#1F3A80] border-2 border-white shadow-sm" title="Azul Marino"></span>
-                <span class="w-7 h-7 rounded-full bg-[#3F6BC4] border-2 border-white shadow-sm" title="Azul Porcelana"></span>
-                <span class="w-7 h-7 rounded-full bg-[#9DB8E8] border-2 border-white shadow-sm" title="Celeste Cielo"></span>
-                <span class="w-7 h-7 rounded-full bg-[#C8DCF5] border-2 border-white shadow-sm" title="Celeste Lavado"></span>
-                <span class="w-7 h-7 rounded-full bg-[#88867b] border-2 border-white shadow-sm" title="Cremita Oscuro"></span>
-                <span class="w-7 h-7 rounded-full bg-[#EFEDE0] border-2 border-white shadow-sm" title="Crema Papel"></span>
+                <span class="w-7 h-7 rounded-full bg-[#1F3A80] border-2 border-white shadow-2xs" title="Azul Marino"></span>
+                <span class="w-7 h-7 rounded-full bg-[#3F6BC4] border-2 border-white shadow-2xs" title="Azul Porcelana"></span>
+                <span class="w-7 h-7 rounded-full bg-[#9DB8E8] border-2 border-white shadow-2xs" title="Celeste Cielo"></span>
+                <span class="w-7 h-7 rounded-full bg-[#C8DCF5] border-2 border-white shadow-2xs" title="Celeste Lavado"></span>
+                <span class="w-7 h-7 rounded-full bg-[#88867b] border-2 border-white shadow-2xs" title="Cremita Oscuro"></span>
               </div>
             </div>
 
             {data.dressCode?.exclusiveColorNotice && (
-              <p class="font-sans italic text-[11px] text-[#88867b] pt-1">
+              <p class="font-sans italic text-[11px] text-[#88867b] pt-1 max-w-[300px] mx-auto">
                 {data.dressCode.exclusiveColorNotice}
               </p>
             )}
           </div>
 
           <!-- Panel 2: Sugerir canción -->
-          <div id="tab-cancion" class="tab-panel hidden space-y-3">
+          <div id="tab-cancion" class="tab-panel hidden flex-col justify-center items-center space-y-3 flex-1 py-1">
             <p class="font-sans text-xs text-[#5A6578] lowercase">
               ¿qué tema no puede faltar en la pista de baile?
             </p>
-            <div class="space-y-3 pt-1">
+            <div class="space-y-3 pt-2 max-w-[320px] w-full mx-auto">
               <input
                 id="standalone-song-input"
                 type="text"
                 placeholder="tema y artista..."
-                class="w-full px-4 py-2.5 bg-white border border-[#D8D8D6] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition"
+                class="w-full px-4 py-2.5 bg-white border border-[#DCE4F0] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
               />
               <button
                 id="standalone-song-btn"
                 type="button"
-                class="w-full py-2.5 px-5 rounded-full border border-[#3F6BC4] text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-xs font-medium transition shadow-sm cursor-pointer"
+                class="w-full py-2.5 px-5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-xs font-medium tracking-wide transition shadow-2xs cursor-pointer"
               >
                 sugerir canción
               </button>
@@ -599,45 +589,21 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             </div>
           </div>
 
-          <!-- Panel 3: Redes sociales -->
-          <div id="tab-redes" class="tab-panel hidden space-y-3">
-            {data.social?.hashtag && (
-              <span class="font-sans font-bold text-sm text-[#1F3A80] block">
-                {data.social.hashtag}
-              </span>
-            )}
-            <p class="font-sans text-xs text-[#5A6578] lowercase">
-              {data.social?.instructions || "etiquetanos en tus fotos y videos para revivir cada momento juntos."}
-            </p>
-
-            {data.social?.instagramFilterUrl && (
-              <div class="pt-2">
-                <a
-                  href={data.social.instagramFilterUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-block px-5 py-2 rounded-full border border-[#3F6BC4] text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-xs transition shadow-sm"
-                >
-                  abrir filtro de Instagram &rarr;
-                </a>
-              </div>
-            )}
-          </div>
-
         </div>
 
       </div>
     </section>
 
     <!-- =========================================================================
-         7. REGALOS (ALIAS / CBU)
+         7. REGALOS (ALIAS DIRECTO)
          Fondo: Crema cálido #EFEDE0
          ========================================================================= -->
     {data.gifts?.enabled && (
       <section class="py-20 px-6 bg-[#EFEDE0]">
         <div class="max-w-[400px] mx-auto text-center space-y-3">
           
-          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <!-- Ícono de regalo delicado con trazo ultra fino -->
+          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 12 20 22 4 22 4 12"></polyline>
             <rect x="2" y="7" width="20" height="5"></rect>
             <line x1="12" y1="22" x2="12" y2="7"></line>
@@ -650,46 +616,40 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           </h2>
 
           <p class="font-sans text-xs text-[#5A6578] lowercase leading-relaxed max-w-xs mx-auto">
-            {data.gifts.message || "nuestro mejor regalo es tu compañía. si querés hacernos un presente, podés hacerlo a través de:"}
+            {data.gifts.message || "nuestro mejor regalo es tu compañía. si querés hacernos un presente, podés ayudarnos con nuestra luna de miel:"}
           </p>
 
-          <div class="space-y-3 pt-1">
+          <div class="pt-2">
             {data.gifts.bankAccounts.map((account) => (
-              <div class="p-6 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue text-left space-y-3">
-                <div class="text-xs font-sans text-[#1B1B1B] font-semibold flex justify-between">
-                  <span>{account.bankName}</span>
-                  <span class="text-[#5A6578] font-normal">{account.holderName}</span>
+              <div class="p-4 sm:p-5 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] text-center space-y-1.5 max-w-[320px] sm:max-w-[340px] mx-auto transition-all duration-300 hover:border-[#BED5F2]">
+                
+                <!-- Etiqueta cremita sutil -->
+                <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-widest uppercase block">
+                  alias
+                </span>
+
+                <!-- Alias destacado en tipografía noble de boda -->
+                <div class="py-0.5">
+                  <span class="font-serif text-base sm:text-lg text-[#1F3A80] tracking-wider select-all font-normal block">
+                    {account.alias}
+                  </span>
                 </div>
 
-                <!-- Alias -->
-                <div class="flex items-center justify-between text-xs pt-1.5 border-t border-[#EAE7D8]">
-                  <div>
-                    <span class="text-[#5A6578]">alias:</span>
-                    <span class="font-bold text-[#1F3A80] ml-1 select-all">{account.alias}</span>
-                  </div>
+                <!-- Botón de copiado delicado en píldora porcelana blanca -->
+                <div class="pt-1.5">
                   <button
                     type="button"
-                    class="copy-btn px-3 py-1 rounded-full border border-[#D8D8D6] bg-white text-[11px] text-[#3F6BC4] hover:border-[#3F6BC4] hover:bg-[#F0F5FD] transition cursor-pointer"
+                    class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer"
                     data-copy={account.alias}
                   >
-                    copiar alias
+                    <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span class="copy-text">copiar</span>
                   </button>
                 </div>
 
-                <!-- CBU -->
-                <div class="flex items-center justify-between text-xs pt-1.5 border-t border-[#EAE7D8]">
-                  <div>
-                    <span class="text-[#5A6578]">cbu:</span>
-                    <span class="font-bold text-[#1F3A80] ml-1 select-all text-[11px]">{account.cbu}</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="copy-btn px-3 py-1 rounded-full border border-[#D8D8D6] bg-white text-[11px] text-[#3F6BC4] hover:border-[#3F6BC4] hover:bg-[#F0F5FD] transition cursor-pointer"
-                    data-copy={account.cbu}
-                  >
-                    copiar cbu
-                  </button>
-                </div>
               </div>
             ))}
           </div>
@@ -856,6 +816,67 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
               </p>
             </div>
           </form>
+        </div>
+      </section>
+    )}
+
+    <!-- =========================================================================
+         9. REDES SOCIALES
+         Fondo: Crema cálido #EFEDE0
+         ========================================================================= -->
+    {data.social?.enabled && (
+      <section class="py-20 px-6 bg-[#EFEDE0]">
+        <div class="max-w-[400px] mx-auto text-center space-y-3">
+          
+          <!-- Ícono de cámara de fotos con trazo delicado -->
+          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+
+          <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
+            redes sociales
+          </h2>
+
+          <div class="p-6 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] space-y-2.5 transition-all duration-300 hover:border-[#BED5F2]">
+            
+            <!-- Micro-ícono en círculo porcelana -->
+            <div class="w-8 h-8 mx-auto rounded-full bg-[#F4F8FD] border border-[#E0ECF8] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+
+            <!-- Hashtag oficial -->
+            <span class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal block pt-0.5">
+              {data.social.hashtag}
+            </span>
+
+            <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] lowercase max-w-[280px] mx-auto leading-relaxed">
+              {data.social.instructions || "etiquetanos en tus fotos y videos para revivir cada momento juntos."}
+            </p>
+
+            {data.social.instagramFilterUrl && (
+              <div class="pt-2">
+                <a
+                  href={data.social.instagramFilterUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer"
+                >
+                  <span>abrir filtro de Instagram</span>
+                  <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5l7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            )}
+          </div>
+
         </div>
       </section>
     )}
@@ -1058,13 +1079,14 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const textToCopy = btn.getAttribute('data-copy');
+      const textSpan = btn.querySelector('.copy-text') || btn;
       if (textToCopy) {
         navigator.clipboard.writeText(textToCopy).then(() => {
-          const originalText = btn.textContent;
-          btn.textContent = '¡copiado!';
+          const originalText = textSpan.textContent;
+          textSpan.textContent = '¡copiado!';
           btn.classList.add('bg-[#E8EDF8]', 'text-[#1F3A80]');
           setTimeout(() => {
-            btn.textContent = originalText;
+            textSpan.textContent = originalText;
             btn.classList.remove('bg-[#E8EDF8]', 'text-[#1F3A80]');
           }, 2000);
         });
@@ -1177,7 +1199,9 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
         tabPanels.forEach(panel => {
           if (panel.id === targetId) {
             panel.classList.remove('hidden');
+            panel.classList.add('flex');
           } else {
+            panel.classList.remove('flex');
             panel.classList.add('hidden');
           }
         });

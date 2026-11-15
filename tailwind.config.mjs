@@ -24,6 +24,8 @@ export default {
       },
       fontFamily: {
         signature: ['"Mrs Saint Delafield"', 'cursive'],
+        cormorant: ['"Cormorant Garamond"', 'serif'],
+        jost: ['"Jost"', 'sans-serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {

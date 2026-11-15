@@ -1,0 +1,26 @@
+{
+  "name": "Jardín Romántico & Casona Antigua",
+  "fonts": {
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap",
+    "heading": "'Cormorant Garamond', serif",
+    "body": "Jost, sans-serif",
+    "script": "'Cormorant Garamond', serif"
+  },
+  "colors": {
+    "primary": "#3F5A2E",
+    "primaryHover": "#4F6B3A",
+    "secondary": "#B8923F",
+    "accent": "#7C9BE0",
+    "background": "#F3EBDC",
+    "surface": "#FBF7EE",
+    "textMain": "#3B3A2C",
+    "textMuted": "#6E6857",
+    "border": "#D8CCA8"
+  },
+  "styling": {
+    "borderRadius": "1.25rem",
+    "stylePreset": "romantic-garden",
+    "animations": true
+  }
+}
+

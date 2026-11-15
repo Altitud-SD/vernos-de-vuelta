@@ -1,0 +1,182 @@
+{
+  "slug": "boda-lali-pedro",
+  "meta": {
+    "title": "Lali & Pedro | Nuestra Boda",
+    "description": "Los esperamos para celebrar nuestro casamiento en el jardín de la casona.",
+    "ogImage": "/images/boda-lali-pedro/hero-novios.jpg",
+    "favicon": "/favicon.svg"
+  },
+  "general": {
+    "celebrationType": "boda",
+    "hosts": {
+      "primary": "Lali",
+      "secondary": "Pedro",
+      "shortNames": "Lali & Pedro",
+      "monogram": "L & P"
+    },
+    "eventDate": "Sábado 20 de Marzo de 2027",
+    "eventDateShort": "20 DE MARZO",
+    "eventTime": "17:00 HS",
+    "locationSummary": "Casona Santa Rosa, Buenos Aires",
+    "venueShortName": "CASONA SANTA ROSA"
+  },
+  "entrance": {
+    "enabled": false,
+    "type": "touch-to-open",
+    "title": "Lali & Pedro",
+    "subtitle": "20 · MARZO · 2027",
+    "buttonText": "Abrir Invitación",
+    "instructionsText": "Tocá para comenzar",
+    "audioAutoTrigger": false
+  },
+  "hero": {
+    "mediaType": "image",
+    "mediaUrl": "/images/boda-lali-pedro/hero-novios.jpg",
+    "posterUrl": "/images/boda-lali-pedro/hero-novios.jpg",
+    "badge": "NOS CASAMOS",
+    "welcomePhrase": "Los esperamos con mucho amor para celebrar juntos"
+  },
+  "quote": {
+    "enabled": true,
+    "text": "Bajo la arboleda y entre luces cálidas, damos comienzo a nuestra mayor aventura.",
+    "author": "Lali & Pedro"
+  },
+  "countdown": {
+    "enabled": true,
+    "targetDateIso": "2027-03-20T17:00:00-03:00",
+    "title": "cuenta regresiva",
+    "completedMessage": "¡Hoy es el gran día!",
+    "labels": {
+      "days": "días",
+      "hours": "hs",
+      "minutes": "min",
+      "seconds": "seg"
+    }
+  },
+  "itinerary": {
+    "enabled": true,
+    "title": "momentos del día",
+    "subtitle": "cada instante que compartiremos",
+    "items": [
+      {
+        "id": "ceremonia",
+        "time": "17:00 HS",
+        "title": "Ceremonia al aire libre",
+        "description": "Bancos de madera oscura sobre el césped y carpa de telas livianas al atardecer.",
+        "icon": "rings"
+      },
+      {
+        "id": "coctel",
+        "time": "18:30 HS",
+        "title": "Cóctel en la galería",
+        "description": "Entre columnas ocre, enredaderas y copas de bienvenida.",
+        "icon": "cocktail"
+      },
+      {
+        "id": "celebracion",
+        "time": "20:00 HS",
+        "title": "Cena bajo las luces",
+        "description": "Mesa larga bajo la arboleda, flores en tonos suaves y farolitos colgantes.",
+        "icon": "dinner"
+      },
+      {
+        "id": "fiesta",
+        "time": "22:30 HS",
+        "title": "Fiesta & baile",
+        "description": "Música, risas y baile hasta que termine la noche.",
+        "icon": "party"
+      }
+    ]
+  },
+  "locations": {
+    "enabled": true,
+    "title": "lugar & mapa",
+    "items": [
+      {
+        "id": "casona",
+        "type": "quinta",
+        "title": "CEREMONIA & CELEBRACIÓN",
+        "timeText": "17:00 HS",
+        "venueName": "Casona Santa Rosa",
+        "address": "Av. del Libertador 18450, San Isidro, Buenos Aires",
+        "googleMapsUrl": "https://maps.google.com/?q=San+Isidro+Buenos+Aires",
+        "note": "Estacionamiento privado dentro del predio."
+      }
+    ]
+  },
+  "dressCode": {
+    "enabled": true,
+    "code": "ELEGANTE CAMPESTRE",
+    "title": "código de vestimenta",
+    "description": "Trajes o ambos sin corbata en lino o tonos claros para caballeros; vestidos fluidos en tonos tierra o florales para damas. Les sugerimos calzado cómodo para césped.",
+    "colorPaletteSuggestions": [
+      "#3F5A2E",
+      "#B8923F",
+      "#7C9BE0",
+      "#D9A3B0"
+    ],
+    "exclusiveColorNotice": "Por favor reservar los tonos blanco y marfil exclusivamente para la novia."
+  },
+  "gifts": {
+    "enabled": true,
+    "title": "un presente para nosotros",
+    "message": "Nuestra mayor alegría es contar con su presencia en nuestro día. Si además desean hacernos un presente, pueden ayudarnos a construir nuestro hogar y luna de miel:",
+    "envelopeBoxAtVenueNotice": "También habrá un cofre de sobres en la entrada de la casona.",
+    "bankAccounts": [
+      {
+        "bankName": "Banco Francés",
+        "accountType": "Caja de Ahorro en Pesos",
+        "cbu": "0170099240000012345678",
+        "alias": "lali.y.pedro.boda",
+        "holderName": "Lali y Pedro",
+        "taxId": "27-38999111-4"
+      }
+    ]
+  },
+  "gallery": {
+    "enabled": false,
+    "title": "nuestra historia",
+    "photos": [
+      {
+        "url": "/images/boda-lali-pedro/hero-novios.jpg",
+        "alt": "Lali & Pedro",
+        "caption": "Nuestro lugar en el mundo"
+      }
+    ]
+  },
+  "rsvp": {
+    "enabled": true,
+    "title": "confirmar asistencia",
+    "subtitle": "Por favor confirmar antes del 15 de Febrero de 2027",
+    "deadlineDateText": "15 de Febrero de 2027",
+    "deadlineDateIso": "2027-02-15",
+    "submissionMethod": "hybrid",
+    "whatsappPhone": "5491123456789",
+    "allowCompanions": true,
+    "maxCompanions": 2,
+    "dietaryOptions": [
+      "Ninguna (menú tradicional)",
+      "Vegetariano",
+      "Vegano",
+      "Celíaco / Sin TACC",
+      "Intolerante a la lactosa"
+    ],
+    "allowSongSuggestion": true,
+    "allowMessageToHosts": true,
+    "successMessage": "¡Muchas gracias! Nos vemos el 20 de Marzo en el jardín."
+  },
+  "social": {
+    "enabled": true,
+    "hashtag": "#BodaLaliYPedro",
+    "instructions": "Compartí tus fotos y recuerdos del casamiento con nuestro hashtag oficial."
+  },
+  "calendar": {
+    "enabled": true,
+    "eventTitle": "Casamiento de Lali & Pedro",
+    "eventDescription": "Casamiento de jardín en Casona Santa Rosa. ¡Los esperamos con mucho amor!",
+    "location": "Casona Santa Rosa, San Isidro, Buenos Aires",
+    "startDateIso": "2027-03-20T17:00:00-03:00",
+    "durationHours": 9
+  }
+}
+

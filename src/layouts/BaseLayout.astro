@@ -9,11 +9,12 @@ interface Props {
   description?: string;
 }
 
-const { data, theme: _theme, title: customTitle, description: customDescription } = Astro.props;
+const { data, theme, title: customTitle, description: customDescription } = Astro.props;
 
-const pageTitle = customTitle || data?.meta?.title || 'Tini & Rodri | Nuestra Boda';
+const pageTitle = customTitle || data?.meta?.title || 'Mi Cita Digital | Invitación';
 const pageDescription = customDescription || data?.meta?.description || 'Los esperamos con mucho amor.';
 const ogImage = data?.meta?.ogImage || '/og-default.jpg';
+const themeBg = theme?.colors?.background || '#EFEDE0';
 ---
 
 <!doctype html>
@@ -43,8 +44,11 @@ const ogImage = data?.meta?.ogImage || '/og-default.jpg';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mrs+Saint+Delafield&display=swap" />
+    {theme?.fonts?.googleFontsUrl && (
+      <link rel="stylesheet" href={theme.fonts.googleFontsUrl} />
+    )}
 
-    <style is:inline>
+    <style is:inline define:vars={{ themeBg }}>
       :root {
         --color-cream: #EFEDE0;
         --color-cream-dark: #88867b;
@@ -56,7 +60,7 @@ const ogImage = data?.meta?.ogImage || '/og-default.jpg';
       }
 
       body {
-        background-color: #EFEDE0;
+        background-color: var(--themeBg, #EFEDE0);
         color: #1B1B1B;
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
       }
@@ -67,7 +71,7 @@ const ogImage = data?.meta?.ogImage || '/og-default.jpg';
       }
     </style>
   </head>
-  <body class="min-h-screen bg-[#EFEDE0] text-[#1B1B1B] font-sans antialiased selection:bg-[#9DB8E8] selection:text-[#1F3A80] relative">
+  <body class="min-h-screen text-[#1B1B1B] font-sans antialiased selection:bg-[#9DB8E8] selection:text-[#1F3A80] relative" style={`background-color: ${themeBg};`}>
     <div class="fixed inset-0 pointer-events-none organic-noise z-50" aria-hidden="true"></div>
     <slot />
   </body>
