@@ -13,7 +13,9 @@ const { data, theme: _theme } = Astro.props;
 
 // Configuración de fecha y calendario
 const targetDate = data.countdown?.targetDateIso || "2026-12-19T21:00:00-03:00";
-const audioUrl = data.music?.audioUrl || "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3";
+const audioUrl = data.music?.audioUrl || "";
+const youtubeId = data.music?.youtubeVideoId || (data.music?.youtubeUrl ? (data.music.youtubeUrl.match(/(?:v=|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/)?.[1] || "") : "");
+const startTime = data.music?.startTimeSeconds ?? 17;
 
 // Enlace de Google Calendar
 const googleCalendarLink = data.calendar ? getGoogleCalendarUrl({
@@ -43,13 +45,19 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
        CONTROL DISCRETO DE AUDIO (BOTÓN PÍLDORA CIRCULAR ARRIBA A LA DERECHA)
        ========================================================================= -->
   {data.music?.enabled && (
-    <div class="fixed top-5 right-5 z-40">
+    <div 
+      class="fixed top-5 right-5 z-40"
+      id="music-control-wrapper"
+      data-has-youtube={youtubeId ? "true" : "false"}
+      data-youtube-id={youtubeId}
+      data-start-time={startTime}
+    >
       <button
         id="music-toggle-btn"
         type="button"
         aria-label="Reproducir o pausar música ambiente"
         title="Música ambiente"
-        class="w-10 h-10 rounded-full border border-[#D8D8D6] bg-white/90 backdrop-blur-sm text-[#3F6BC4] flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-[#3F6BC4] shadow-[0_4px_16px_rgba(63,107,196,0.12)] group"
+        class="w-10 h-10 rounded-full border border-[#D8D8D6] bg-white/90 backdrop-blur-sm text-[#3F6BC4] flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-[#3F6BC4] shadow-[0_4px_16px_rgba(63,107,196,0.12)] group cursor-pointer"
       >
         <svg id="music-icon-playing" class="w-4 h-4 hidden animate-pulse text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
           <path d="M9 18V5l12-2v13"></path>
@@ -64,9 +72,17 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
         </svg>
       </button>
 
-      <audio id="invitation-audio" preload="none" loop>
-        <source src={audioUrl} type="audio/mpeg" />
-      </audio>
+      {audioUrl && (
+        <audio id="invitation-audio" preload="none" loop>
+          <source src={audioUrl} type="audio/mpeg" />
+        </audio>
+      )}
+
+      {youtubeId && (
+        <div id="youtube-audio-container" class="pointer-events-none fixed -top-[9999px] -left-[9999px] w-1 h-1 overflow-hidden" aria-hidden="true">
+          <div id="youtube-player"></div>
+        </div>
+      )}
     </div>
   )}
 
@@ -82,6 +98,8 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
     <!-- Centro de la Portada: Letras gigantes + Marco con Loto + Nombres cruzando el borde -->
     <div class="my-auto py-2 flex flex-col items-center w-full relative">
+      <!-- Blur difuso color azulito de fondo -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#D2E4F9] rounded-full blur-3xl opacity-60 -z-10 pointer-events-none" aria-hidden="true"></div>
       
       <!-- Letras gigantes (iniciales) detrás del marco en tono cremita suave (sin rosas) -->
       <div 
@@ -129,7 +147,9 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     {data.countdown?.enabled && (
-      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
+      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+        <!-- Blur difuso color azulito de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
         <div class="max-w-[420px] mx-auto text-center space-y-2">
           
           <!-- Ícono de línea fina stroke 1.2 -->
@@ -214,10 +234,13 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     <!-- =========================================================================
          3. ITINERARIO CON LÍNEA DE TIEMPO BOTÁNICA Y MEDALLONES
          (Ubicado inmediatamente después de la cuenta regresiva)
-         Fondo: Crema cálido #EFEDE0
+         Fondo: Degradado suave celeste–crema con blur azulito
          ========================================================================= -->
     {data.itinerary?.enabled && (
-      <section class="py-20 px-6 bg-[#EFEDE0]">
+      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+        <!-- Blur difuso color azulito de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
+
         <div class="max-w-[440px] mx-auto text-center space-y-2">
           
           <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -229,15 +252,13 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             itinerario
           </h2>
 
-
-
           <!-- Lista de momentos con ícono afuera del cartel -->
           <div class="pt-6 pb-2 text-left space-y-4">
             {data.itinerary.items.map((item) => (
               <div class="flex items-start gap-3 sm:gap-3.5 group">
                 
-                <!-- Ícono chico afuera del cartel (en círculo blanco minimalista, derecho y con trazo ultra fino delicado) -->
-                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#D8D8D6] flex items-center justify-center text-[#3F6BC4] shrink-0 shadow-xs mt-1 transition-transform duration-300 group-hover:scale-105">
+                <!-- Ícono chico afuera del cartel (en círculo porcelana con blur suave) -->
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 backdrop-blur-xs border border-[#DCE7F5] flex items-center justify-center text-[#3F6BC4] shrink-0 shadow-2xs mt-1 transition-transform duration-300 group-hover:scale-105">
                   {(item.icon === 'rings' || (!item.icon && (item.id === 'ceremonia' || item.id === 'recepcion'))) && (
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95">
                       <circle cx="9" cy="12" r="5"></circle>
@@ -282,8 +303,8 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
                   )}
                 </div>
 
-                <!-- Cartel del momento -->
-                <div class="flex-1 p-4 sm:p-5 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-[0_4px_16px_rgba(63,107,196,0.04)] transition-all duration-300 group-hover:border-[#BED5F2]">
+                <!-- Cartel del momento con blur y fondo porcelana delicado -->
+                <div class="flex-1 p-4 sm:p-5 rounded-[22px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_6px_24px_rgba(63,107,196,0.05)] transition-all duration-300 group-hover:border-[#BED5F2] group-hover:shadow-[0_8px_30px_rgba(63,107,196,0.08)]">
                   
                   <!-- Hora chiquita y delicada arriba -->
                   <div class="flex items-center justify-between pb-1">
@@ -319,7 +340,9 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     {data.locations?.enabled && (
-      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
+      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+        <!-- Blur difuso color azulito de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
         <div class="max-w-[420px] mx-auto text-center space-y-3">
           
           <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -331,75 +354,65 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             ubicación
           </h2>
 
-          <div class="space-y-4 pt-2">
+          <div class="space-y-4 pt-4">
             {data.locations.items.map((loc) => (
-              <div class="p-5 sm:p-6 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] text-center space-y-2 transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_6px_24px_rgba(63,107,196,0.07)]">
+              <div class="p-5 sm:p-6 rounded-[22px] sm:rounded-[26px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_8px_30px_rgba(63,107,196,0.05)] transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_12px_36px_rgba(63,107,196,0.08)] relative overflow-hidden">
                 
-                <!-- Ícono delicado en micro-círculo porcelana -->
-                <div class="w-8 h-8 mx-auto rounded-full bg-[#F4F8FD] border border-[#E0ECF8] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
-                  {loc.id === 'iglesia' ? (
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95">
-                      <circle cx="9" cy="12" r="5"></circle>
-                      <circle cx="15" cy="12" r="5"></circle>
-                    </svg>
-                  ) : (
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M8 22h8"></path>
-                      <path d="M12 11v11"></path>
-                      <path d="M17 3l-5 8-5-8h10z"></path>
-                    </svg>
-                  )}
-                </div>
+                <!-- Distribución unificada: texto a la izquierda y botón a la derecha en ambos -->
+                <div class="flex items-center justify-between gap-4 sm:gap-5 text-left">
+                  
+                  <!-- Info escrita con leve margen interior -->
+                  <div class="space-y-1.5 flex-1 min-w-0 pr-1 sm:pr-2">
+                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-[0.2em] uppercase">
+                      <span>{loc.title}</span>
+                      {loc.timeText && (
+                        <span class="text-[#A5A397] font-normal">· {loc.timeText}</span>
+                      )}
+                    </div>
 
-                <!-- Tipo y hora: delicado en cremita oscuro (#88867b), sin bold, espaciado editorial -->
-                <div class="flex items-center justify-center gap-1.5 text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-widest uppercase pt-0.5">
-                  <span>{loc.title}</span>
-                  {loc.timeText && (
-                    <span class="text-[#A5A397] font-normal">· {loc.timeText}</span>
-                  )}
-                </div>
+                    <h4 class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal leading-snug">
+                      {loc.venueName}
+                    </h4>
 
-                <!-- Nombre del lugar en tipografía serif clásica de boda, editorial y noble -->
-                <h4 class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal leading-snug">
-                  {loc.venueName}
-                </h4>
-
-                <!-- Dirección en tono suave azul-grisáceo sutil, con mayúsculas cuidadas -->
-                <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] leading-relaxed max-w-[280px] mx-auto">
-                  {loc.address}
-                </p>
-
-                <!-- Botón ver mapa: delicado, fondo blanco porcelana y borde suave celeste -->
-                {loc.googleMapsUrl && (
-                  <div class="pt-2">
-                    <a
-                      href={loc.googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer"
-                    >
-                      <span>ver mapa</span>
-                      <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 12h14"></path>
-                        <path d="M12 5l7 7-7 7"></path>
-                      </svg>
-                    </a>
+                    <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] leading-tight">
+                      {loc.address}
+                    </p>
                   </div>
-                )}
+
+                  <!-- Botón ver mapa en el costado derecho (ambos con flecha hacia la derecha) -->
+                  {loc.googleMapsUrl && (
+                    <div class="shrink-0 my-auto">
+                      <a
+                        href={loc.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#1F3A80] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] sm:text-xs font-medium tracking-wide transition-all shadow-2xs cursor-pointer hover:scale-[1.02] whitespace-nowrap"
+                      >
+                        <span>ver mapa</span>
+                        <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12h14"></path>
+                          <path d="M12 5l7 7-7 7"></path>
+                        </svg>
+                      </a>
+                    </div>
+                  )}
+
+                </div>
+
               </div>
             ))}
           </div>
 
-          <!-- Botón Píldora: Agregar al Calendario (Delicado, con fondo porcelana y borde celeste) -->
+          <!-- Botón Píldora: Agregar al Calendario (estilo ver mapa con icono de calendario a la izquierda) -->
           {data.calendar?.enabled && googleCalendarLink && (
-            <div class="pt-4 flex items-center justify-center">
+            <div class="pt-3 flex items-center justify-center">
               <a
                 href={googleCalendarLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#9DB8E8] bg-white/80 hover:bg-white text-[#1F3A80] hover:text-[#3F6BC4] hover:border-[#3F6BC4] font-sans text-xs font-normal tracking-wide transition-all shadow-[0_2px_12px_rgba(63,107,196,0.06)]"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#1F3A80] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] sm:text-xs font-medium tracking-wide transition-all shadow-2xs cursor-pointer hover:scale-[1.02] whitespace-nowrap"
               >
-                <svg class="w-3.5 h-3.5 text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-3.5 h-3.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                   <line x1="16" y1="2" x2="16" y2="6"></line>
                   <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -418,7 +431,9 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
          5. VIDEO O FOTO PRINCIPAL EN MARCO DE ARCO
          Fondo: Crema cálido #EFEDE0
          ========================================================================= -->
-    <section class="py-20 px-6 bg-[#EFEDE0]">
+    <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+      <!-- Blur difuso color azulito de fondo -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
       <div class="max-w-[380px] mx-auto text-center space-y-3">
         
         <!-- Ícono centrado -->
@@ -433,7 +448,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
         <!-- Marco en Arco con Carrusel de Fotos -->
         <div class="pt-4 flex flex-col items-center">
-          <div class="p-2 bg-white rounded-t-full rounded-b-xl border border-[#D8D8D6] shadow-diffBlue max-w-[280px] sm:max-w-[310px] w-full relative group">
+          <div class="p-2.5 bg-white/80 backdrop-blur-md rounded-t-full rounded-b-2xl border border-[#DCE7F5] shadow-[0_8px_32px_rgba(63,107,196,0.06)] max-w-[280px] sm:max-w-[310px] w-full relative group">
             
             <!-- Contenedor con forma de Arco -->
             <div id="story-slider-container" class="rounded-t-full rounded-b-lg overflow-hidden aspect-[3/4] relative bg-[#FAF7F0] select-none touch-pan-y">
@@ -501,7 +516,9 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
          6. FIESTA (PESTAÑAS: VESTIMENTA | CANCIÓN)
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
-    <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
+    <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+      <!-- Blur difuso color azulito de fondo -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
       <div class="max-w-[420px] mx-auto text-center space-y-4">
         
         <!-- Ícono festivo y delicado (destello de celebración) -->
@@ -513,11 +530,18 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           fiesta
         </h2>
 
-        <!-- Selector de pestañas -->
-        <div class="flex items-center justify-center gap-2 pt-1 pb-1">
+        <!-- Selector de pestañas con Redes Sociales como primer punto -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1 pb-1">
           <button
             type="button"
             class="tab-btn active px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-[#1F3A80] text-white shadow-xs font-medium cursor-pointer"
+            data-tab-target="tab-redes"
+          >
+            redes
+          </button>
+          <button
+            type="button"
+            class="tab-btn px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-all duration-200 bg-white/90 text-[#5A6578] hover:text-[#1F3A80] hover:bg-white border border-[#DCE4F0] cursor-pointer"
             data-tab-target="tab-vestimenta"
           >
             código de vestimenta
@@ -531,13 +555,32 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
           </button>
         </div>
 
-        <!-- Contenedor de contenido en tarjeta de porcelana suave con altura uniforme -->
-        <div class="p-6 sm:p-7 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] text-center min-h-[300px] flex flex-col justify-center transition-all duration-300">
+        <!-- Contenedor de contenido en tarjeta frosted glass con blur delicado -->
+        <div class="p-7 sm:p-9 rounded-[28px] sm:rounded-[36px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_8px_32px_rgba(63,107,196,0.05)] text-center min-h-[300px] flex flex-col justify-center transition-all duration-300">
           
-          <!-- Panel 1: Código de vestimenta -->
-          <div id="tab-vestimenta" class="tab-panel flex flex-col justify-center items-center space-y-3 flex-1 py-1">
+          <!-- Panel 1: Redes Sociales (PRIMER PUNTO) -->
+          <div id="tab-redes" class="tab-panel flex flex-col justify-center items-center space-y-3 flex-1 py-1">
+            <div class="w-10 h-10 mx-auto rounded-full bg-gradient-to-b from-[#FAFBFD] to-[#EAF2FB] border border-[#D2E2F5] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+
+            <span class="font-serif text-xl sm:text-2xl text-[#1F3A80] tracking-wide font-normal block">
+              {data.social?.hashtag || "#BodaTiniYRodri"}
+            </span>
+
+            <p class="font-sans text-xs text-[#5A6578] leading-relaxed max-w-[300px] mx-auto">
+              {data.social?.instructions || "etiquetanos en tus fotos y videos para revivir cada momento juntos."}
+            </p>
+          </div>
+
+          <!-- Panel 2: Código de vestimenta -->
+          <div id="tab-vestimenta" class="tab-panel hidden flex-col justify-center items-center space-y-3 flex-1 py-1">
             {data.dressCode?.code && (
-              <span class="inline-block px-4 py-1 rounded-full bg-[#F4F8FD] border border-[#E0ECF8] text-[#1F3A80] font-sans font-medium text-[11px] uppercase tracking-widest">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-[#F4F8FD] border border-[#E0ECF8] text-[#1F3A80] font-sans font-medium text-[11px] uppercase tracking-widest">
                 {data.dressCode.code}
               </span>
             )}
@@ -564,8 +607,16 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             )}
           </div>
 
-          <!-- Panel 2: Sugerir canción -->
+          <!-- Panel 3: Sugerir canción -->
           <div id="tab-cancion" class="tab-panel hidden flex-col justify-center items-center space-y-3 flex-1 py-1">
+            <div class="w-10 h-10 mx-auto rounded-full bg-gradient-to-b from-[#FAFBFD] to-[#EAF2FB] border border-[#D2E2F5] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </div>
+
             <p class="font-sans text-xs text-[#5A6578] lowercase">
               ¿qué tema no puede faltar en la pista de baile?
             </p>
@@ -574,12 +625,12 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
                 id="standalone-song-input"
                 type="text"
                 placeholder="tema y artista..."
-                class="w-full px-4 py-2.5 bg-white border border-[#DCE4F0] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
+                class="w-full px-4 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
               />
               <button
                 id="standalone-song-btn"
                 type="button"
-                class="w-full py-2.5 px-5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-xs font-medium tracking-wide transition shadow-2xs cursor-pointer"
+                class="w-full py-2.5 px-5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#1F3A80] hover:bg-[#3F6BC4] hover:text-white font-sans text-xs font-medium tracking-wide transition-all shadow-2xs cursor-pointer hover:scale-[1.01]"
               >
                 sugerir canción
               </button>
@@ -599,7 +650,10 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
          Fondo: Crema cálido #EFEDE0
          ========================================================================= -->
     {data.gifts?.enabled && (
-      <section class="py-20 px-6 bg-[#EFEDE0]">
+      <section class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+        <!-- Blur difuso color azulito de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
+
         <div class="max-w-[400px] mx-auto text-center space-y-3">
           
           <!-- Ícono de regalo delicado con trazo ultra fino -->
@@ -621,7 +675,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
           <div class="pt-2">
             {data.gifts.bankAccounts.map((account) => (
-              <div class="p-4 sm:p-5 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] text-center space-y-1.5 max-w-[320px] sm:max-w-[340px] mx-auto transition-all duration-300 hover:border-[#BED5F2]">
+              <div class="p-6 sm:p-7 rounded-[26px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_8px_30px_rgba(63,107,196,0.05)] text-center space-y-2 max-w-[320px] sm:max-w-[340px] mx-auto transition-all duration-300 hover:border-[#BED5F2] hover:shadow-[0_12px_36px_rgba(63,107,196,0.08)]">
                 
                 <!-- Etiqueta cremita sutil -->
                 <span class="text-[10px] sm:text-[11px] font-sans font-medium text-[#88867b] tracking-widest uppercase block">
@@ -630,7 +684,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
                 <!-- Alias destacado en tipografía noble de boda -->
                 <div class="py-0.5">
-                  <span class="font-serif text-base sm:text-lg text-[#1F3A80] tracking-wider select-all font-normal block">
+                  <span class="font-serif text-lg sm:text-xl text-[#1F3A80] tracking-wider select-all font-normal block">
                     {account.alias}
                   </span>
                 </div>
@@ -639,7 +693,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
                 <div class="pt-1.5">
                   <button
                     type="button"
-                    class="copy-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer"
+                    class="copy-btn inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer hover:scale-[1.02]"
                     data-copy={account.alias}
                   >
                     <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
@@ -669,14 +723,18 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
          Fondo: Degradado suave celeste–crema
          ========================================================================= -->
     {data.rsvp?.enabled && (
-      <section id="rsvp-section" class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0]">
+      <section id="rsvp-section" class="py-20 px-6 bg-gradient-to-b from-[#EFEDE0] via-[#E4EFFB] to-[#EFEDE0] relative overflow-hidden">
+        <!-- Blur difuso color azulito de fondo -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#D2E4F9] rounded-full blur-3xl opacity-70 -z-10 pointer-events-none" aria-hidden="true"></div>
         <div class="max-w-[420px] mx-auto text-center space-y-3">
           
-          <!-- Ícono de sobre / mensaje -->
-          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
+          <!-- Ícono de sobre delicado en medallón porcelana -->
+          <div class="w-11 h-11 mx-auto rounded-full bg-gradient-to-b from-[#FAFBFD] to-[#EAF2FB] border border-[#D2E2F5] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
 
           <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
             confirmar asistencia
@@ -686,17 +744,17 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             {data.rsvp.subtitle || data.rsvp.deadlineDateText}
           </p>
 
-          <!-- Tarjeta Crema con borde fino y sombra difusa azul -->
+          <!-- Tarjeta Frosted Glass delicada con blur -->
           <form
             id="rsvp-form"
             data-webhook={data.rsvp.googleSheetWebhookUrl}
             data-phone={data.rsvp.whatsappPhone}
             data-slug={data.slug}
-            class="p-6 sm:p-7 rounded-2xl bg-[#FBF9F2] border border-[#D8D8D6] shadow-diffBlue text-left space-y-4 pt-4"
+            class="p-7 sm:p-9 rounded-[28px] sm:rounded-[36px] bg-white/80 backdrop-blur-md border border-[#DCE7F5] shadow-[0_8px_32px_rgba(63,107,196,0.05)] text-left space-y-4 pt-6"
           >
             <!-- Nombre y Apellido -->
             <div class="space-y-1">
-              <label for="rsvp-name" class="block font-sans text-xs text-[#1B1B1B] font-medium lowercase">
+              <label for="rsvp-name" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
                 tu nombre y apellido *
               </label>
               <input
@@ -705,21 +763,21 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
                 type="text"
                 required
                 placeholder="escribí tu nombre"
-                class="w-full px-4 py-2.5 bg-white border border-[#D8D8D6] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition"
+                class="w-full px-4 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
               />
             </div>
 
             <!-- ¿Asistís? -->
             <div class="space-y-1">
-              <label class="block font-sans text-xs text-[#1B1B1B] font-medium lowercase">
+              <label class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
                 ¿nos acompañás? *
               </label>
               <div class="grid grid-cols-2 gap-2.5">
-                <label class="flex items-center gap-2 p-3 bg-white border border-[#D8D8D6] rounded-xl cursor-pointer hover:bg-[#F0F5FD] transition has-[:checked]:border-[#3F6BC4] has-[:checked]:bg-[#EDF3FD]">
+                <label class="flex items-center gap-2 p-3 bg-white/90 border border-[#DCE4F0] rounded-2xl cursor-pointer hover:bg-[#F4F8FD] transition has-[:checked]:border-[#3F6BC4] has-[:checked]:bg-[#EFF5FC] has-[:checked]:text-[#1F3A80] shadow-2xs">
                   <input type="radio" name="attends" value="si" checked class="accent-[#3F6BC4] w-3.5 h-3.5" />
-                  <span class="font-sans text-xs text-[#1B1B1B]">sí, voy con gusto</span>
+                  <span class="font-sans text-xs">sí, voy con gusto</span>
                 </label>
-                <label class="flex items-center gap-2 p-3 bg-white border border-[#D8D8D6] rounded-xl cursor-pointer hover:bg-[#F0F5FD] transition has-[:checked]:border-[#3F6BC4] has-[:checked]:bg-[#EDF3FD]">
+                <label class="flex items-center gap-2 p-3 bg-white/90 border border-[#DCE4F0] rounded-2xl cursor-pointer hover:bg-[#F4F8FD] transition has-[:checked]:border-[#3F6BC4] has-[:checked]:bg-[#EFF5FC] has-[:checked]:text-[#1F3A80] shadow-2xs">
                   <input type="radio" name="attends" value="no" class="accent-[#3F6BC4] w-3.5 h-3.5" />
                   <span class="font-sans text-xs text-[#5A6578]">no podré ir</span>
                 </label>
@@ -730,13 +788,13 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {data.rsvp.allowCompanions && (
                 <div class="space-y-1">
-                  <label for="rsvp-companions-count" class="block font-sans text-xs text-[#1B1B1B] font-medium lowercase">
+                  <label for="rsvp-companions-count" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
                     acompañantes
                   </label>
                   <select
                     id="rsvp-companions-count"
                     name="companionsCount"
-                    class="w-full px-3 py-2.5 bg-white border border-[#D8D8D6] rounded-xl text-xs font-sans text-[#1B1B1B] focus:outline-none focus:border-[#3F6BC4] transition"
+                    class="w-full px-3 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
                   >
                     <option value="0">voy solo/a</option>
                     <option value="1">1 acompañante</option>
@@ -748,13 +806,13 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
               {data.rsvp.dietaryOptions.length > 0 && (
                 <div class="space-y-1">
-                  <label for="rsvp-dietary" class="block font-sans text-xs text-[#1B1B1B] font-medium lowercase">
+                  <label for="rsvp-dietary" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
                     restricción de menú
                   </label>
                   <select
                     id="rsvp-dietary"
                     name="dietary"
-                    class="w-full px-3 py-2.5 bg-white border border-[#D8D8D6] rounded-xl text-xs font-sans text-[#1B1B1B] focus:outline-none focus:border-[#3F6BC4] transition"
+                    class="w-full px-3 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
                   >
                     {data.rsvp.dietaryOptions.map((opt) => (
                       <option value={opt}>{opt.toLowerCase()}</option>
@@ -766,7 +824,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
 
             <!-- Nombres de acompañantes (dinámico) -->
             <div id="companions-names-group" class="space-y-1 hidden">
-              <label for="rsvp-companions-names" class="block font-sans text-xs text-[#1B1B1B] font-medium lowercase">
+              <label for="rsvp-companions-names" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
                 nombres de acompañantes
               </label>
               <input
@@ -774,13 +832,13 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
                 name="companionsNames"
                 type="text"
                 placeholder="ej: sofía y mateo"
-                class="w-full px-4 py-2.5 bg-white border border-[#D8D8D6] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition"
+                class="w-full px-4 py-2.5 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition shadow-2xs"
               />
             </div>
 
             <!-- Mensaje -->
             <div class="space-y-1">
-              <label for="rsvp-message" class="block font-sans text-xs text-[#1B1B1B] font-medium lowercase">
+              <label for="rsvp-message" class="block font-sans text-[11px] tracking-wide text-[#5A6578] font-medium lowercase">
                 un mensajito para nosotros (opcional)
               </label>
               <textarea
@@ -788,18 +846,18 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
                 name="message"
                 rows="2"
                 placeholder="dejanos unas palabras..."
-                class="w-full px-4 py-2 bg-white border border-[#D8D8D6] rounded-xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition resize-none"
+                class="w-full px-4 py-2 bg-white/90 border border-[#DCE4F0] rounded-2xl text-xs font-sans text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#3F6BC4] transition resize-none shadow-2xs"
               ></textarea>
             </div>
 
-            <!-- Botón Píldora Relleno Azul #3F6BC4 (Acción Principal) -->
+            <!-- Botón Píldora Elegante Azul Marino -->
             <div class="pt-2">
               <button
                 id="rsvp-submit-btn"
                 type="submit"
-                class="w-full py-3 px-6 rounded-full bg-[#3F6BC4] hover:bg-[#3158A6] text-white font-sans text-xs font-medium tracking-wide transition shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full py-3.5 px-6 rounded-full bg-[#1F3A80] hover:bg-[#152857] text-white font-sans text-xs font-medium tracking-wide transition-all shadow-[0_4px_16px_rgba(31,58,128,0.18)] hover:shadow-[0_6px_22px_rgba(31,58,128,0.25)] flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]"
               >
-                <span>Confirmar por WhatsApp</span>
+                <span>confirmar por WhatsApp</span>
                 <span id="rsvp-btn-spinner" class="hidden animate-spin">
                   <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
@@ -810,7 +868,7 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
             </div>
 
             <!-- Feedback -->
-            <div id="rsvp-feedback" class="hidden p-3 rounded-xl border border-[#9DB8E8] bg-[#F0F5FD] text-center space-y-1">
+            <div id="rsvp-feedback" class="hidden p-3 rounded-2xl border border-[#9DB8E8] bg-[#F0F5FD] text-center space-y-1">
               <p class="font-sans text-xs text-[#1F3A80]" id="rsvp-feedback-msg">
                 ¡muchas gracias! tu respuesta fue registrada con éxito.
               </p>
@@ -821,104 +879,10 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
     )}
 
     <!-- =========================================================================
-         9. REDES SOCIALES
+         14. CIERRE Y AGRADECIMIENTO (SIN IMAGEN, CON CRÉDITO DELICADO)
          Fondo: Crema cálido #EFEDE0
          ========================================================================= -->
-    {data.social?.enabled && (
-      <section class="py-20 px-6 bg-[#EFEDE0]">
-        <div class="max-w-[400px] mx-auto text-center space-y-3">
-          
-          <!-- Ícono de cámara de fotos con trazo delicado -->
-          <svg class="w-5 h-5 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-
-          <h2 class="font-signature text-5xl sm:text-6xl text-[#1F3A80] leading-none">
-            redes sociales
-          </h2>
-
-          <div class="p-6 rounded-2xl bg-white/90 border border-[#DCE4F0] shadow-[0_4px_20px_rgba(63,107,196,0.04)] space-y-2.5 transition-all duration-300 hover:border-[#BED5F2]">
-            
-            <!-- Micro-ícono en círculo porcelana -->
-            <div class="w-8 h-8 mx-auto rounded-full bg-[#F4F8FD] border border-[#E0ECF8] flex items-center justify-center text-[#3F6BC4] shadow-2xs">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </div>
-
-            <!-- Hashtag oficial -->
-            <span class="font-serif text-lg sm:text-[20px] text-[#1F3A80] tracking-wide font-normal block pt-0.5">
-              {data.social.hashtag}
-            </span>
-
-            <p class="font-sans text-[11px] sm:text-xs text-[#5A6578] lowercase max-w-[280px] mx-auto leading-relaxed">
-              {data.social.instructions || "etiquetanos en tus fotos y videos para revivir cada momento juntos."}
-            </p>
-
-            {data.social.instagramFilterUrl && (
-              <div class="pt-2">
-                <a
-                  href={data.social.instagramFilterUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full border border-[#BED5F2] hover:border-[#3F6BC4] bg-white text-[#3F6BC4] hover:bg-[#3F6BC4] hover:text-white font-sans text-[11px] font-medium tracking-wide transition shadow-2xs cursor-pointer"
-                >
-                  <span>abrir filtro de Instagram</span>
-                  <svg class="w-2.5 h-2.5 text-current" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14"></path>
-                    <path d="M12 5l7 7-7 7"></path>
-                  </svg>
-                </a>
-              </div>
-            )}
-          </div>
-
-        </div>
-      </section>
-    )}
-
-<!-- =========================================================================
-         13. DESCARGAR LISTA DE INVITADOS (ACCESO ANFITRIONES)
-         Fondo: Degradado suave celeste–lila
-         ========================================================================= -->
-    <section class="py-14 px-6 bg-gradient-to-b from-[#EFEDE0] to-[#E9EFF8] border-t border-[#D8D8D6]/60">
-      <div class="max-w-[400px] mx-auto text-center space-y-2">
-        <svg class="w-4 h-4 mx-auto text-[#3F6BC4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-
-        <p class="font-sans text-[11px] text-[#5A6578] lowercase">
-          acceso exclusivo para los anfitriones:
-        </p>
-
-        <a
-          href={data.rsvp?.guestListAdminUrl || "https://docs.google.com/spreadsheets/d/ejemplo-hoja-confirmaciones"}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-block px-4 py-1.5 rounded-full border border-[#D8D8D6] bg-white text-[11px] font-sans text-[#1F3A80] hover:border-[#3F6BC4] hover:text-[#3F6BC4] transition shadow-sm"
-        >
-          descargar lista de invitados &rarr;
-        </a>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         14. CIERRE CON EL LOTO Y UN AGRADECIMIENTO
-         Fondo: Crema cálido #EFEDE0
-         ========================================================================= -->
-    <footer class="py-20 px-6 bg-[#EFEDE0] text-center space-y-4">
-      
-      <!-- Loto azul central de cierre -->
-      <div class="flex justify-center pb-2">
-        <BotanicalLotus class="scale-90" imageSrc={data.hero.mediaUrl || '/images/lotus-art.jpg'} />
-      </div>
-
+    <footer class="py-20 px-6 bg-[#EFEDE0] relative overflow-hidden text-center space-y-4">
       <!-- Agradecimiento -->
       <div class="space-y-1">
         <p class="font-sans text-xs text-[#88867b] lowercase">
@@ -929,8 +893,15 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
         </p>
       </div>
 
-      <div class="pt-4 flex items-center justify-center gap-3 text-[11px] font-sans font-medium text-[#88867b] uppercase tracking-widest">
+      <div class="pt-2 flex items-center justify-center gap-3 text-[11px] font-sans font-medium text-[#88867b] uppercase tracking-widest">
         <span>{data.general.eventDateShort || "19 DE DICIEMBRE"} • {data.general.locationSummary}</span>
+      </div>
+
+      <!-- Crédito con el mismo estilo delicado solicitado -->
+      <div class="pt-8 mt-6 border-t border-[#D8D8D6]/60 max-w-[280px] mx-auto">
+        <p class="font-sans text-[11px] text-[#88867b] tracking-widest lowercase">
+          hecho por volver a vernos
+        </p>
       </div>
     </footer>
 
@@ -941,13 +912,107 @@ const hostInitials = data.general.hosts.monogram || `${data.general.hosts.primar
      SCRIPTS DE INTERACTIVIDAD (MÚSICA, CUENTA REGRESIVA, COPIAR & RSVP)
      ========================================================================= -->
 <script is:inline>
-  // 1. Música Ambiente
+  // 1. Música Ambiente (Soporte YouTube IFrame API y HTML5 Audio)
+  const musicWrapper = document.getElementById('music-control-wrapper');
   const audio = document.getElementById('invitation-audio');
   const musicBtn = document.getElementById('music-toggle-btn');
   const iconPlaying = document.getElementById('music-icon-playing');
   const iconPaused = document.getElementById('music-icon-paused');
 
-  if (musicBtn && audio) {
+  const hasYoutube = musicWrapper?.getAttribute('data-has-youtube') === 'true';
+  const youtubeVideoId = musicWrapper?.getAttribute('data-youtube-id') || '';
+  const youtubeStartTime = parseInt(musicWrapper?.getAttribute('data-start-time') || '17', 10);
+
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytPlaying = false;
+  let pendingPlay = false;
+
+  if (hasYoutube && youtubeVideoId) {
+    if (!window.YT) {
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag?.parentNode?.insertBefore(tag, firstScriptTag);
+    }
+
+    const initYT = () => {
+      ytPlayer = new window.YT.Player('youtube-player', {
+        height: '1',
+        width: '1',
+        videoId: youtubeVideoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: youtubeVideoId,
+          start: youtubeStartTime,
+          playsinline: 1
+        },
+        events: {
+          onReady: (event) => {
+            ytReady = true;
+            if (pendingPlay) {
+              pendingPlay = false;
+              event.target.seekTo(youtubeStartTime, true);
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              ytPlaying = true;
+              iconPlaying?.classList.remove('hidden');
+              iconPaused?.classList.add('hidden');
+            } else if (event.data === window.YT.PlayerState.PAUSED) {
+              ytPlaying = false;
+              iconPlaying?.classList.add('hidden');
+              iconPaused?.classList.remove('hidden');
+            } else if (event.data === window.YT.PlayerState.ENDED) {
+              ytPlayer.seekTo(youtubeStartTime, true);
+              ytPlayer.playVideo();
+            }
+          }
+        }
+      });
+    };
+
+    if (window.YT && window.YT.Player) {
+      initYT();
+    } else {
+      const previousOnReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function() {
+        if (typeof previousOnReady === 'function') previousOnReady();
+        initYT();
+      };
+    }
+
+    if (musicBtn) {
+      musicBtn.addEventListener('click', () => {
+        if (ytReady && ytPlayer) {
+          if (ytPlaying) {
+            ytPlayer.pauseVideo();
+          } else {
+            const currentTime = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+            if (currentTime < youtubeStartTime) {
+              ytPlayer.seekTo(youtubeStartTime, true);
+            }
+            ytPlayer.playVideo();
+          }
+        } else {
+          pendingPlay = !pendingPlay;
+          if (pendingPlay) {
+            iconPlaying?.classList.remove('hidden');
+            iconPaused?.classList.add('hidden');
+          } else {
+            iconPlaying?.classList.add('hidden');
+            iconPaused?.classList.remove('hidden');
+          }
+        }
+      });
+    }
+  } else if (musicBtn && audio) {
     musicBtn.addEventListener('click', () => {
       if (audio.paused) {
         audio.play().then(() => {

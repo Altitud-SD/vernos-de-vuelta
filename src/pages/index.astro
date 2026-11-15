@@ -1,90 +1,1183 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import type { InvitationData } from '../types/invitation';
 
-// Listado automático de invitaciones disponibles
-const dataFiles = import.meta.glob<Record<string, any>>('/src/events/*/data.json', { eager: true });
-
-const invitations = Object.keys(dataFiles).map((path) => {
-  const match = path.match(/\/src\/events\/([^/]+)\/data\.json/);
-  const slug = match ? match[1] : '';
-  const data = (dataFiles[path] as any).default || dataFiles[path];
-  return {
-    slug,
-    data: data as InvitationData,
-  };
-});
+// Enlace de WhatsApp preconfigurado
+const whatsappNumber = "5491100000000"; // Número editable
+const whatsappMessage = encodeURIComponent("¡Hola! Estuve viendo la web de Vernos de vuelta y me gustaría consultar por una invitación digital ✨");
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 ---
 
-<BaseLayout title="Mi Cita Digital | Plataforma de Invitaciones Web">
-  <main class="min-h-screen bg-neutral-50 text-neutral-800 flex flex-col justify-between">
-    <div class="max-w-4xl mx-auto px-6 py-16 w-full">
-      <header class="text-center mb-12">
-        <span class="inline-block text-xs uppercase tracking-widest font-semibold text-amber-600 px-3 py-1 rounded-full bg-amber-100 mb-3">
-          Mi Cita Digital
-        </span>
-        <h1 class="text-4xl sm:text-5xl font-serif font-bold text-neutral-900 tracking-tight">
-          Invitaciones Digitales Exclusivas
-        </h1>
-        <p class="text-neutral-500 mt-4 max-w-xl mx-auto text-base sm:text-lg">
-          Plataforma modular con Astro y TailwindCSS. Cada invitación tiene su propia carpeta, datos, paleta y diseño completamente personalizado.
-        </p>
-      </header>
+<BaseLayout 
+  title="vernos·de vuelta | Invitaciones digitales para festejar" 
+  description="Invitaciones digitales para bodas, 15 años, cumples infantiles y festejos de adultos. Porque lo más lindo de festejar es volver a vernos."
+>
+  <div class="min-h-screen bg-[#FAF6F0] text-[#2B2321] flex flex-col font-sans selection:bg-[#FAD5CB] selection:text-[#2B2321]">
+    
+    <!-- ================================================================= -->
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <!-- ================================================================= -->
+    <header class="sticky top-0 z-40 bg-[#FAF6F0]/90 backdrop-blur-md border-b border-[#EFE4D8] transition-all">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+        
+        <!-- Logo / Marca con el estilo tipográfico de nos·casamos! -->
+        <a href="#inicio" class="group flex items-center gap-3 text-left">
+          <div class="w-10 h-10 rounded-2xl bg-[#FDF4F1] border border-[#F5D6CE] flex items-center justify-center text-[#E26D54] shadow-xs group-hover:scale-105 transition-transform">
+            <!-- Icono SVG Carta con corazón -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/>
+              <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/>
+              <path d="M12 12.5 9.8 10.3a1.5 1.5 0 0 1 2.12-2.12l.08.08.08-.08a1.5 1.5 0 0 1 2.12 2.12L12 12.5Z" fill="#E26D54" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-fraunces text-2xl sm:text-[28px] font-bold tracking-tight text-[#2B2321] leading-none lowercase">
+              vernos<span class="text-[#E26D54] mx-0.5 font-sans text-xl leading-none">·</span>de vuelta
+            </span>
+            <span class="text-[11px] uppercase tracking-wider text-[#998782] font-semibold block mt-1">
+              invitaciones digitales
+            </span>
+          </div>
+        </a>
 
-      <section class="space-y-4">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-neutral-400">
-          Invitaciones Disponibles ({invitations.length})
-        </h2>
+        <!-- Links de navegación de escritorio -->
+        <nav class="hidden md:flex items-center gap-8 text-[15px] font-medium text-[#6A5A55]">
+          <a href="#inicio" class="hover:text-[#E26D54] transition-colors">Inicio</a>
+          <a href="#eventos" class="hover:text-[#E26D54] transition-colors">Eventos</a>
+          <a href="#que-incluye" class="hover:text-[#E26D54] transition-colors">Qué incluye</a>
+          <a href="#ejemplos" class="hover:text-[#E26D54] transition-colors">Ejemplos</a>
+          <a href="#precios" class="hover:text-[#E26D54] transition-colors">Precios</a>
+        </nav>
 
-        <div class="grid gap-4 sm:grid-cols-2">
-          {invitations.map(({ slug, data }) => (
-            <div class="p-6 bg-white rounded-2xl border border-neutral-200/80 shadow-sm hover:shadow-md transition group flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between text-xs text-neutral-400 uppercase tracking-wider mb-2">
-                  <span class="font-semibold text-amber-600">{data.general.celebrationType}</span>
-                  <span>/{slug}</span>
-                </div>
-                <h3 class="text-xl font-serif font-bold text-neutral-900 group-hover:text-amber-600 transition">
-                  {data.general.hosts.shortNames}
-                </h3>
-                <p class="text-xs text-neutral-500 mt-1">
-                  {data.general.eventDate} • {data.general.locationSummary}
-                </p>
-                <p class="text-xs text-neutral-600 mt-3 line-clamp-2 italic">
-                  "{data.hero.welcomePhrase}"
-                </p>
-              </div>
+        <!-- Botón de contacto / WhatsApp -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E26D54] text-white text-sm font-semibold hover:bg-[#C9533B] transition shadow-xs hover:shadow"
+          >
+            <span>Pedir la mía</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
 
-              <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between">
-                <span class="text-xs text-neutral-400">Diseño único desacoplado</span>
+        <!-- Botón menú móvil -->
+        <a 
+          href="#ejemplos" 
+          class="sm:hidden text-xs font-semibold px-4 py-2 rounded-full bg-[#E26D54] text-white"
+        >
+          Ver modelos
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      
+      <!-- ================================================================= -->
+      <!-- SECCIÓN INICIO (HERO) -->
+      <!-- ================================================================= -->
+      <section id="inicio" class="relative pt-12 pb-20 sm:pt-16 sm:pb-28 overflow-hidden">
+        
+        <!-- Fondos suaves difuminados color coral y crema -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[720px] h-[480px] bg-[#FCECE8] rounded-full blur-3xl opacity-60 -z-10 pointer-events-none"></div>
+        <div class="absolute top-44 right-10 w-[340px] h-[340px] bg-[#F8E2DC] rounded-full blur-3xl opacity-50 -z-10 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- Texto principal -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+
+              <!-- Título con la tipografía display serif estilo nos·casamos! -->
+              <h1 class="font-fraunces text-4xl sm:text-5xl lg:text-[62px] font-bold text-[#2B2321] leading-[1.1] tracking-tight">
+                Porque lo más lindo de festejar es <span class="text-[#E26D54]">volver a vernos.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-[#6A5A55] leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
+                Invitaciones digitales interactivas para casamientos, 15 años, cumples infantiles y festejos de adultos. Se envían fácil por WhatsApp, sin instalar aplicaciones y con todo organizado para llegar y celebrar.
+              </p>
+
+              <!-- Botones de llamada a la acción -->
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <a
-                  href={`/${slug}`}
-                  class="inline-flex items-center text-xs font-semibold px-4 py-2 bg-neutral-900 text-white rounded-xl hover:bg-amber-600 transition"
+                  href="#ejemplos"
+                  class="w-full sm:w-auto text-center px-8 py-3.5 rounded-full bg-[#E26D54] text-white text-sm font-semibold hover:bg-[#C9533B] transition-all shadow-xs hover:shadow-md"
                 >
-                  Ver Invitación &rarr;
+                  Ver modelos en vivo
+                </a>
+                <a
+                  href="#que-incluye"
+                  class="w-full sm:w-auto text-center px-8 py-3.5 rounded-full bg-white border border-[#EFE4D8] text-[#2B2321] text-sm font-semibold hover:bg-[#FDF7F4] hover:border-[#E26D54]/40 transition"
+                >
+                  ¿Qué incluye?
                 </a>
               </div>
+
+              <!-- Puntos de tranquilidad (con iconos SVG puros, sin badges ni emojis) -->
+              <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs text-[#6A5A55]">
+                <div class="flex items-center gap-3 bg-white/80 p-3.5 rounded-2xl border border-[#EFE4D8] shadow-2xs">
+                  <div class="w-8 h-8 rounded-xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                      <path d="M12 18h.01"/>
+                    </svg>
+                  </div>
+                  <span class="font-medium text-[#2B2321]">Directo por WhatsApp</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/80 p-3.5 rounded-2xl border border-[#EFE4D8] shadow-2xs">
+                  <div class="w-8 h-8 rounded-xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                      <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                  </div>
+                  <span class="font-medium text-[#2B2321]">Confirmación en 1 clic</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/80 p-3.5 rounded-2xl border border-[#EFE4D8] shadow-2xs">
+                  <div class="w-8 h-8 rounded-xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                      <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                      <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                      <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                    </svg>
+                  </div>
+                  <span class="font-medium text-[#2B2321]">A tu gusto y temática</span>
+                </div>
+              </div>
+
             </div>
-          ))}
+
+            <!-- ============================================================= -->
+            <!-- CELULAR INTERACTIVO (Con selector de tipos de eventos) -->
+            <!-- ============================================================= -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              
+              <!-- Selector limpio con iconos SVG (sin emojis) -->
+              <div class="mb-3 flex items-center justify-center gap-1.5 p-1 bg-white border border-[#EFE4D8] rounded-full shadow-2xs text-xs font-semibold">
+                <button 
+                  type="button" 
+                  data-mockup-tab="ninos"
+                  class="mockup-tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E26D54] text-white shadow-xs transition"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a7 7 0 0 1 7 7c0 4-4 8-7 13-3-5-7-9-7-13a7 7 0 0 1 7-7Z"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                  </svg>
+                  <span>Infantil</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  data-mockup-tab="quince"
+                  class="mockup-tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-transparent text-[#6A5A55] hover:bg-[#FDF4F1] transition"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                  <span>15 Años</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  data-mockup-tab="adultos"
+                  class="mockup-tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-transparent text-[#6A5A55] hover:bg-[#FDF4F1] transition"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+                  </svg>
+                  <span>Adultos</span>
+                </button>
+
+                <button 
+                  type="button" 
+                  data-mockup-tab="boda"
+                  class="mockup-tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-transparent text-[#6A5A55] hover:bg-[#FDF4F1] transition"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                  <span>Boda</span>
+                </button>
+              </div>
+
+              <!-- Carcasa del Celular con sombras suaves -->
+              <div class="relative w-full max-w-[325px] sm:max-w-[340px]">
+                
+                <div class="bg-[#2B2321] rounded-[42px] p-3 shadow-2xl border-[6px] border-[#3D322F] relative">
+                  
+                  <!-- Notch superior del celular -->
+                  <div class="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-4 bg-[#2B2321] rounded-b-xl z-30 flex items-center justify-center">
+                    <div class="w-10 h-1 bg-[#473B38] rounded-full"></div>
+                  </div>
+
+                  <!-- PANTALLA DEL CELULAR -->
+                  <div class="bg-white rounded-[32px] overflow-hidden min-h-[490px] relative text-center flex flex-col justify-between">
+                    
+                    <!-- --------------------------------------------- -->
+                    <!-- VISTA 1: CUMPLE INFANTIL -->
+                    <!-- --------------------------------------------- -->
+                    <div data-mockup-content="ninos" class="mockup-screen flex-1 flex flex-col justify-between p-5 bg-gradient-to-b from-[#FDF4F1] via-[#FFFBF9] to-white">
+                      
+                      <div class="pt-5 space-y-1.5">
+                        <span class="text-[11px] uppercase tracking-widest text-[#E26D54] font-bold">
+                          festejamos juntos
+                        </span>
+                        <!-- Tipografía estilo nos·casamos! -->
+                        <h2 class="font-fraunces text-3xl font-bold text-[#2B2321] lowercase">
+                          santi<span class="text-[#E26D54]">·</span>cumple 5!
+                        </h2>
+                        <p class="text-xs text-[#6A5A55]">
+                          Una tarde llena de juegos, risas y sorpresas
+                        </p>
+                      </div>
+
+                      <!-- Tarjeta interna del cumple -->
+                      <div class="my-3 p-3.5 rounded-2xl bg-white border border-[#F5D6CE] shadow-2xs space-y-2.5 text-left">
+                        <div class="flex items-center gap-2.5 text-xs text-[#2B2321]">
+                          <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                            <line x1="16" x2="16" y1="2" y2="6"/>
+                            <line x1="8" x2="8" y1="2" y2="6"/>
+                            <line x1="3" x2="21" y1="10" y2="10"/>
+                          </svg>
+                          <span><strong>Sábado 14 de Noviembre</strong> · 16:30 hs</span>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 text-xs text-[#2B2321]">
+                          <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                          </svg>
+                          <span><strong>Pelotero Safari Aventura</strong> (Av. Central 1240)</span>
+                        </div>
+
+                        <div class="text-[11px] text-[#7A6761] bg-[#FDF7F5] p-2.5 rounded-xl border border-[#F5E2DC]">
+                          Vengan con ropa cómoda para correr y jugar.
+                        </div>
+                      </div>
+
+                      <!-- Botones de la invitación -->
+                      <div class="space-y-2 pt-1">
+                        <div class="w-full py-2.5 rounded-xl bg-[#E26D54] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          <span>Confirmar si viene mi peque</span>
+                        </div>
+                        <div class="w-full py-2 rounded-xl bg-white border border-[#EFE4D8] text-[#2B2321] text-xs font-medium flex items-center justify-center gap-1.5">
+                          <svg class="w-3.5 h-3.5 text-[#E26D54]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                          </svg>
+                          <span>Cómo llegar al salón</span>
+                        </div>
+                      </div>
+
+                      <p class="text-[11px] text-[#998782] pt-2">
+                        ¡Te esperamos para soplar las velitas juntos!
+                      </p>
+                    </div>
+
+                    <!-- --------------------------------------------- -->
+                    <!-- VISTA 2: MIS 15 -->
+                    <!-- --------------------------------------------- -->
+                    <div data-mockup-content="quince" class="mockup-screen hidden flex-1 flex flex-col justify-between p-5 bg-gradient-to-b from-[#FAF4F2] via-[#FFFDFC] to-white">
+                      
+                      <div class="pt-5 space-y-1.5">
+                        <span class="text-[11px] uppercase tracking-widest text-[#E26D54] font-bold">
+                          save the date
+                        </span>
+                        <h2 class="font-fraunces text-3xl font-bold text-[#2B2321] lowercase">
+                          mis·15 valen!
+                        </h2>
+                        <p class="text-xs text-[#6A5A55]">
+                          Una noche mágica para bailar con amigos
+                        </p>
+                      </div>
+
+                      <!-- Contador de 15 -->
+                      <div class="my-3 p-3.5 rounded-2xl bg-white border border-[#F5D6CE] shadow-2xs">
+                        <span class="text-[10px] uppercase font-bold text-[#998782] block mb-1">Faltan para la gran noche</span>
+                        <div class="flex justify-center items-center gap-3 font-fraunces text-xl font-bold text-[#2B2321]">
+                          <div>38 <span class="text-[9px] font-sans font-normal block text-[#998782]">DÍAS</span></div>
+                          <span>:</span>
+                          <div>18 <span class="text-[9px] font-sans font-normal block text-[#998782]">HS</span></div>
+                          <span>:</span>
+                          <div>40 <span class="text-[9px] font-sans font-normal block text-[#998782]">MIN</span></div>
+                        </div>
+                      </div>
+
+                      <div class="space-y-2">
+                        <div class="w-full py-2.5 rounded-xl bg-[#E26D54] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          <span>Confirmar asistencia</span>
+                        </div>
+                        <div class="w-full py-2 rounded-xl bg-white border border-[#EFE4D8] text-[#2B2321] text-xs font-medium flex items-center justify-center gap-1.5">
+                          <svg class="w-3.5 h-3.5 text-[#E26D54]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="16" r="3"/>
+                          </svg>
+                          <span>Sugerir tema para la playlist</span>
+                        </div>
+                      </div>
+
+                      <p class="text-[11px] text-[#998782] pt-2">
+                        Dress code: Elegante sport
+                      </p>
+                    </div>
+
+                    <!-- --------------------------------------------- -->
+                    <!-- VISTA 3: CUMPLE DE ADULTOS -->
+                    <!-- --------------------------------------------- -->
+                    <div data-mockup-content="adultos" class="mockup-screen hidden flex-1 flex flex-col justify-between p-5 bg-gradient-to-b from-[#FDF4F1] via-[#FFFDFC] to-white">
+                      
+                      <div class="pt-5 space-y-1.5">
+                        <span class="text-[11px] uppercase tracking-widest text-[#E26D54] font-bold">
+                          se festeja fuerte
+                        </span>
+                        <h2 class="font-fraunces text-3xl font-bold text-[#2B2321] lowercase">
+                          los·40 de lucas!
+                        </h2>
+                        <p class="text-xs text-[#6A5A55]">
+                          Cuatro décadas no se cumplen todos los días
+                        </p>
+                      </div>
+
+                      <!-- Info -->
+                      <div class="my-3 p-3.5 rounded-2xl bg-white border border-[#F5D6CE] shadow-2xs text-left space-y-2">
+                        <div class="flex items-center gap-2 text-xs text-[#2B2321]">
+                          <svg class="w-4 h-4 text-[#E26D54]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                          </svg>
+                          <span><strong>Asado, barra & buena música</strong></span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-[#2B2321]">
+                          <svg class="w-4 h-4 text-[#E26D54]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                          </svg>
+                          <span><strong>Quinta Los Robles</strong> (Zona Norte)</span>
+                        </div>
+                        <div class="text-[11px] text-[#7A6761] bg-[#FDF7F5] p-2 rounded-xl">
+                          Hay pileta por si pinta chapuzón por la tarde.
+                        </div>
+                      </div>
+
+                      <div class="space-y-2">
+                        <div class="w-full py-2.5 rounded-xl bg-[#E26D54] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          <span>¡De una, voy! (Confirmar)</span>
+                        </div>
+                        <div class="w-full py-2 rounded-xl bg-white border border-[#EFE4D8] text-[#2B2321] text-xs font-medium flex items-center justify-center gap-1.5">
+                          <svg class="w-3.5 h-3.5 text-[#E26D54]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                          </svg>
+                          <span>Ver mapa en Google Maps</span>
+                        </div>
+                      </div>
+
+                      <p class="text-[11px] text-[#998782] pt-2">
+                        Arrancamos 13:00 hs puntual para picar algo rico.
+                      </p>
+                    </div>
+
+                    <!-- --------------------------------------------- -->
+                    <!-- VISTA 4: BODA -->
+                    <!-- --------------------------------------------- -->
+                    <div data-mockup-content="boda" class="mockup-screen hidden flex-1 flex flex-col justify-between p-5 bg-gradient-to-b from-[#FDF4F1] via-[#FFFDFC] to-white">
+                      
+                      <div class="pt-5 space-y-1.5">
+                        <span class="text-[11px] uppercase tracking-widest text-[#E26D54] font-bold">
+                          nuestro gran día
+                        </span>
+                        <h2 class="font-fraunces text-3xl font-bold text-[#2B2321] lowercase">
+                          lali<span class="text-[#E26D54]">·</span>pedro!
+                        </h2>
+                        <p class="text-xs text-[#6A5A55]">
+                          Los esperamos para celebrar juntos
+                        </p>
+                      </div>
+
+                      <div class="my-3 space-y-2">
+                        <div class="rounded-xl overflow-hidden aspect-[16/9] shadow-2xs border border-[#F5D6CE]">
+                          <img 
+                            src="/images/boda-lali-pedro/hero-novios.jpg" 
+                            alt="Lali y Pedro" 
+                            class="w-full h-full object-cover object-center"
+                          />
+                        </div>
+                        <p class="text-xs font-semibold text-[#2B2321]">
+                          Sábado 20 de Marzo · Casona Santa Rosa
+                        </p>
+                      </div>
+
+                      <div class="space-y-2">
+                        <div class="w-full py-2.5 rounded-xl bg-[#E26D54] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-2xs">
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                          <span>Confirmar asistencia</span>
+                        </div>
+                        <a 
+                          href="/boda-lali-pedro" 
+                          target="_blank" 
+                          class="w-full py-2 rounded-xl bg-white border border-[#EFE4D8] text-[#2B2321] text-xs font-medium flex items-center justify-center gap-1 hover:bg-[#FDF7F5] transition"
+                        >
+                          <span>Ver demo completa</span>
+                          <span>→</span>
+                        </a>
+                      </div>
+
+                      <p class="text-[11px] text-[#998782] pt-2">
+                        Suena de fondo nuestra canción favorita
+                      </p>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Detalle inferior flotante limpio con icono SVG -->
+                <div class="absolute -bottom-4 -left-3 sm:-left-5 bg-white border border-[#EFE4D8] px-4 py-2.5 rounded-2xl shadow-polaroid z-20 flex items-center gap-3">
+                  <div class="w-7 h-7 rounded-full bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                  </div>
+                  <div class="text-left">
+                    <p class="text-[11px] font-bold text-[#2B2321]">Directo por WhatsApp</p>
+                    <p class="text-[10px] text-[#8C7A75]">Tus invitados no instalan nada</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
         </div>
       </section>
 
-      <section class="mt-16 p-6 bg-white rounded-2xl border border-neutral-200/80 shadow-sm">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-neutral-800 mb-3">
-          Arquitectura del Sistema
-        </h3>
-        <ul class="text-xs text-neutral-600 space-y-2 list-disc list-inside">
-          <li><strong>src/events/[slug]/data.json:</strong> Contenido, textos, fechas, enlaces y configuración RSVP sin base de datos.</li>
-          <li><strong>src/events/[slug]/theme.json:</strong> Colores (variables CSS), tipografías de Google Fonts y radios.</li>
-          <li><strong>src/events/[slug]/Template.astro:</strong> Estructura y diseño de la tarjeta, desacoplado y reutilizable.</li>
-          <li><strong>RSVP sin costo:</strong> Script gratuito de Google Apps Script para almacenar confirmaciones en Google Sheets en tiempo real y/o confirmación directa vía WhatsApp.</li>
-        </ul>
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN: EVENTOS QUE HACEMOS (Sin badges ni emojis) -->
+      <!-- ================================================================= -->
+      <section id="eventos" class="py-16 sm:py-24 bg-white border-y border-[#EFE4D8]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="font-fraunces text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2B2321] tracking-tight">
+              Una invitación para cada tipo de festejo
+            </h2>
+            <p class="text-sm sm:text-base text-[#6A5A55]">
+              No todos los eventos son iguales. Diseñamos con los colores, la música y la onda exacta de tu celebración.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- 1. Cumples infantiles -->
+            <div class="p-7 rounded-3xl bg-[#FAF6F0] border border-[#EFE4D8] hover:border-[#E26D54]/50 transition-all hover:-translate-y-1 shadow-2xs space-y-4 text-left group">
+              <div class="w-12 h-12 rounded-2xl bg-[#FDF4F1] border border-[#F5D6CE] text-[#E26D54] flex items-center justify-center group-hover:bg-[#E26D54] group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a7 7 0 0 1 7 7c0 4-4 8-7 13-3-5-7-9-7-13a7 7 0 0 1 7-7Z"/>
+                  <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  Cumples infantiles
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55] mt-2 leading-relaxed">
+                  Con la temática que les encanta (animalitos, superhéroes, personajes). Datos claros para los papás, ubicación del pelotero y confirmación de grandes y chicos.
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-[#E26D54]">
+                Para 1 a 12 años
+              </div>
+            </div>
+
+            <!-- 2. Quinceañeras -->
+            <div class="p-7 rounded-3xl bg-[#FAF6F0] border border-[#EFE4D8] hover:border-[#E26D54]/50 transition-all hover:-translate-y-1 shadow-2xs space-y-4 text-left group">
+              <div class="w-12 h-12 rounded-2xl bg-[#FDF4F1] border border-[#F5D6CE] text-[#E26D54] flex items-center justify-center group-hover:bg-[#E26D54] group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  Fiestas de 15
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55] mt-2 leading-relaxed">
+                  Con toda la energía para los amigos y la familia: cuenta regresiva, canción elegida, dress code y sugerencia de temas para la playlist de la noche.
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-[#E26D54]">
+                Moderna y con onda
+              </div>
+            </div>
+
+            <!-- 3. Cumples de adultos -->
+            <div class="p-7 rounded-3xl bg-[#FAF6F0] border border-[#EFE4D8] hover:border-[#E26D54]/50 transition-all hover:-translate-y-1 shadow-2xs space-y-4 text-left group">
+              <div class="w-12 h-12 rounded-2xl bg-[#FDF4F1] border border-[#F5D6CE] text-[#E26D54] flex items-center justify-center group-hover:bg-[#E26D54] group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  Cumples de adultos
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55] mt-2 leading-relaxed">
+                  Para festejar los 30, 40, 50, 60 o un asado con amigos. Descontracturada, simpática, con info de comida, barra o pileta para pasarla bien.
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-[#E26D54]">
+                Para cualquier edad
+              </div>
+            </div>
+
+            <!-- 4. Bodas y Casamientos -->
+            <div class="p-7 rounded-3xl bg-[#FAF6F0] border border-[#EFE4D8] hover:border-[#E26D54]/50 transition-all hover:-translate-y-1 shadow-2xs space-y-4 text-left group">
+              <div class="w-12 h-12 rounded-2xl bg-[#FDF4F1] border border-[#F5D6CE] text-[#E26D54] flex items-center justify-center group-hover:bg-[#E26D54] group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  Bodas y parejas
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55] mt-2 leading-relaxed">
+                  Cálidas y completas. Horarios de ceremonia y fiesta, fotos de novios, sugerencia de regalos, dress code y confirmaciones detalladas con menú.
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-[#E26D54]">
+                Emotiva y para siempre
+              </div>
+            </div>
+
+          </div>
+
+        </div>
       </section>
-    </div>
 
-    <footer class="py-6 text-center text-xs text-neutral-400 border-t border-neutral-200">
-      Mi Cita Digital • Todos los derechos reservados
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN: QUÉ INCLUYE (Iconos SVG puros, sin emojis ni badges) -->
+      <!-- ================================================================= -->
+      <section id="que-incluye" class="py-20 sm:py-24 relative">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="font-fraunces text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2B2321] tracking-tight">
+              Todo lo que necesitás para que organizar sea un disfrute
+            </h2>
+            <p class="text-sm sm:text-base text-[#6A5A55]">
+              Sin cosas complicadas ni letras chicas. Cada invitación resuelve todo lo práctico para que vos te dediques a disfrutar la previa.
+            </p>
+          </div>
+
+          <!-- Cuadrícula de características -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- 1. Confirmación de asistencia -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Confirmación en 1 toque
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                Tus invitados avisan si van al toque desde su celular. Podés saber cuántos van y si hay menús especiales sin tener que perseguir a nadie.
+              </p>
+            </div>
+
+            <!-- 2. Ubicación y mapa -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Ubicación & cómo llegar
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                Con un solo botón abren la ruta en Google Maps o Waze. Nadie se pierde ni llega tarde a la entrada o al brindis.
+              </p>
+            </div>
+
+            <!-- 3. Música de fondo -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <circle cx="18" cy="16" r="3"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Música personalizada
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                La canción que más te gusta para ambientar la tarjeta. Desde el tema favorito del cumpleañero hasta la canción de la pareja.
+              </p>
+            </div>
+
+            <!-- 4. Cuenta regresiva -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Cuenta regresiva
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                Los días, horas y minutos que faltan para abrazarse. Suma esa linda expectativa y manija previa a la fiesta.
+              </p>
+            </div>
+
+            <!-- 5. Regalos / Alcancía -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 12 20 22 4 22 4 12"/>
+                  <rect width="20" height="5" x="2" y="7"/>
+                  <line x1="12" x2="12" y1="22" y2="7"/>
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Regalos o alias bancario
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                Un lugarcito claro y simpático para tus datos de cuenta o sugerencia de regalos, para quien quiera mimarte con total comodidad.
+              </p>
+            </div>
+
+            <!-- 6. Fotos y momentos -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                  <circle cx="9" cy="9" r="2"/>
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Fotos del agasajado
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                Sumá fotos del cumpleañero, la pareja o recuerdos con amigos para compartir la alegría y darle identidad a la tarjeta.
+              </p>
+            </div>
+
+            <!-- 7. Dress code y recomendaciones -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 2s1.5 2 4 2"/>
+                  <path d="M14 6c0 1.5-1 3-3 3s-3-1.5-3-3"/>
+                  <path d="M4 4c2.5 0 4-2 4-2"/>
+                  <path d="M12 6a4 4 0 0 0-4 4v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V10a4 4 0 0 0-4-4Z"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Dress code & consejos
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                Avisá el estilo de ropa (disfraces, elegante sport, libre), si hay pileta o cualquier detalle para que todos vengan cómodos.
+              </p>
+            </div>
+
+            <!-- 8. Agendar al calendario -->
+            <div class="p-7 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs space-y-3 hover:border-[#E26D54]/40 transition">
+              <div class="w-11 h-11 rounded-2xl bg-[#FDF4F1] text-[#E26D54] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                  <line x1="16" x2="16" y1="2" y2="6"/>
+                  <line x1="8" x2="8" y1="2" y2="6"/>
+                  <line x1="3" x2="21" y1="10" y2="10"/>
+                  <path d="m9 16 2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 class="font-fraunces text-xl font-bold text-[#2B2321]">
+                Guardar en la agenda
+              </h3>
+              <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed">
+                Tus invitados pueden guardar la fecha en su Google Calendar o Apple Calendar en un clic para que nadie se olvide del festejo.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN: EJEMPLOS REALES -->
+      <!-- ================================================================= -->
+      <section id="ejemplos" class="py-20 sm:py-24 bg-white border-t border-[#EFE4D8]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="font-fraunces text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2B2321] tracking-tight">
+              Invitaciones para probar en vivo
+            </h2>
+            <p class="text-sm sm:text-base text-[#6A5A55]">
+              Hacé clic en los ejemplos para abrirlos y ver cómo se sienten en tu propio celular.
+            </p>
+          </div>
+
+          <!-- Grilla de Modelos -->
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+            
+            <!-- Ejemplo 1: Boda Lali & Pedro -->
+            <div class="bg-[#FAF6F0] rounded-3xl overflow-hidden border border-[#EFE4D8] shadow-2xs hover:shadow-md transition-all flex flex-col group">
+              <div class="relative aspect-[4/3] overflow-hidden bg-[#F0E5D7]">
+                <img 
+                  src="/images/boda-lali-pedro/hero-novios.jpg" 
+                  alt="Invitación Boda Lali y Pedro" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="text-xs text-[#998782] font-semibold uppercase tracking-wider mb-1">
+                    Casamiento campestre · 20 de Marzo
+                  </div>
+                  <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                    Lali & Pedro
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#6A5A55] mt-2 leading-relaxed">
+                    Estilo campestre y natural. Flores suaves, música de fondo, fotos de novios y confirmación directa.
+                  </p>
+                </div>
+
+                <div class="pt-4 border-t border-[#EFE4D8] flex items-center justify-between">
+                  <span class="text-xs text-[#998782] font-medium">Demo en vivo</span>
+                  <a 
+                    href="/boda-lali-pedro" 
+                    target="_blank"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E26D54] text-white text-xs font-semibold hover:bg-[#C9533B] transition"
+                  >
+                    <span>Ver invitación</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ejemplo 2: Boda Tini & Rodri -->
+            <div class="bg-[#FAF6F0] rounded-3xl overflow-hidden border border-[#EFE4D8] shadow-2xs hover:shadow-md transition-all flex flex-col group">
+              <div class="relative aspect-[4/3] overflow-hidden bg-[#F0E5D7]">
+                <img 
+                  src="/images/lotus-art.jpg" 
+                  alt="Invitación Boda Tini y Rodri" 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="text-xs text-[#998782] font-semibold uppercase tracking-wider mb-1">
+                    Clásica con sello botánico · 19 de Diciembre
+                  </div>
+                  <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                    Tini & Rodri
+                  </h3>
+                  <p class="text-xs sm:text-sm text-[#6A5A55] mt-2 leading-relaxed">
+                    Sello botánico, tonos azul cobalto sobre papel crema, cuenta regresiva limpia y confirmación sin vueltas.
+                  </p>
+                </div>
+
+                <div class="pt-4 border-t border-[#EFE4D8] flex items-center justify-between">
+                  <span class="text-xs text-[#998782] font-medium">Demo en vivo</span>
+                  <a 
+                    href="/boda-tini-rodri" 
+                    target="_blank"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E26D54] text-white text-xs font-semibold hover:bg-[#C9533B] transition"
+                  >
+                    <span>Ver invitación</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ejemplo 3: Cumpleaños, Quinces y Fiestas -->
+            <div class="bg-[#FAF6F0] rounded-3xl overflow-hidden border border-[#EFE4D8] shadow-2xs flex flex-col justify-between p-7 text-center relative">
+              <div class="space-y-4 my-auto py-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#FDF4F1] border border-[#F5D6CE] text-[#E26D54] mx-auto flex items-center justify-center">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                </div>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  ¿Tenés otro tipo de festejo?
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55] leading-relaxed max-w-xs mx-auto">
+                  Diseñamos temáticas personalizadas: infantiles con personajes, 15 modernos con música o juntadas de adultos con barra y asado.
+                </p>
+              </div>
+
+              <div class="pt-6 border-t border-[#EFE4D8]">
+                <a 
+                  href={whatsappUrl} 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full bg-white border border-[#EFE4D8] text-[#2B2321] text-xs font-semibold hover:border-[#E26D54]/50 hover:bg-[#FDF7F5] transition"
+                >
+                  Consultar por mi temática
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ================================================================= -->
+      <!-- SECCIÓN: PRECIOS -->
+      <!-- ================================================================= -->
+      <section id="precios" class="py-20 sm:py-24 bg-[#FAF6F0] border-t border-[#EFE4D8]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <h2 class="font-fraunces text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2B2321] tracking-tight">
+              Precios claros y sin sorpresas
+            </h2>
+            <p class="text-sm sm:text-base text-[#6A5A55]">
+              Un único pago. Sin mensualidades ni publicidad. Tu invitación queda activa y lista para compartir.
+            </p>
+          </div>
+
+          <!-- Planes -->
+          <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+            
+            <!-- Plan 1: Festejo Simple -->
+            <div class="p-8 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs flex flex-col justify-between space-y-8">
+              <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#998782]">
+                  Para cumples y reuniones
+                </span>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  Festejo Simple
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55]">
+                  Ideal para cumples infantiles, festejos de adultos o reuniones donde querés avisar con onda y sin vueltas.
+                </p>
+
+                <div class="pt-4 border-t border-[#EFE4D8] space-y-3 text-xs sm:text-sm text-[#5C4D48]">
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Portada con foto y texto personalizado</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Fecha, horario y cuenta regresiva</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Botón de mapa (Google Maps / Waze)</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Confirmación directa por WhatsApp</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Datos bancarios / alias para regalos</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Enlace listo para enviar</span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full text-center py-3 rounded-full bg-[#FAF6F0] border border-[#EFE4D8] text-[#2B2321] text-xs font-semibold hover:border-[#E26D54]/50 hover:bg-[#FDF7F5] transition"
+              >
+                Elegir Festejo Simple
+              </a>
+            </div>
+
+            <!-- Plan 2: Fiesta Completa (Recomendado con acento coral) -->
+            <div class="p-8 rounded-3xl bg-[#FDF6F4] border-2 border-[#E26D54] shadow-md flex flex-col justify-between space-y-8 relative">
+              <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#E26D54]">
+                  El más elegido
+                </span>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  Fiesta Completa
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55]">
+                  Nuestra opción favorita para 15 años, bodas y grandes cumpleaños donde querés música y detalles cuidados.
+                </p>
+
+                <div class="pt-4 border-t border-[#F5D6CE] space-y-3 text-xs sm:text-sm text-[#5C4D48]">
+                  <div class="flex items-center gap-2.5 font-bold text-[#2B2321]">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Todo lo que incluye el plan Simple</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Música de fondo personalizada</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Galería de fotos seleccionadas</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Botón para agendar en Google & Apple Calendar</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Sugerencia de Dress Code & paleta</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Lista ordenada de invitados y menús</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Ajuste de colores y tipografías a tu gusto</span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full text-center py-3.5 rounded-full bg-[#E26D54] text-white text-xs font-semibold hover:bg-[#C9533B] transition shadow-xs"
+              >
+                Quiero este plan
+              </a>
+            </div>
+
+            <!-- Plan 3: Temático / A Medida -->
+            <div class="p-8 rounded-3xl bg-white border border-[#EFE4D8] shadow-2xs flex flex-col justify-between space-y-8">
+              <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#998782]">
+                  100% Personalizado
+                </span>
+                <h3 class="font-fraunces text-2xl font-bold text-[#2B2321]">
+                  Temático & Exclusivo
+                </h3>
+                <p class="text-xs sm:text-sm text-[#6A5A55]">
+                  Para quienes buscan una temática única (personajes infantiles específicos, estética particular o secciones especiales).
+                </p>
+
+                <div class="pt-4 border-t border-[#EFE4D8] space-y-3 text-xs sm:text-sm text-[#5C4D48]">
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Diseño visual creado desde cero</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Ilustraciones o temáticas a elección</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Secciones personalizadas a pedido</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Ajustes ilimitados hasta que quede perfecta</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#E26D54] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Acompañamiento personal paso a paso</span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full text-center py-3 rounded-full bg-[#FAF6F0] border border-[#EFE4D8] text-[#2B2321] text-xs font-semibold hover:border-[#E26D54]/50 hover:bg-[#FDF7F5] transition"
+              >
+                Conversar sobre mi idea
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Mensaje de tranquilidad -->
+          <div class="mt-12 text-center text-xs text-[#8C7A75] max-w-xl mx-auto space-y-1">
+            <p><strong>¿Tenés dudas sobre cuál te conviene para tu festejo?</strong></p>
+            <p>Escribinos y lo vemos juntos en un ratito sin ningún compromiso.</p>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ================================================================= -->
+      <!-- CIERRE CÁLIDO / CONTACTO -->
+      <!-- ================================================================= -->
+      <section class="py-20 sm:py-24 bg-white text-center border-t border-[#EFE4D8]">
+        <div class="max-w-2xl mx-auto px-5 sm:px-8 space-y-6">
+          <div class="w-12 h-12 rounded-2xl bg-[#FDF4F1] border border-[#F5D6CE] text-[#E26D54] mx-auto flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+
+          <h2 class="font-fraunces text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2B2321] tracking-tight">
+            ¿Tenés una fecha en mente? Empecemos a festejar.
+          </h2>
+
+          <p class="text-sm sm:text-base text-[#6A5A55] leading-relaxed">
+            Contanos qué estás planeando: si es un cumple, unos 15, un casamiento o una juntada especial. Te mostramos ideas y armamos tu invitación con todo el cariño.
+          </p>
+
+          <div class="pt-2">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#E26D54] text-white text-sm font-semibold hover:bg-[#C9533B] transition shadow-md hover:shadow-lg"
+            >
+              <span>Escribinos por WhatsApp</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- FOOTER TRANQUILO -->
+    <!-- ================================================================= -->
+    <footer class="py-12 bg-[#FAF6F0] border-t border-[#EFE4D8] text-center text-xs text-[#8C7A75]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-4">
+        
+        <div class="flex items-center justify-center gap-2">
+          <span class="font-fraunces text-xl font-bold text-[#2B2321] lowercase">
+            vernos<span class="text-[#E26D54]">·</span>de vuelta
+          </span>
+          <span>·</span>
+          <span>invitaciones digitales</span>
+        </div>
+
+        <p class="text-[#8C7A75] max-w-md mx-auto">
+          Porque lo más lindo de festejar es volver a vernos. Para cumpleaños, 15s, bodas y todos los momentos felices.
+        </p>
+
+        <div class="flex items-center justify-center gap-6 text-[13px] text-[#6A5A55] pt-2 font-medium">
+          <a href="#inicio" class="hover:text-[#E26D54] transition">Inicio</a>
+          <a href="#eventos" class="hover:text-[#E26D54] transition">Eventos</a>
+          <a href="#que-incluye" class="hover:text-[#E26D54] transition">Qué incluye</a>
+          <a href="#ejemplos" class="hover:text-[#E26D54] transition">Ejemplos</a>
+          <a href="#precios" class="hover:text-[#E26D54] transition">Precios</a>
+        </div>
+
+        <div class="pt-6 text-[11px] text-[#998782] border-t border-[#EFE4D8]">
+          © {new Date().getFullYear()} Vernos de vuelta. Hecho con cariño para celebrar juntos.
+        </div>
+
+      </div>
     </footer>
-  </main>
-</BaseLayout>
 
+  </div>
+
+  <!-- SCRIPT LIMPIO PARA EL INTERCAMBIO DE PESTAÑAS DEL CELULAR -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('[data-mockup-tab]');
+      const contents = document.querySelectorAll('[data-mockup-content]');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-mockup-tab');
+
+          tabs.forEach(t => {
+            t.classList.remove('bg-[#E26D54]', 'text-white', 'shadow-xs');
+            t.classList.add('bg-transparent', 'text-[#6A5A55]');
+          });
+
+          tab.classList.remove('bg-transparent', 'text-[#6A5A55]');
+          tab.classList.add('bg-[#E26D54]', 'text-white', 'shadow-xs');
+
+          contents.forEach(content => {
+            if (content.getAttribute('data-mockup-content') === target) {
+              content.classList.remove('hidden');
+            } else {
+              content.classList.add('hidden');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</BaseLayout>

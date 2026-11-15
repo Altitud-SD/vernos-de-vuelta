@@ -4,6 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
+        coral: {
+          50: '#FDF5F2',
+          100: '#FCEAE5',
+          200: '#FAD5CB',
+          300: '#F5B4A3',
+          400: '#ED8B74',
+          500: '#E26D54',
+          DEFAULT: '#E26D54',
+          600: '#CF5238',
+          700: '#AE4029',
+          800: '#8E3624',
+          900: '#763123',
+        },
+        warmcream: {
+          50: '#FDFBF8',
+          100: '#FAF6F0',
+          200: '#F4ECE0',
+          300: '#EADCCE',
+          DEFAULT: '#FAF6F0',
+        },
         porcelain: {
           DEFAULT: '#3F6BC4',
           hover: '#3158A6',
@@ -23,7 +43,7 @@ export default {
         charcoal: '#1B1B1B',
       },
       fontFamily: {
-        signature: ['"Mrs Saint Delafield"', 'cursive'],
+        fraunces: ['"Fraunces"', 'serif'],
         cormorant: ['"Cormorant Garamond"', 'serif'],
         jost: ['"Jost"', 'sans-serif'],
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],

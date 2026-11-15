@@ -193,8 +193,11 @@
   },
   "music": {
     "enabled": true,
-    "audioUrl": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-wedding-114251.mp3",
-    "songTitle": "Acoustic Wedding Harmony",
+    "youtubeUrl": "https://www.youtube.com/watch?v=sf_VhkazrMM&list=PLxNGdi_7GUmTeLnewhv4sA8eRxi6nC8wK&index=5",
+    "youtubeVideoId": "sf_VhkazrMM",
+    "startTimeSeconds": 17,
+    "audioUrl": "",
+    "songTitle": "Nuestra Canción",
     "autoplayOnEntrance": false
   },
   "social": {

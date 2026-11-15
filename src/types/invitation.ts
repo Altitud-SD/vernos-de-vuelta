@@ -175,7 +175,10 @@ export interface RsvpConfig {
 
 export interface MusicConfig {
   enabled: boolean;
-  audioUrl: string;
+  audioUrl?: string;
+  youtubeUrl?: string;
+  youtubeVideoId?: string;
+  startTimeSeconds?: number;
   songTitle?: string;
   artistName?: string;
   autoplayOnEntrance?: boolean;

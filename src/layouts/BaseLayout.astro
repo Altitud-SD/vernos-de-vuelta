@@ -11,7 +11,7 @@ interface Props {
 
 const { data, theme, title: customTitle, description: customDescription } = Astro.props;
 
-const pageTitle = customTitle || data?.meta?.title || 'Mi Cita Digital | Invitación';
+const pageTitle = customTitle || data?.meta?.title || 'Vernos de vuelta | Invitaciones Digitales';
 const pageDescription = customDescription || data?.meta?.description || 'Los esperamos con mucho amor.';
 const ogImage = data?.meta?.ogImage || '/og-default.jpg';
 const themeBg = theme?.colors?.background || '#EFEDE0';
@@ -40,10 +40,10 @@ const themeBg = theme?.colors?.background || '#EFEDE0';
     <meta name="twitter:description" content={pageDescription} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
-    <!-- Google Fonts: Inter y Mrs Saint Delafield -->
+    <!-- Google Fonts: Inter, Fraunces, Jost, Cormorant Garamond -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mrs+Saint+Delafield&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" />
     {theme?.fonts?.googleFontsUrl && (
       <link rel="stylesheet" href={theme.fonts.googleFontsUrl} />
     )}
