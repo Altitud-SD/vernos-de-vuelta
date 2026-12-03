@@ -43,6 +43,7 @@ export default {
         charcoal: '#1B1B1B',
       },
       fontFamily: {
+        signature: ['"Mrs Saint Delafield"', 'cursive'],
         fraunces: ['"Fraunces"', 'serif'],
         cormorant: ['"Cormorant Garamond"', 'serif'],
         jost: ['"Jost"', 'sans-serif'],
